@@ -1,0 +1,41 @@
+{
+  "key": "binary-search-insert-position",
+  "category": "binary-search",
+  "title": "Search Insert Position",
+  "language": "typescript",
+  "problemPath": "src/challenges/binary-search/insert-position/problem.md",
+  "referencePath": "src/challenges/binary-search/insert-position/reference.ts",
+  "rubric": [
+    "Uses binary search (not linear scan).",
+    "Maintains a half-open or closed interval invariant — does not deadlock at boundaries.",
+    "Returns the lower-bound index where target would be inserted.",
+    "Runs in O(log n) time.",
+    "Handles target smaller than all elements (returns 0) and target larger than all elements (returns nums.length)."
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "description": "Target present",
+      "input": "nums=[1,3,5,6], target=5",
+      "expected": "2"
+    },
+    {
+      "id": "t2",
+      "description": "Target absent, middle",
+      "input": "nums=[1,3,5,6], target=2",
+      "expected": "1"
+    },
+    {
+      "id": "t3",
+      "description": "Target larger than all",
+      "input": "nums=[1,3,5,6], target=7",
+      "expected": "4"
+    },
+    {
+      "id": "t4",
+      "description": "Target smaller than all",
+      "input": "nums=[1,3,5,6], target=0",
+      "expected": "0"
+    }
+  ]
+}

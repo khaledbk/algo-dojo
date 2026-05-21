@@ -1,0 +1,41 @@
+{
+  "key": "two-sum-sorted",
+  "category": "two-pointers",
+  "title": "Two Sum II — Input Array Is Sorted",
+  "language": "typescript",
+  "problemPath": "src/challenges/two-pointers/two-sum-sorted/problem.md",
+  "referencePath": "src/challenges/two-pointers/two-sum-sorted/reference.ts",
+  "rubric": [
+    "Uses two pointers (left, right) starting at the ends of the array.",
+    "Moves the pointers based on whether the current sum is below or above the target.",
+    "Runs in O(n) time and O(1) extra space.",
+    "Returns 1-based indices as the prompt requires.",
+    "Handles the no-solution case explicitly (the prompt guarantees a solution, but the code should still be defensive)."
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "description": "Pair near the ends",
+      "input": "numbers=[2,7,11,15], target=9",
+      "expected": "[1,2]"
+    },
+    {
+      "id": "t2",
+      "description": "Pair near the middle",
+      "input": "numbers=[2,3,4], target=6",
+      "expected": "[1,3]"
+    },
+    {
+      "id": "t3",
+      "description": "Negative numbers",
+      "input": "numbers=[-3,3,4,90], target=0",
+      "expected": "[1,2]"
+    },
+    {
+      "id": "t4",
+      "description": "Two equal first elements",
+      "input": "numbers=[1,2,3,4,4,9,56,90], target=8",
+      "expected": "[4,5]"
+    }
+  ]
+}

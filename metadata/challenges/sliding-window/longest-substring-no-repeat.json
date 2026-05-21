@@ -1,0 +1,41 @@
+{
+  "key": "longest-substring-no-repeat",
+  "category": "sliding-window",
+  "title": "Longest Substring Without Repeating Characters",
+  "language": "typescript",
+  "problemPath": "src/challenges/sliding-window/longest-substring-no-repeat/problem.md",
+  "referencePath": "src/challenges/sliding-window/longest-substring-no-repeat/reference.ts",
+  "rubric": [
+    "Uses a sliding window with two pointers (left, right).",
+    "Tracks the last seen index of each character to jump left forward in O(1).",
+    "Runs in O(n) time and O(min(n, alphabet)) space.",
+    "Returns the length, not the substring itself.",
+    "Handles the empty string and single-character strings correctly."
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "description": "Standard mixed string",
+      "input": "s=\"abcabcbb\"",
+      "expected": "3"
+    },
+    {
+      "id": "t2",
+      "description": "All identical",
+      "input": "s=\"bbbbb\"",
+      "expected": "1"
+    },
+    {
+      "id": "t3",
+      "description": "Mixed with repeats far apart",
+      "input": "s=\"pwwkew\"",
+      "expected": "3"
+    },
+    {
+      "id": "t4",
+      "description": "Empty string",
+      "input": "s=\"\"",
+      "expected": "0"
+    }
+  ]
+}
