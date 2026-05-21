@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "metadata/_schemas/exam.schema.json",
+  "title": "Exam preset",
+  "type": "object",
+  "required": ["key", "category", "label", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "category": { "type": "string", "const": "preset" },
+    "label": { "type": "string", "minLength": 1 },
+    "module": { "type": "null" },
+    "meta": {
+      "type": "object",
+      "required": [
+        "details",
+        "quiz",
+        "assessment",
+        "challenges",
+        "timeBudgetMin"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "details": { "type": "string", "minLength": 1 },
+        "quiz": { "type": "integer", "minimum": 0 },
+        "assessment": { "type": "integer", "minimum": 0 },
+        "challenges": { "type": "integer", "minimum": 0 },
+        "timeBudgetMin": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

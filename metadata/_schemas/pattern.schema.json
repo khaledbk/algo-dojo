@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "metadata/_schemas/pattern.schema.json",
+  "title": "Design pattern metadata",
+  "type": "object",
+  "required": ["key", "category", "label", "module", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "category": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "label": { "type": "string", "minLength": 1 },
+    "module": { "type": "string", "pattern": "^src/patterns/.+\\.ts$" },
+    "entry": { "type": "string", "default": "default" },
+    "meta": {
+      "type": "object",
+      "required": ["summary", "keyTypes", "example", "runEntry"],
+      "additionalProperties": true,
+      "properties": {
+        "order": { "type": "integer", "minimum": 0 },
+        "summary": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "keyTypes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "role"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "role": { "type": "string", "minLength": 1 }
+            }
+          },
+          "minItems": 1
+        },
+        "example": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "runEntry": { "type": "string", "minLength": 1 },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

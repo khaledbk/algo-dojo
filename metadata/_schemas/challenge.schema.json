@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "metadata/_schemas/challenge.schema.json",
+  "title": "Challenge metadata",
+  "type": "object",
+  "required": [
+    "key",
+    "category",
+    "title",
+    "language",
+    "problemPath",
+    "referencePath",
+    "rubric",
+    "tests"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "category": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "minLength": 1 },
+    "problemPath": { "type": "string", "pattern": "^src/challenges/.+\\.md$" },
+    "referencePath": { "type": "string", "pattern": "^src/challenges/.+\\.ts$" },
+    "rubric": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "input", "expected"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "input": { "type": "string", "minLength": 1 },
+          "expected": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

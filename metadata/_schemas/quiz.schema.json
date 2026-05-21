@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "metadata/_schemas/quiz.schema.json",
+  "title": "Quiz knowledge module",
+  "description": "Quiz module payload stored under metadata/knowledge/quiz. validateQuizModule remains the source of truth for detailed validation.",
+  "type": "object",
+  "required": [
+    "kind",
+    "moduleKey",
+    "topic",
+    "moduleLabel",
+    "description",
+    "version",
+    "passingScore",
+    "questions"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "qcm" },
+    "moduleKey": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "topic": { "type": "string", "minLength": 1 },
+    "moduleLabel": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "passingScore": { "type": "integer", "minimum": 1 },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "prompt",
+          "level",
+          "score",
+          "type",
+          "explanation",
+          "answers"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "prompt": { "type": "string", "minLength": 1 },
+          "level": { "enum": ["easy", "mid", "hard"] },
+          "score": { "type": "integer", "minimum": 1 },
+          "type": { "enum": ["multiple-choice", "true-false"] },
+          "explanation": { "type": "string", "minLength": 1 },
+          "answers": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "isCorrect"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "isCorrect": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

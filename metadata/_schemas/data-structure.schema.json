@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "metadata/_schemas/data-structure.schema.json",
+  "title": "Data structure metadata",
+  "type": "object",
+  "required": ["key", "category", "label", "module", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "category": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "label": { "type": "string", "minLength": 1 },
+    "module": { "type": "string", "pattern": "^src/data-structures/.+\\.ts$" },
+    "entry": { "type": "string", "default": "default" },
+    "prepare": { "type": ["string", "null"], "default": null },
+    "meta": {
+      "type": "object",
+      "required": [
+        "description",
+        "learningNotes",
+        "technique",
+        "complexity",
+        "inputSizeLabel",
+        "defaults"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "order": { "type": "integer", "minimum": 0 },
+        "description": { "type": "string", "minLength": 1 },
+        "learningNotes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "technique": { "type": "string", "minLength": 1 },
+        "complexity": {
+          "type": "object",
+          "required": [
+            "time",
+            "space",
+            "bestCase",
+            "averageCase",
+            "worstCase",
+            "auxiliarySpace",
+            "graphOrder"
+          ],
+          "properties": {
+            "time": { "type": "string" },
+            "space": { "type": "string" },
+            "bestCase": { "type": "string" },
+            "averageCase": { "type": "string" },
+            "worstCase": { "type": "string" },
+            "auxiliarySpace": { "type": "string" },
+            "graphOrder": { "type": "string" }
+          }
+        },
+        "inputSizeLabel": { "type": "string" },
+        "defaults": {
+          "type": "object",
+          "required": [
+            "minInputSize",
+            "defaultMaxInputSize",
+            "maxInputSize",
+            "benchmarkRepetitions"
+          ],
+          "properties": {
+            "minInputSize": { "type": "integer", "minimum": 1 },
+            "defaultMaxInputSize": { "type": "integer", "minimum": 1 },
+            "maxInputSize": { "type": "integer", "minimum": 1 },
+            "benchmarkRepetitions": {
+              "type": "object",
+              "required": ["floor", "scale"],
+              "properties": {
+                "floor": { "type": "integer", "minimum": 1 },
+                "scale": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

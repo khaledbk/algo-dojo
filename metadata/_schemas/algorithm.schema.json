@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "metadata/_schemas/algorithm.schema.json",
+  "title": "Algorithm metadata",
+  "type": "object",
+  "required": ["key", "category", "label", "module", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "category": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "label": { "type": "string", "minLength": 1 },
+    "module": { "type": "string", "pattern": "^src/algorithms/.+\\.ts$" },
+    "entry": { "type": "string", "default": "default" },
+    "prepare": { "type": ["string", "null"], "default": null },
+    "meta": {
+      "type": "object",
+      "required": ["mode", "complexity"],
+      "additionalProperties": true,
+      "properties": {
+        "mode": { "enum": ["measured", "practice"] },
+        "technique": { "type": "string" },
+        "complexity": {
+          "type": "object",
+          "required": ["time", "space"],
+          "properties": {
+            "time": { "type": "string" },
+            "space": { "type": "string" }
+          }
+        },
+        "defaults": {
+          "type": "object",
+          "properties": {
+            "sizes": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "args": { "type": "object" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "practice" } } },
+          "then": { "required": ["args"] }
+        }
+      ]
+    }
+  }
+}
