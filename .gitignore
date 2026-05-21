@@ -1,0 +1,34 @@
+#modules
+/node_modules
+
+#lock
+/package-lock.json
+
+#system
+.DS_Store
+
+#build
+/build
+build/
+!/scripts/build/
+!/scripts/build/**
+
+#legacy utilities
+/utils
+
+#settings
+.vscode
+/.vscode
+
+.github
+
+.env
+
+#generated catalog (rebuilt by `npm run discover`)
+/src/app/catalog/catalog.generated.json
+
+documents/
+
+docs/
+ 
+dist/
