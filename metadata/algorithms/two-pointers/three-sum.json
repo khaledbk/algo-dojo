@@ -1,0 +1,86 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "three-sum",
+  "category": "two-pointers",
+  "label": "Three Sum",
+  "module": "src/algorithms/two-pointers/three-sum.ts",
+  "entry": "threeSum",
+  "meta": {
+    "mode": "practice",
+    "order": 611,
+    "summary": "Find all unique triplets that sum to zero.",
+    "complexity": {
+      "time": "O(n²)",
+      "space": "O(1) extra (excluding output)"
+    },
+    "learningNotes": [
+      "Sort first, then for each pivot run two-pointers on the remaining suffix.",
+      "Skip duplicates at every level (pivot, left, right) to avoid repeated triplets."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "values"
+      ],
+      "properties": {
+        "values": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "values",
+        "type": "json",
+        "default": "[-1,0,1,2,-1,-4]",
+        "hint": "JSON array of numbers"
+      }
+    ],
+    "samples": [
+      {
+        "input": [
+          -1,
+          0,
+          1,
+          2,
+          -1,
+          -4
+        ],
+        "expected": [
+          [
+            -1,
+            -1,
+            2
+          ],
+          [
+            -1,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "input": [
+          1,
+          2,
+          3
+        ],
+        "expected": []
+      }
+    ]
+  }
+}

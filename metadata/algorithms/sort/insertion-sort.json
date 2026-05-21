@@ -1,0 +1,39 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "insertion-sort",
+  "category": "sort",
+  "label": "Insertion Sort",
+  "module": "src/algorithms/sort/insertion.ts",
+  "entry": "insertionSort",
+  "meta": {
+    "mode": "measured",
+    "kind": "sort",
+    "order": 120,
+    "description": "Insertion sort grows a sorted prefix by inserting each new value into its correct position.",
+    "learningNotes": [
+      "It performs well on small or nearly sorted arrays.",
+      "It is a common stepping stone before learning Shell sort and more advanced hybrids."
+    ],
+    "technique": "Incremental",
+    "complexity": {
+      "time": "O(n²)",
+      "space": "O(1)",
+      "bestCase": "O(n)",
+      "averageCase": "O(n²)",
+      "worstCase": "O(n²)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(n²)"
+    },
+    "defaults": {
+      "minInputSize": 5,
+      "defaultMaxInputSize": 100,
+      "maxInputSize": 50000,
+      "benchmarkRepetitions": {
+        "floor": 2,
+        "scale": 6000
+      }
+    },
+    "isStable": true,
+    "isInPlace": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "coin-change",
+  "category": "dynamic-programming",
+  "label": "Coin Change (Min Coins)",
+  "module": "src/algorithms/dynamic-programming/coin-change.ts",
+  "entry": "coinChange",
+  "meta": {
+    "mode": "practice",
+    "order": 711,
+    "summary": "Fewest coins that sum to a target amount, or -1 if impossible.",
+    "complexity": {
+      "time": "O(amount * coins)",
+      "space": "O(amount)"
+    },
+    "learningNotes": [
+      "Bottom-up unbounded knapsack: relax `dp[target] = min(dp[target], dp[target-coin] + 1)`.",
+      "Sentinel value `amount + 1` is a clean way to mark 'impossible' without using Infinity."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "coins",
+        "amount"
+      ],
+      "properties": {
+        "coins": {
+          "type": "object"
+        },
+        "amount": {
+          "type": "number"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "coins",
+        "type": "json",
+        "default": "[1,2,5]",
+        "hint": "JSON array of coin denominations"
+      },
+      {
+        "name": "amount",
+        "type": "number",
+        "default": "11",
+        "hint": "target amount"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "coins": [
+            1,
+            2,
+            5
+          ],
+          "amount": 11
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "coins": [
+            2
+          ],
+          "amount": 3
+        },
+        "expected": -1
+      },
+      {
+        "input": {
+          "coins": [
+            1
+          ],
+          "amount": 0
+        },
+        "expected": 0
+      }
+    ]
+  }
+}

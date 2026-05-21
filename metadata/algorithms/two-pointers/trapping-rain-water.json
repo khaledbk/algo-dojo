@@ -1,0 +1,74 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "trapping-rain-water",
+  "category": "two-pointers",
+  "label": "Trapping Rain Water",
+  "module": "src/algorithms/two-pointers/trapping-rain-water.ts",
+  "entry": "trappingRainWater",
+  "meta": {
+    "mode": "practice",
+    "order": 614,
+    "summary": "Compute how much water a skyline can trap after raining.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "The lower side determines the trapped water because the higher side is not the limiting wall yet.",
+      "This is a classic example of replacing prefix arrays with moving two-pointer state."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "heights"
+      ],
+      "properties": {
+        "heights": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "heights",
+        "type": "json",
+        "default": "[0,1,0,2,1,0,1,3,2,1,2,1]",
+        "hint": "JSON array of bar heights"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "heights": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3,
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        "expected": 6
+      },
+      {
+        "input": {
+          "heights": [
+            4,
+            2,
+            0,
+            3,
+            2,
+            5
+          ]
+        },
+        "expected": 9
+      }
+    ]
+  }
+}

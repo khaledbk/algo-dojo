@@ -1,0 +1,43 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "combination-sum",
+  "category": "combinations",
+  "label": "Combination Sum",
+  "module": "src/algorithms/combinations/combination.ts",
+  "entry": "combinationSum",
+  "meta": {
+    "mode": "measured",
+    "kind": "combination",
+    "order": 330,
+    "description": "Combination Sum tries repeated candidates until the remaining target reaches zero.",
+    "learningNotes": [
+      "It is a classic backtracking problem with pruning opportunities.",
+      "The exact runtime depends on both target and candidate set, so the graph is an approximation for learning."
+    ],
+    "technique": "Backtracking",
+    "complexity": {
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "bestCase": "O(2ⁿ)",
+      "averageCase": "O(2ⁿ)",
+      "worstCase": "O(2ⁿ)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(2ⁿ)"
+    },
+    "defaults": {
+      "minInputSize": 2,
+      "defaultMaxInputSize": 5,
+      "maxInputSize": 8,
+      "benchmarkRepetitions": {
+        "floor": 1,
+        "scale": 18
+      }
+    },
+    "resultLabel": "valid combinations",
+    "inputBuilder": {
+      "kind": "candidates-target",
+      "start": 2,
+      "targetMultiplier": 3
+    }
+  }
+}

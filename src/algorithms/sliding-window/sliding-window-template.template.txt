@@ -1,0 +1,26 @@
+// Universal sliding-window pseudocode (paste into your editor as a starting point).
+// Re-implemented from common interview textbooks; not a verbatim copy of any source.
+
+function slidingWindow(source) {
+  const need = new Map(); // characters required (problem-specific)
+  const have = new Map(); // characters currently in the window
+  let left = 0;
+  let valid = 0;        // counter of satisfied requirements
+  let best = /* identity for the answer */;
+
+  for (let right = 0; right < source.length; right += 1) {
+    const incoming = source[right];
+    // === expand window: update `have` and `valid` ===
+
+    while (/* window is invalid OR shrinkable */) {
+      // === record answer if shrinking helps ===
+      const outgoing = source[left];
+      // === shrink window: update `have` and `valid` ===
+      left += 1;
+    }
+
+    // === or record answer here if we expand-then-record ===
+  }
+
+  return best;
+}

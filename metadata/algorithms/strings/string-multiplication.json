@@ -1,0 +1,73 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "string-multiplication",
+  "category": "strings",
+  "label": "String Multiplication",
+  "module": "src/algorithms/strings/string-multiplication.ts",
+  "entry": "stringMultiplication",
+  "meta": {
+    "mode": "practice",
+    "order": 415,
+    "summary": "Multiply two non-negative integers represented as strings without converting them to big integers.",
+    "complexity": {
+      "time": "O(m * n)",
+      "space": "O(m + n)"
+    },
+    "learningNotes": [
+      "Store partial products in a digit array so each pair of digits contributes to a fixed slot.",
+      "This mirrors grade-school multiplication while keeping full control over carries."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "left",
+        "right"
+      ],
+      "properties": {
+        "left": {
+          "type": "string"
+        },
+        "right": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "left",
+        "type": "string",
+        "default": "123",
+        "hint": "first non-negative integer"
+      },
+      {
+        "name": "right",
+        "type": "string",
+        "default": "456",
+        "hint": "second non-negative integer"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "left": "123",
+          "right": "456"
+        },
+        "expected": "56088"
+      },
+      {
+        "input": {
+          "left": "2",
+          "right": "3"
+        },
+        "expected": "6"
+      },
+      {
+        "input": {
+          "left": "0",
+          "right": "52"
+        },
+        "expected": "0"
+      }
+    ]
+  }
+}

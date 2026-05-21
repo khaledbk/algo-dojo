@@ -1,0 +1,63 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "container-with-most-water",
+  "category": "two-pointers",
+  "label": "Container With Most Water",
+  "module": "src/algorithms/two-pointers/container-with-most-water.ts",
+  "entry": "containerWithMostWater",
+  "meta": {
+    "mode": "practice",
+    "order": 612,
+    "summary": "Maximize the rectangular water area between two vertical lines.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "The bounding wall is the shorter side — moving the taller pointer cannot improve the result.",
+      "Greedy two-pointers: always advance the shorter side to look for a strictly taller one."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "heights"
+      ],
+      "properties": {
+        "heights": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "heights",
+        "type": "json",
+        "default": "[1,8,6,2,5,4,8,3,7]",
+        "hint": "JSON array of wall heights"
+      }
+    ],
+    "samples": [
+      {
+        "input": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ],
+        "expected": 49
+      },
+      {
+        "input": [
+          1,
+          1
+        ],
+        "expected": 1
+      }
+    ]
+  }
+}

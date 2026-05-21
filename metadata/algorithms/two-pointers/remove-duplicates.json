@@ -1,0 +1,65 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "remove-duplicates",
+  "category": "two-pointers",
+  "label": "Remove Duplicates from Sorted Array",
+  "module": "src/algorithms/two-pointers/remove-duplicates.ts",
+  "entry": "removeDuplicates",
+  "meta": {
+    "mode": "practice",
+    "order": 613,
+    "summary": "Compact a sorted array in place; return the new length.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "Read pointer scans, write pointer commits only new values.",
+      "Sorted input means duplicates are always adjacent — that's why one pass suffices."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "sortedValues"
+      ],
+      "properties": {
+        "sortedValues": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "sortedValues",
+        "type": "json",
+        "default": "[1,1,2]",
+        "hint": "JSON array of sorted numbers"
+      }
+    ],
+    "samples": [
+      {
+        "input": [
+          1,
+          1,
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "input": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "expected": 5
+      }
+    ]
+  }
+}

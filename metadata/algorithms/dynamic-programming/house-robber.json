@@ -1,0 +1,65 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "house-robber",
+  "category": "dynamic-programming",
+  "label": "House Robber",
+  "module": "src/algorithms/dynamic-programming/house-robber.ts",
+  "entry": "houseRobber",
+  "meta": {
+    "mode": "practice",
+    "order": 718,
+    "summary": "Maximize loot without robbing adjacent houses.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "Each house asks the same question: skip it and keep the best previous answer, or take it and add the best answer from two houses back.",
+      "This is one of the clearest examples of compressing a DP array into two rolling values."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "houses"
+      ],
+      "properties": {
+        "houses": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "houses",
+        "type": "json",
+        "default": "[2,7,9,3,1]",
+        "hint": "JSON array of money values"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "houses": [
+            1,
+            2,
+            3,
+            1
+          ]
+        },
+        "expected": 4
+      },
+      {
+        "input": {
+          "houses": [
+            2,
+            7,
+            9,
+            3,
+            1
+          ]
+        },
+        "expected": 12
+      }
+    ]
+  }
+}

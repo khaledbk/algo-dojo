@@ -1,0 +1,50 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "reverse-string",
+  "category": "strings",
+  "label": "Reverse String",
+  "module": "src/algorithms/strings/reverse-string.ts",
+  "entry": "reverseString",
+  "meta": {
+    "mode": "practice",
+    "order": 411,
+    "summary": "Reverse a string in place by swapping from both ends.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n) for the character array, O(1) extra"
+    },
+    "learningNotes": [
+      "JavaScript strings are immutable — splitting into an array is the standard idiom.",
+      "Spread `[...text]` correctly handles surrogate pairs unlike `text.split(\"\")`."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "hello",
+        "hint": "text to reverse"
+      }
+    ],
+    "samples": [
+      {
+        "input": "hello",
+        "expected": "olleh"
+      },
+      {
+        "input": "a",
+        "expected": "a"
+      }
+    ]
+  }
+}

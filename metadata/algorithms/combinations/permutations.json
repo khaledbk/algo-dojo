@@ -1,0 +1,42 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "permutations",
+  "category": "combinations",
+  "label": "Permutations",
+  "module": "src/algorithms/combinations/permutations.ts",
+  "entry": "permutations",
+  "meta": {
+    "mode": "measured",
+    "kind": "combination",
+    "order": 320,
+    "description": "Permutations build every possible ordering of the input values.",
+    "learningNotes": [
+      "The number of results grows as n! and becomes expensive quickly.",
+      "Common variations use the used-array or swap-in-place pattern shown here."
+    ],
+    "technique": "Backtracking",
+    "complexity": {
+      "time": "O(n!)",
+      "space": "O(n)",
+      "bestCase": "O(n!)",
+      "averageCase": "O(n!)",
+      "worstCase": "O(n!)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(n!)"
+    },
+    "defaults": {
+      "minInputSize": 2,
+      "defaultMaxInputSize": 5,
+      "maxInputSize": 8,
+      "benchmarkRepetitions": {
+        "floor": 1,
+        "scale": 12
+      }
+    },
+    "resultLabel": "permutations",
+    "inputBuilder": {
+      "kind": "sequence",
+      "start": 1
+    }
+  }
+}

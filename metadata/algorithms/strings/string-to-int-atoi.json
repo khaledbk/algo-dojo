@@ -1,0 +1,62 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "string-to-int-atoi",
+  "category": "strings",
+  "label": "String to Integer (atoi)",
+  "module": "src/algorithms/strings/string-to-int-atoi.ts",
+  "entry": "stringToIntAtoi",
+  "meta": {
+    "mode": "practice",
+    "order": 413,
+    "summary": "Parse a leading signed integer from a string, clamping to 32-bit bounds.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "Classic state-machine problem — leading whitespace, optional sign, digits, then stop.",
+      "Detect 32-bit overflow inside the loop, not after, to avoid 64-bit arithmetic in real C."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "42",
+        "hint": "raw text to parse"
+      }
+    ],
+    "samples": [
+      {
+        "input": "42",
+        "expected": 42
+      },
+      {
+        "input": "   -42",
+        "expected": -42
+      },
+      {
+        "input": "4193 with words",
+        "expected": 4193
+      },
+      {
+        "input": "words and 987",
+        "expected": 0
+      },
+      {
+        "input": "-91283472332",
+        "expected": -2147483648
+      }
+    ]
+  }
+}

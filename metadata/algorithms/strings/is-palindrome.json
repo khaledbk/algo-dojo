@@ -1,0 +1,52 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "is-palindrome",
+  "category": "strings",
+  "label": "Is Palindrome",
+  "module": "src/algorithms/strings/is-palindrome.ts",
+  "entry": "isPalindrome",
+  "meta": {
+    "mode": "practice",
+    "order": 410,
+    "summary": "Check whether a string reads the same forwards and backwards.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "Two pointers walking inward is the canonical pattern for symmetric checks.",
+      "Skipping non-alphanumeric characters and lowercasing is the next step in common variants."
+    ],
+    "args": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "racecar",
+        "hint": "text to test"
+      }
+    ],
+    "samples": [
+      {
+        "input": "racecar",
+        "expected": true
+      },
+      {
+        "input": "hello",
+        "expected": false
+      },
+      {
+        "input": "",
+        "expected": true
+      }
+    ]
+  }
+}

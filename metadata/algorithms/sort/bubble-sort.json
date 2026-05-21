@@ -1,0 +1,39 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "bubble-sort",
+  "category": "sort",
+  "label": "Bubble Sort",
+  "module": "src/algorithms/sort/bubble.ts",
+  "entry": "bubbleSort",
+  "meta": {
+    "mode": "measured",
+    "kind": "sort",
+    "order": 110,
+    "description": "Bubble sort compares neighboring values and swaps them until larger values drift to the right.",
+    "learningNotes": [
+      "It is easy to visualize, which makes it useful for learning loops and swaps.",
+      "Its early-exit optimization improves the best case when the array is already sorted."
+    ],
+    "technique": "Incremental",
+    "complexity": {
+      "time": "O(n²)",
+      "space": "O(1)",
+      "bestCase": "O(n)",
+      "averageCase": "O(n²)",
+      "worstCase": "O(n²)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(n²)"
+    },
+    "defaults": {
+      "minInputSize": 5,
+      "defaultMaxInputSize": 80,
+      "maxInputSize": 50000,
+      "benchmarkRepetitions": {
+        "floor": 2,
+        "scale": 5000
+      }
+    },
+    "isStable": true,
+    "isInPlace": true
+  }
+}

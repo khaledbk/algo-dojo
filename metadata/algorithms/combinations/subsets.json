@@ -1,0 +1,42 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "subsets",
+  "category": "combinations",
+  "label": "Subsets",
+  "module": "src/algorithms/combinations/subsets.ts",
+  "entry": "subsets",
+  "meta": {
+    "mode": "measured",
+    "kind": "combination",
+    "order": 310,
+    "description": "The subsets problem explores every include-or-skip decision for each value.",
+    "learningNotes": [
+      "Every extra value doubles the number of possible subsets.",
+      "This is one of the cleanest ways to learn backtracking trees."
+    ],
+    "technique": "Backtracking",
+    "complexity": {
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "bestCase": "O(2ⁿ)",
+      "averageCase": "O(2ⁿ)",
+      "worstCase": "O(2ⁿ)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(2ⁿ)"
+    },
+    "defaults": {
+      "minInputSize": 2,
+      "defaultMaxInputSize": 6,
+      "maxInputSize": 10,
+      "benchmarkRepetitions": {
+        "floor": 1,
+        "scale": 30
+      }
+    },
+    "resultLabel": "subsets",
+    "inputBuilder": {
+      "kind": "sequence",
+      "start": 1
+    }
+  }
+}

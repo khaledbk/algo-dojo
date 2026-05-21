@@ -1,0 +1,73 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "longest-common-subsequence",
+  "category": "dynamic-programming",
+  "label": "Longest Common Subsequence",
+  "module": "src/algorithms/dynamic-programming/longest-common-subsequence.ts",
+  "entry": "longestCommonSubsequence",
+  "meta": {
+    "mode": "practice",
+    "order": 719,
+    "summary": "Return the length of the longest subsequence shared by two strings.",
+    "complexity": {
+      "time": "O(m * n)",
+      "space": "O(m * n)"
+    },
+    "learningNotes": [
+      "LCS is the standard example of choosing between match-and-advance or skip-from-one-side states.",
+      "The full table is worth keeping here because it makes the recurrence easy to see and explain."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "first",
+        "second"
+      ],
+      "properties": {
+        "first": {
+          "type": "string"
+        },
+        "second": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "first",
+        "type": "string",
+        "default": "abcde",
+        "hint": "first string"
+      },
+      {
+        "name": "second",
+        "type": "string",
+        "default": "ace",
+        "hint": "second string"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "first": "abcde",
+          "second": "ace"
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "first": "abc",
+          "second": "abc"
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "first": "abc",
+          "second": "def"
+        },
+        "expected": 0
+      }
+    ]
+  }
+}

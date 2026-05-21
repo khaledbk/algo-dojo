@@ -1,0 +1,39 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "pancake-sort",
+  "label": "Pancake Sort",
+  "category": "sort",
+  "module": "src/algorithms/sort/pancake.ts",
+  "entry": "pancakeSort",
+  "meta": {
+    "mode": "measured",
+    "kind": "sort",
+    "order": 190,
+    "description": "Pancake sort sorts an array using only a single allowed operation: reversing the elements of some prefix of the sequence.",
+    "learningNotes": [
+      "This teaches constrained state manipulation, similar to solving puzzles under strict physical limitations.",
+      "The algorithm consistently requires 2 flips per item placement in the worst case."
+    ],
+    "technique": "Prefix Reversal",
+    "complexity": {
+      "time": "O(n²)",
+      "space": "O(1)",
+      "bestCase": "O(n²)",
+      "averageCase": "O(n²)",
+      "worstCase": "O(n²)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(n²)"
+    },
+    "defaults": {
+      "minInputSize": 5,
+      "defaultMaxInputSize": 80,
+      "maxInputSize": 50000,
+      "benchmarkRepetitions": {
+        "floor": 2,
+        "scale": 5000
+      }
+    },
+    "isStable": false,
+    "isInPlace": true
+  }
+}

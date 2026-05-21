@@ -1,0 +1,74 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "magic-tower",
+  "category": "dynamic-programming",
+  "label": "Magic Tower",
+  "module": "src/algorithms/dynamic-programming/magic-tower.ts",
+  "entry": "magicTower",
+  "meta": {
+    "mode": "practice",
+    "order": 720,
+    "summary": "Return the minimum initial health needed to cross a dungeon grid without the hero ever dropping to zero or below.",
+    "complexity": {
+      "time": "O(m * n)",
+      "space": "O(m * n)"
+    },
+    "learningNotes": [
+      "The useful state runs backward: at each cell, ask how much health is required before entering it, not how much health is left after reaching it.",
+      "This is the Dungeon Game variant from the labuladong Magic Tower article."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "grid"
+      ],
+      "properties": {
+        "grid": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "grid",
+        "type": "json",
+        "default": "[[-2,-3,3],[-5,-10,1],[10,30,-5]]",
+        "hint": "JSON matrix of room health changes"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "grid": [
+            [
+              -2,
+              -3,
+              3
+            ],
+            [
+              -5,
+              -10,
+              1
+            ],
+            [
+              10,
+              30,
+              -5
+            ]
+          ]
+        },
+        "expected": 7
+      },
+      {
+        "input": {
+          "grid": [
+            [
+              0
+            ]
+          ]
+        },
+        "expected": 1
+      }
+    ]
+  }
+}

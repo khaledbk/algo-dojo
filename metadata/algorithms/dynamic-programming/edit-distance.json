@@ -1,0 +1,66 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "edit-distance",
+  "category": "dynamic-programming",
+  "label": "Edit Distance",
+  "module": "src/algorithms/dynamic-programming/edit-distance.ts",
+  "entry": "editDistance",
+  "meta": {
+    "mode": "practice",
+    "order": 715,
+    "summary": "Compute the minimum number of insertions, deletions, and replacements needed to transform one string into another.",
+    "complexity": {
+      "time": "O(m * n)",
+      "space": "O(m * n)"
+    },
+    "learningNotes": [
+      "Each state compares prefixes of the two strings and chooses the cheapest edit among insert, delete, and replace.",
+      "Edit distance is the archetype for DP over two dimensions with cost accumulation."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "first",
+        "second"
+      ],
+      "properties": {
+        "first": {
+          "type": "string"
+        },
+        "second": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "first",
+        "type": "string",
+        "default": "horse",
+        "hint": "source string"
+      },
+      {
+        "name": "second",
+        "type": "string",
+        "default": "ros",
+        "hint": "target string"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "first": "horse",
+          "second": "ros"
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "first": "intention",
+          "second": "execution"
+        },
+        "expected": 5
+      }
+    ]
+  }
+}

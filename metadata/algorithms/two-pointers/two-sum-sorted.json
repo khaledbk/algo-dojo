@@ -1,0 +1,97 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "two-sum-sorted",
+  "category": "two-pointers",
+  "label": "Two Sum (Sorted Array)",
+  "module": "src/algorithms/two-pointers/two-sum-sorted.ts",
+  "entry": "twoSumSorted",
+  "meta": {
+    "mode": "practice",
+    "order": 610,
+    "summary": "Find the two indices in a sorted array whose values sum to the target.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "Sorted input unlocks two pointers — each step eliminates one element.",
+      "Without the sort assumption, fall back to a hashmap (still O(n) time, O(n) space)."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "sortedValues",
+        "target"
+      ],
+      "properties": {
+        "sortedValues": {
+          "type": "object"
+        },
+        "target": {
+          "type": "number"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "sortedValues",
+        "type": "json",
+        "default": "[2,7,11,15]",
+        "hint": "JSON array of sorted numbers"
+      },
+      {
+        "name": "target",
+        "type": "number",
+        "default": "9",
+        "hint": "sum to find"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "sortedValues": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "target": 9
+        },
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "input": {
+          "sortedValues": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            9,
+            56,
+            90
+          ],
+          "target": 8
+        },
+        "expected": [
+          3,
+          4
+        ]
+      },
+      {
+        "input": {
+          "sortedValues": [
+            1,
+            2,
+            3
+          ],
+          "target": 100
+        },
+        "expected": null
+      }
+    ]
+  }
+}

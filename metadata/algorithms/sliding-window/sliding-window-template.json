@@ -1,0 +1,29 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "sliding-window-template",
+  "category": "sliding-window",
+  "label": "Sliding Window — Universal Template",
+  "module": "src/algorithms/sliding-window/sliding-window-template.ts",
+  "entry": "slidingWindowTemplate",
+  "meta": {
+    "mode": "practice",
+    "order": 510,
+    "summary": "Generic expand/shrink window helper for substring/subarray search problems.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(alphabet)"
+    },
+    "learningNotes": [
+      "Two phases per step: (1) expand by including s[right]; (2) while invalid, shrink left.",
+      "Pick `isValid` and `computeAnswer` to match the problem — that's the entire customization surface."
+    ],
+    "args": {
+      "type": "object",
+      "required": [],
+      "properties": {}
+    },
+    "runArgs": [],
+    "samples": [],
+    "templatePath": "src/algorithms/sliding-window/sliding-window-template.template.txt"
+  }
+}

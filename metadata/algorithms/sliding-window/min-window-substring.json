@@ -1,0 +1,73 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "min-window-substring",
+  "category": "sliding-window",
+  "label": "Minimum Window Substring",
+  "module": "src/algorithms/sliding-window/min-window-substring.ts",
+  "entry": "minWindowSubstring",
+  "meta": {
+    "mode": "practice",
+    "order": 512,
+    "summary": "Smallest substring of `source` that contains every character of `target` (counted).",
+    "complexity": {
+      "time": "O(n + m)",
+      "space": "O(alphabet)"
+    },
+    "learningNotes": [
+      "Track `satisfied` counter so the window-validity check is O(1).",
+      "Shrink while valid to record the best candidate; expand otherwise."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "source",
+        "target"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "source",
+        "type": "string",
+        "default": "ADOBECODEBANC",
+        "hint": "source text"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "default": "ABC",
+        "hint": "characters that must be covered"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "source": "ADOBECODEBANC",
+          "target": "ABC"
+        },
+        "expected": "BANC"
+      },
+      {
+        "input": {
+          "source": "a",
+          "target": "a"
+        },
+        "expected": "a"
+      },
+      {
+        "input": {
+          "source": "a",
+          "target": "aa"
+        },
+        "expected": ""
+      }
+    ]
+  }
+}

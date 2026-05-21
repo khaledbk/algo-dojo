@@ -1,0 +1,58 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "fibonacci-memo",
+  "category": "dynamic-programming",
+  "label": "Fibonacci (Memoized)",
+  "module": "src/algorithms/dynamic-programming/fibonacci-memo.ts",
+  "entry": "fibonacciMemo",
+  "meta": {
+    "mode": "practice",
+    "order": 710,
+    "summary": "Top-down DP for Fibonacci using a cache to drop the recursion to O(n).",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n) for the cache + O(n) recursion stack"
+    },
+    "learningNotes": [
+      "The 'overlapping subproblems' poster child: naive recursion is O(2ⁿ).",
+      "Bottom-up iteration with two rolling variables is the O(1)-space variant."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "index"
+      ],
+      "properties": {
+        "index": {
+          "type": "number"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "index",
+        "type": "number",
+        "default": "10",
+        "hint": "Fibonacci index"
+      }
+    ],
+    "samples": [
+      {
+        "input": 0,
+        "expected": 0
+      },
+      {
+        "input": 1,
+        "expected": 1
+      },
+      {
+        "input": 10,
+        "expected": 55
+      },
+      {
+        "input": 30,
+        "expected": 832040
+      }
+    ]
+  }
+}

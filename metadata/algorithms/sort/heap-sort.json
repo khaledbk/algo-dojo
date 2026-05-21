@@ -1,0 +1,39 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "heap-sort",
+  "category": "sort",
+  "label": "Heap Sort",
+  "module": "src/algorithms/sort/heap.ts",
+  "entry": "heapSort",
+  "meta": {
+    "mode": "measured",
+    "kind": "sort",
+    "order": 160,
+    "description": "Heap sort builds a max heap and repeatedly removes the largest value to the end of the array.",
+    "learningNotes": [
+      "It guarantees n log n time without recursion depth issues from bad pivots.",
+      "It is useful in practice because it connects heap theory with sorting."
+    ],
+    "technique": "Heap-Based",
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "bestCase": "O(n log n)",
+      "averageCase": "O(n log n)",
+      "worstCase": "O(n log n)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(n log n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 500,
+      "maxInputSize": 50000,
+      "benchmarkRepetitions": {
+        "floor": 2,
+        "scale": 8000
+      }
+    },
+    "isStable": false,
+    "isInPlace": true
+  }
+}

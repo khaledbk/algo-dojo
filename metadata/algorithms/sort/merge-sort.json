@@ -1,0 +1,40 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "merge-sort",
+  "category": "sort",
+  "label": "Merge Sort",
+  "module": "src/algorithms/sort/merge.ts",
+  "entry": "mergeSort",
+  "meta": {
+    "mode": "measured",
+    "kind": "sort",
+    "order": 140,
+    "description": "Merge sort divides the array, sorts each half, and merges the halves back together in order.",
+    "learningNotes": [
+      "It is a standard divide-and-conquer algorithm.",
+      "Its runtime remains stable even for bad input orderings.",
+      "This implementation keeps a merge buffer, so it trades extra memory for stable performance."
+    ],
+    "technique": "Divide and Conquer",
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "bestCase": "O(n log n)",
+      "averageCase": "O(n log n)",
+      "worstCase": "O(n log n)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(n log n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 500,
+      "maxInputSize": 50000,
+      "benchmarkRepetitions": {
+        "floor": 2,
+        "scale": 8000
+      }
+    },
+    "isStable": true,
+    "isInPlace": false
+  }
+}

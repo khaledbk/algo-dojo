@@ -1,0 +1,39 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "selection-sort",
+  "category": "sort",
+  "label": "Selection Sort",
+  "module": "src/algorithms/sort/selection.ts",
+  "entry": "selectionSort",
+  "meta": {
+    "mode": "measured",
+    "kind": "sort",
+    "order": 130,
+    "description": "Selection sort repeatedly selects the smallest remaining value and places it in front.",
+    "learningNotes": [
+      "It performs fewer swaps than bubble sort, but still scans the unsorted tail each round.",
+      "Its measured curve should still resemble other quadratic sorts."
+    ],
+    "technique": "Incremental",
+    "complexity": {
+      "time": "O(n²)",
+      "space": "O(1)",
+      "bestCase": "O(n²)",
+      "averageCase": "O(n²)",
+      "worstCase": "O(n²)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(n²)"
+    },
+    "defaults": {
+      "minInputSize": 5,
+      "defaultMaxInputSize": 100,
+      "maxInputSize": 50000,
+      "benchmarkRepetitions": {
+        "floor": 2,
+        "scale": 6000
+      }
+    },
+    "isStable": false,
+    "isInPlace": true
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "knapsack-01",
+  "category": "dynamic-programming",
+  "label": "0/1 Knapsack",
+  "module": "src/algorithms/dynamic-programming/knapsack-01.ts",
+  "entry": "knapsack01",
+  "meta": {
+    "mode": "practice",
+    "order": 713,
+    "summary": "Maximum total value of items packed into a fixed-capacity knapsack, each item used at most once.",
+    "complexity": {
+      "time": "O(n * capacity)",
+      "space": "O(capacity) with the 1-D rolling array"
+    },
+    "learningNotes": [
+      "Iterate weight DESC to avoid reusing the same item — that's the 0/1 vs unbounded discriminator.",
+      "If capacity is huge but values are small, swap dimensions and DP over total value instead."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "items",
+        "capacity"
+      ],
+      "properties": {
+        "items": {
+          "type": "object"
+        },
+        "capacity": {
+          "type": "number"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "items",
+        "type": "json",
+        "default": "[{\"weight\":1,\"value\":1},{\"weight\":3,\"value\":4},{\"weight\":4,\"value\":5},{\"weight\":5,\"value\":7}]",
+        "hint": "JSON array of { weight, value } items"
+      },
+      {
+        "name": "capacity",
+        "type": "number",
+        "default": "7",
+        "hint": "max total weight"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "items": [
+            {
+              "weight": 1,
+              "value": 1
+            },
+            {
+              "weight": 3,
+              "value": 4
+            },
+            {
+              "weight": 4,
+              "value": 5
+            },
+            {
+              "weight": 5,
+              "value": 7
+            }
+          ],
+          "capacity": 7
+        },
+        "expected": 9
+      }
+    ]
+  }
+}

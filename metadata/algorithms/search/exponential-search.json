@@ -1,0 +1,39 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "exponential-search",
+  "category": "search",
+  "label": "Exponential Search",
+  "module": "src/algorithms/search/exponential.ts",
+  "entry": "exponentialSearch",
+  "meta": {
+    "mode": "measured",
+    "kind": "search",
+    "order": 240,
+    "description": "Exponential search grows the checked range quickly and then finishes with binary search inside that range.",
+    "learningNotes": [
+      "It is useful when the target is expected near the front of a sorted array.",
+      "Its growth pattern is still logarithmic because the range doubles each step.",
+      "This implementation copies the bounded slice before the final binary search, so its auxiliary space grows with that slice."
+    ],
+    "technique": "Range Expansion",
+    "complexity": {
+      "time": "O(log n)",
+      "space": "O(n)",
+      "bestCase": "O(1)",
+      "averageCase": "O(log n)",
+      "worstCase": "O(log n)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(log n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 2000,
+      "maxInputSize": 500000,
+      "benchmarkRepetitions": {
+        "floor": 400,
+        "scale": 500000
+      }
+    },
+    "requiresSortedInput": true
+  }
+}

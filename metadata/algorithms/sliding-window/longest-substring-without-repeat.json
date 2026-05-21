@@ -1,0 +1,58 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "longest-substring-without-repeat",
+  "category": "sliding-window",
+  "label": "Longest Substring Without Repeating Characters",
+  "module": "src/algorithms/sliding-window/longest-substring-without-repeat.ts",
+  "entry": "longestSubstringWithoutRepeat",
+  "meta": {
+    "mode": "practice",
+    "order": 511,
+    "summary": "Find the longest substring with all-unique characters using a sliding window.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(min(n, alphabet))"
+    },
+    "learningNotes": [
+      "Classic 'shrink left until valid' window pattern.",
+      "Tracking last-seen index lets you jump left in O(1) instead of incrementing."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "abcabcbb",
+        "hint": "text to scan"
+      }
+    ],
+    "samples": [
+      {
+        "input": "abcabcbb",
+        "expected": 3
+      },
+      {
+        "input": "bbbbb",
+        "expected": 1
+      },
+      {
+        "input": "pwwkew",
+        "expected": 3
+      },
+      {
+        "input": "",
+        "expected": 0
+      }
+    ]
+  }
+}

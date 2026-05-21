@@ -1,0 +1,40 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "quick-sort",
+  "category": "sort",
+  "label": "Quick Sort",
+  "module": "src/algorithms/sort/quick.ts",
+  "entry": "quickSort",
+  "meta": {
+    "mode": "measured",
+    "kind": "sort",
+    "order": 150,
+    "description": "Quick sort partitions around a pivot and recursively sorts the two sides.",
+    "learningNotes": [
+      "It is often one of the fastest practical sorting algorithms.",
+      "Its worst case is quadratic, but average performance tracks n log n.",
+      "This implementation sorts in place and pays recursion-stack space instead of an extra merge buffer."
+    ],
+    "technique": "Divide and Conquer",
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(log n)",
+      "bestCase": "O(n log n)",
+      "averageCase": "O(n log n)",
+      "worstCase": "O(n²)",
+      "auxiliarySpace": "O(log n)",
+      "graphOrder": "O(n log n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 500,
+      "maxInputSize": 50000,
+      "benchmarkRepetitions": {
+        "floor": 2,
+        "scale": 8000
+      }
+    },
+    "isStable": false,
+    "isInPlace": true
+  }
+}

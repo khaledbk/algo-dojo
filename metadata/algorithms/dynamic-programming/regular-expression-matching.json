@@ -1,0 +1,73 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "regular-expression-matching",
+  "category": "dynamic-programming",
+  "label": "Regular Expression Matching",
+  "module": "src/algorithms/dynamic-programming/regular-expression-matching.ts",
+  "entry": "regularExpressionMatching",
+  "meta": {
+    "mode": "practice",
+    "order": 721,
+    "summary": "Match a string against a pattern that supports `.` and `*`.",
+    "complexity": {
+      "time": "O(m * n)",
+      "space": "O(m * n)"
+    },
+    "learningNotes": [
+      "The hard part is `*`: it can mean zero copies of the previous token or one more consumed character.",
+      "This problem is a classic example of two-dimensional DP over text and pattern prefixes."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "text",
+        "pattern"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "aab",
+        "hint": "input string"
+      },
+      {
+        "name": "pattern",
+        "type": "string",
+        "default": "c*a*b",
+        "hint": "pattern with . and *"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "text": "aa",
+          "pattern": "a"
+        },
+        "expected": false
+      },
+      {
+        "input": {
+          "text": "aa",
+          "pattern": "a*"
+        },
+        "expected": true
+      },
+      {
+        "input": {
+          "text": "aab",
+          "pattern": "c*a*b"
+        },
+        "expected": true
+      }
+    ]
+  }
+}

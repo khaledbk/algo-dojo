@@ -1,0 +1,58 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "longest-common-prefix",
+  "category": "strings",
+  "label": "Longest Common Prefix",
+  "module": "src/algorithms/strings/longest-common-prefix.ts",
+  "entry": "longestCommonPrefix",
+  "meta": {
+    "mode": "practice",
+    "order": 412,
+    "summary": "Find the longest prefix shared by all input strings.",
+    "complexity": {
+      "time": "O(n*m) where n=strings, m=prefix length",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "Horizontal scan: shrink the candidate prefix until it matches every other string.",
+      "Vertical scan (compare column by column) is an equally-valid alternative."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "words"
+      ],
+      "properties": {
+        "words": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "words",
+        "type": "json",
+        "default": "[\"flower\",\"flow\",\"flight\"]",
+        "hint": "JSON array of strings"
+      }
+    ],
+    "samples": [
+      {
+        "input": [
+          "flower",
+          "flow",
+          "flight"
+        ],
+        "expected": "fl"
+      },
+      {
+        "input": [
+          "dog",
+          "racecar",
+          "car"
+        ],
+        "expected": ""
+      }
+    ]
+  }
+}

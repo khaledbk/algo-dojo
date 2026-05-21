@@ -1,0 +1,63 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "max-sum-subarray-of-size-k",
+  "category": "sliding-window",
+  "label": "Maximum Sum Subarray of Size K",
+  "module": "src/algorithms/sliding-window/max-sum-subarray-of-size-k.ts",
+  "entry": "maxSumSubarrayOfSizeK",
+  "meta": {
+    "mode": "practice",
+    "order": 513,
+    "summary": "Find the maximum sum of any contiguous subarray of fixed size k.",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    },
+    "learningNotes": [
+      "Fixed-size window: slide by adding the entering element and removing the leaving one.",
+      "Naive O(n*k) is the warm-up; the O(n) sliding sum is the standard answer."
+    ],
+    "args": {
+      "type": "object",
+      "required": ["values", "windowSize"],
+      "properties": {
+        "values": {
+          "type": "object"
+        },
+        "windowSize": {
+          "type": "number"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "values",
+        "type": "json",
+        "default": "[2,1,5,1,3,2]",
+        "hint": "JSON array of numbers"
+      },
+      {
+        "name": "windowSize",
+        "type": "number",
+        "default": "3",
+        "hint": "fixed window size"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "values": [2, 1, 5, 1, 3, 2],
+          "windowSize": 3
+        },
+        "expected": 9
+      },
+      {
+        "input": {
+          "values": [2, 3, 4, 1, 5],
+          "windowSize": 2
+        },
+        "expected": 7
+      }
+    ]
+  }
+}

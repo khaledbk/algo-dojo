@@ -1,0 +1,73 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "egg-drop",
+  "category": "dynamic-programming",
+  "label": "Egg Drop",
+  "module": "src/algorithms/dynamic-programming/egg-drop.ts",
+  "entry": "eggDrop",
+  "meta": {
+    "mode": "practice",
+    "order": 716,
+    "summary": "Find the minimum number of moves needed to determine the critical floor with a limited number of eggs.",
+    "complexity": {
+      "time": "O(eggs * answer)",
+      "space": "O(eggs)"
+    },
+    "learningNotes": [
+      "This moves-based recurrence asks how many floors become testable after one more move, not which floor to try first.",
+      "The recurrence works because one move splits the future into egg-breaks and egg-survives subproblems."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "eggs",
+        "floors"
+      ],
+      "properties": {
+        "eggs": {
+          "type": "number"
+        },
+        "floors": {
+          "type": "number"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "eggs",
+        "type": "number",
+        "default": "2",
+        "hint": "number of eggs"
+      },
+      {
+        "name": "floors",
+        "type": "number",
+        "default": "6",
+        "hint": "number of floors"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "eggs": 1,
+          "floors": 2
+        },
+        "expected": 2
+      },
+      {
+        "input": {
+          "eggs": 2,
+          "floors": 6
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "eggs": 3,
+          "floors": 14
+        },
+        "expected": 4
+      }
+    ]
+  }
+}

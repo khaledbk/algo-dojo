@@ -1,0 +1,60 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "four-key-keyboard",
+  "category": "dynamic-programming",
+  "label": "Four-Key Keyboard",
+  "module": "src/algorithms/dynamic-programming/four-key-keyboard.ts",
+  "entry": "fourKeyKeyboard",
+  "meta": {
+    "mode": "practice",
+    "order": 717,
+    "summary": "Maximize the number of A characters produced with a keyboard that supports type, select all, copy, and paste.",
+    "complexity": {
+      "time": "O(n²)",
+      "space": "O(n)"
+    },
+    "learningNotes": [
+      "The key breakpoint is where you stop typing raw A characters and switch into copy-paste mode.",
+      "The recurrence compares one more typed A against every possible select-copy breakpoint."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "keystrokes"
+      ],
+      "properties": {
+        "keystrokes": {
+          "type": "number"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "keystrokes",
+        "type": "number",
+        "default": "7",
+        "hint": "number of allowed key presses"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "keystrokes": 3
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "keystrokes": 7
+        },
+        "expected": 9
+      },
+      {
+        "input": {
+          "keystrokes": 9
+        },
+        "expected": 16
+      }
+    ]
+  }
+}

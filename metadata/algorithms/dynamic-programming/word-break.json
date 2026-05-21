@@ -1,0 +1,85 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "word-break",
+  "category": "dynamic-programming",
+  "label": "Word Break",
+  "module": "src/algorithms/dynamic-programming/word-break.ts",
+  "entry": "wordBreak",
+  "meta": {
+    "mode": "practice",
+    "order": 714,
+    "summary": "Decide whether a string can be segmented into dictionary words.",
+    "complexity": {
+      "time": "O(n * words * avgWordLength)",
+      "space": "O(n)"
+    },
+    "learningNotes": [
+      "Treat each index as a state: reachable[i] means the prefix ending before i can be segmented.",
+      "This is a classic bridge between recursion, memoization, and bottom-up dynamic programming."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "text",
+        "dictionary"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "dictionary": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "leetcode",
+        "hint": "string to segment"
+      },
+      {
+        "name": "dictionary",
+        "type": "json",
+        "default": "[\"leet\",\"code\"]",
+        "hint": "JSON array of allowed words"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "text": "leetcode",
+          "dictionary": [
+            "leet",
+            "code"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "input": {
+          "text": "applepenapple",
+          "dictionary": [
+            "apple",
+            "pen"
+          ]
+        },
+        "expected": true
+      },
+      {
+        "input": {
+          "text": "catsandog",
+          "dictionary": [
+            "cats",
+            "dog",
+            "sand",
+            "and",
+            "cat"
+          ]
+        },
+        "expected": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "binary-search",
+  "category": "search",
+  "label": "Binary Search",
+  "module": "src/algorithms/search/binary.ts",
+  "entry": "binarySearch",
+  "meta": {
+    "mode": "measured",
+    "kind": "search",
+    "order": 220,
+    "description": "Binary search repeatedly cuts a sorted array in half to find the target range quickly.",
+    "learningNotes": [
+      "It only works correctly on sorted input.",
+      "Each comparison removes half of the remaining search space."
+    ],
+    "technique": "Divide and Conquer",
+    "complexity": {
+      "time": "O(log n)",
+      "space": "O(1)",
+      "bestCase": "O(1)",
+      "averageCase": "O(log n)",
+      "worstCase": "O(log n)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(log n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 2000,
+      "maxInputSize": 500000,
+      "benchmarkRepetitions": {
+        "floor": 400,
+        "scale": 500000
+      }
+    },
+    "requiresSortedInput": true
+  }
+}

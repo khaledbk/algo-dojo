@@ -1,0 +1,73 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "kmp-string-matching",
+  "category": "strings",
+  "label": "KMP String Matching",
+  "module": "src/algorithms/strings/kmp-string-matching.ts",
+  "entry": "kmpStringMatching",
+  "meta": {
+    "mode": "practice",
+    "order": 414,
+    "summary": "Find the first occurrence of a pattern in a text using the prefix-function table.",
+    "complexity": {
+      "time": "O(text + pattern)",
+      "space": "O(pattern)"
+    },
+    "learningNotes": [
+      "KMP avoids re-checking characters by jumping with the longest-prefix-suffix table.",
+      "It is a clean example of preprocessing extra structure to keep the main scan linear."
+    ],
+    "args": {
+      "type": "object",
+      "required": [
+        "text",
+        "pattern"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "abxabcabcaby",
+        "hint": "text to scan"
+      },
+      {
+        "name": "pattern",
+        "type": "string",
+        "default": "abcaby",
+        "hint": "pattern to find"
+      }
+    ],
+    "samples": [
+      {
+        "input": {
+          "text": "abxabcabcaby",
+          "pattern": "abcaby"
+        },
+        "expected": 6
+      },
+      {
+        "input": {
+          "text": "aaaaa",
+          "pattern": "bba"
+        },
+        "expected": -1
+      },
+      {
+        "input": {
+          "text": "needle",
+          "pattern": ""
+        },
+        "expected": 0
+      }
+    ]
+  }
+}

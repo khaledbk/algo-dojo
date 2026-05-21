@@ -1,0 +1,52 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "longest-increasing-subsequence",
+  "category": "dynamic-programming",
+  "label": "Longest Increasing Subsequence",
+  "module": "src/algorithms/dynamic-programming/longest-increasing-subsequence.ts",
+  "entry": "longestIncreasingSubsequence",
+  "meta": {
+    "mode": "practice",
+    "order": 712,
+    "summary": "Length of the longest strictly-increasing subsequence (Patience-sort variant).",
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(n)"
+    },
+    "learningNotes": [
+      "The `tails` array does NOT contain a real LIS — only its length is meaningful.",
+      "Plain DP is O(n²); the binary-search variant is the standard optimized answer."
+    ],
+    "args": {
+      "type": "object",
+      "required": ["values"],
+      "properties": {
+        "values": {
+          "type": "object"
+        }
+      }
+    },
+    "runArgs": [
+      {
+        "name": "values",
+        "type": "json",
+        "default": "[10,9,2,5,3,7,101,18]",
+        "hint": "JSON array of numbers"
+      }
+    ],
+    "samples": [
+      {
+        "input": [10, 9, 2, 5, 3, 7, 101, 18],
+        "expected": 4
+      },
+      {
+        "input": [0, 1, 0, 3, 2, 3],
+        "expected": 4
+      },
+      {
+        "input": [7, 7, 7, 7, 7, 7, 7],
+        "expected": 1
+      }
+    ]
+  }
+}

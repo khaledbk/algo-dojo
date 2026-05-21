@@ -1,0 +1,38 @@
+{
+  "$schema": "../../_schemas/algorithm.schema.json",
+  "key": "linear-search",
+  "category": "search",
+  "label": "Linear Search",
+  "module": "src/algorithms/search/linear.ts",
+  "entry": "linearSearch",
+  "meta": {
+    "mode": "measured",
+    "kind": "search",
+    "order": 210,
+    "description": "Linear search scans one value at a time until it finds the target or reaches the end.",
+    "learningNotes": [
+      "It works on any array without pre-sorting.",
+      "Searching for a missing value or the last value shows the worst-case path."
+    ],
+    "technique": "Brute Force",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)",
+      "bestCase": "O(1)",
+      "averageCase": "O(n)",
+      "worstCase": "O(n)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 1000,
+      "maxInputSize": 500000,
+      "benchmarkRepetitions": {
+        "floor": 200,
+        "scale": 400000
+      }
+    },
+    "requiresSortedInput": false
+  }
+}
