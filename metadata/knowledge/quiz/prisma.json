@@ -1,0 +1,159 @@
+{
+  "kind": "qcm",
+  "moduleKey": "prisma",
+  "topic": "Data & Storage",
+  "moduleLabel": "Prisma",
+  "description": "Prisma essentials: migrate dev vs deploy, db push, interactive transactions, raw query safety, serverless pooling, relations, select vs include.",
+  "version": 1,
+  "passingScore": 22,
+  "questions": [
+    {
+      "id": "prisma-migrate-dev-vs-deploy",
+      "prompt": "Which Prisma command should be used to apply migrations in production?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "`prisma migrate deploy` applies committed migrations idempotently and never tries to create new ones. `migrate dev` is for local authoring and may reset the database.",
+      "answers": [
+        { "id": "a", "label": "`prisma migrate dev`", "isCorrect": false },
+        { "id": "b", "label": "`prisma migrate deploy`", "isCorrect": true },
+        { "id": "c", "label": "`prisma db push`", "isCorrect": false },
+        { "id": "d", "label": "`prisma generate`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "prisma-db-push-when",
+      "prompt": "When is `prisma db push` appropriate?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`db push` syncs schema to the database without creating a migration history. It is fine for prototypes and scratch databases but unsafe for production.",
+      "answers": [
+        { "id": "a", "label": "Production releases.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Rapid prototyping where migration history is not needed.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Rolling back to a previous migration.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Seeding test data.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "prisma-itx",
+      "prompt": "Which Prisma API gives you an interactive transaction with multiple awaited statements that commit or rollback together?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "`prisma.$transaction(async (tx) => {...})` opens an interactive transaction. The array form `$transaction([a, b])` is non-interactive batched execution.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "`prisma.$transaction([...])`",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "`prisma.$transaction(async (tx) => { ... })`",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "`prisma.$executeRaw`", "isCorrect": false },
+        { "id": "d", "label": "`prisma.$connect`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "prisma-raw-injection",
+      "prompt": "Which Prisma raw API safely parameterizes a user-supplied value?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Tagged-template forms (`$queryRaw` and `$executeRaw`) parameterize interpolations. The `Unsafe` variants concatenate strings and are SQL-injection vectors.",
+      "answers": [
+        { "id": "a", "label": "`$queryRawUnsafe(...)`", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "`$queryRaw` with a tagged template literal",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "`$executeRawUnsafe(...)`", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "`prisma.user.findManyRaw(...)`",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "prisma-connection-pool",
+      "prompt": "Why does running PrismaClient in a serverless function often exhaust the database's connection pool?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Each cold-started instance opens its own pool. Many concurrent invocations multiply connections quickly. Solutions: an external pooler (PgBouncer, Prisma Accelerate, Data Proxy) and `connection_limit` per instance.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Prisma leaks file handles.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Each function instance opens its own pool, multiplying connections.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Serverless functions cannot use TCP.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Prisma forces SSL renegotiation per query.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "prisma-implicit-many-to-many",
+      "prompt": "True or false: declaring a many-to-many relation in Prisma always requires you to define an explicit join model.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Prisma supports implicit many-to-many (e.g. `posts Post[]` / `tags Tag[]`); it manages the join table for you. You only define an explicit join model when you need extra fields on the relation.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "prisma-select-vs-include",
+      "prompt": "What is the difference between `select` and `include` in a Prisma query?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`select` replaces the default field set with only the fields you list. `include` keeps all scalar fields and adds related records. You cannot use both at the same level.",
+      "answers": [
+        { "id": "a", "label": "They are aliases.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "`select` picks specific fields; `include` keeps scalars and pulls in relations.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "`include` is only for raw queries.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "`select` is only for write operations.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

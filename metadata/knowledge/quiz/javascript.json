@@ -1,0 +1,479 @@
+{
+  "kind": "qcm",
+  "moduleKey": "javascript",
+  "topic": "Frontend",
+  "moduleLabel": "JavaScript",
+  "description": "JavaScript fundamentals: equality, types, event loop, closures, scope, this, objects, promises, prototypes, event flow, memory management, arrays, and advanced function mechanics.",
+  "version": 1,
+  "passingScore": 75,
+  "questions": [
+    {
+      "id": "js-equality",
+      "prompt": "Which expression evaluates to true?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "`===` checks value and type. `null == undefined` is true via loose equality but `null === undefined` is false. `NaN === NaN` is always false.",
+      "answers": [
+        { "id": "a", "label": "NaN === NaN", "isCorrect": false },
+        { "id": "b", "label": "null === undefined", "isCorrect": false },
+        { "id": "c", "label": "null == undefined", "isCorrect": true },
+        { "id": "d", "label": "[] === []", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "js-typeof-null",
+      "prompt": "What does `typeof null` return?",
+      "level": "easy",
+      "score": 3,
+      "type": "multiple-choice",
+      "explanation": "A long-standing JavaScript quirk: `typeof null` returns the string `'object'`.",
+      "answers": [
+        { "id": "a", "label": "'null'", "isCorrect": false },
+        { "id": "b", "label": "'object'", "isCorrect": true },
+        { "id": "c", "label": "'undefined'", "isCorrect": false },
+        { "id": "d", "label": "'number'", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "js-event-loop-order",
+      "prompt": "Inside the same tick, which queue is drained first by the event loop?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Microtasks (Promise callbacks, queueMicrotask, MutationObserver) drain fully before the next macrotask (setTimeout, setImmediate, I/O).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Macrotasks (setTimeout, setImmediate)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Microtasks (Promise callbacks, queueMicrotask)",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Rendering tasks", "isCorrect": false },
+        { "id": "d", "label": "I/O callbacks", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "js-closure",
+      "prompt": "True or false: a closure captures variables by value at the moment the inner function is created.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Closures capture variables by reference to their lexical binding. The inner function sees the latest value of the captured binding, not a snapshot.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "js-let-var-hoisting",
+      "prompt": "What happens when you read a `let`-declared variable before its declaration line is reached?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`let` and `const` are hoisted but live in the Temporal Dead Zone until the declaration is executed; accessing them throws a ReferenceError.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Returns `undefined` (like `var`)",
+          "isCorrect": false
+        },
+        { "id": "b", "label": "Returns `null`", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "Throws a ReferenceError (Temporal Dead Zone)",
+          "isCorrect": true
+        },
+        { "id": "d", "label": "Throws a TypeError", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "js-this-arrow",
+      "prompt": "How is `this` bound inside an arrow function?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Arrow functions do not have their own `this`; they inherit it from the enclosing lexical scope. `.call`, `.apply`, and `.bind` cannot change it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Bound to the call site, like a regular function.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Bound to the enclosing lexical scope.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Always bound to the global object.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Always bound to `undefined`.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-shallow-copy",
+      "prompt": "Which expression produces a shallow copy of an object `o`?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "`{ ...o }` and `Object.assign({}, o)` both produce shallow copies. `JSON.parse(JSON.stringify(o))` is a deep clone but loses functions, Dates, Maps, Sets, and circular refs.",
+      "answers": [
+        { "id": "a", "label": "`{ ...o }`", "isCorrect": true },
+        { "id": "b", "label": "`o.copy()`", "isCorrect": false },
+        { "id": "c", "label": "`new Object(o)`", "isCorrect": false },
+        { "id": "d", "label": "`Object.freeze(o)`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "js-promise-all-vs-allsettled",
+      "prompt": "What is the key difference between `Promise.all` and `Promise.allSettled`?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "`Promise.all` short-circuits and rejects on the first rejection. `Promise.allSettled` waits for every promise and returns an array of `{status, value|reason}`.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "`allSettled` runs promises sequentially; `all` runs them in parallel.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "`all` rejects on first failure; `allSettled` always resolves with per-promise status.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "`allSettled` only works with async/await.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "There is no difference; `allSettled` is an alias.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-prototype-lookup",
+      "prompt": "Where do JavaScript objects look up a property if it does not exist directly on the object itself?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Objects look up the prototype chain via their internal prototype linkage until the target property is found or the chain terminates at null.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Inside the global execution context.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Up the prototype chain via its internal prototype reference.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Within the neighboring block scope arrays.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Inside the parent class constructor parameters.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-strict-mode-variables",
+      "prompt": "What occurs when trying to assign a value to an undeclared variable in strict mode (`'use strict'`)?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Strict mode throws a ReferenceError when attempting to assign a value to an unallocated variable identifier, preventing accidental global scope leakage.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The runtime creates a global variable silently.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It throws a ReferenceError.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The variable becomes local to the current function.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The expression evaluates directly to undefined.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-event-delegation",
+      "prompt": "What mechanical capability of the browser DOM structure makes event delegation performant?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Event delegation relies entirely on event bubbling, where actions triggered on deep child nodes bubble upwards to parent elements containing a single unified listener.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Event capturing down to target elements.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Event bubbling upwards through parent nodes.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The rendering pipeline layout calculations.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Strict asynchronous task execution ordering.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-generator-returns",
+      "prompt": "What structural object is yielded when invoking a generator function directly?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Invoking a generator function does not run its body immediately; it returns an Iterator object containing a next method to control step-by-step execution.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A microtask resolution promise.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An Iterator object containing a next method.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A frozen flat array containing all computed values.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A callback wrapper tracking call executions.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-weakmap-garbage-collection",
+      "prompt": "Why would a developer select a WeakMap instead of a standard Map when caching structural metadata about DOM elements?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "WeakMap retains weak references to object keys. If a DOM element key is removed elsewhere, it can be cleared out by garbage collection, preventing memory leaks.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "WeakMap elements sort keys automatically to accelerate loop speeds.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "WeakMap permits weak key references, allowing automated garbage collection of detached elements.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "WeakMap serializes keys to ensure rapid deep comparisons.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "WeakMap instances skip the main microtask loop completely.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-proxy-traps",
+      "prompt": "Which language feature wraps a base object to intercept and redefine fundamental operations like property lookup or assignment?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "The Proxy object wraps a target element and customizes core behaviors using handler traps like get, set, or defineProperty.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Object.defineProperty descriptors",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The Proxy object configuration constructor",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Symbol.iterator generators",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Reflect metadata prototype extensions",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-promise-constructor-sync",
+      "prompt": "True or false: Code inside a Promise constructor executor function executes synchronously.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "The executor function of a Promise runs immediately and synchronously. Only the callbacks passed to `.then()` or `.catch()` are scheduled asynchronously in the microtask queue.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "js-promise-chaining-return",
+      "prompt": "If a `.then()` block handles a resolved Promise but returns a plain string instead of a new Promise, what happens to the subsequent chained `.then()` block?",
+      "level": "hard",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Returning a non-promise value from a handler wraps that value into an immediately resolved Promise, making it accessible as an argument to the next link in the chain.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The chain breaks and throws an unhandled rejection error.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The value is wrapped into a resolved Promise, passing the string directly to the next block handler.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Execution pauses until a separate trigger activates manually.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The value gets dumped into global memory space.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-array-non-mutating",
+      "prompt": "Which of these Array prototype methods returns a fresh array without modifying the original array instance?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "`filter` produces a shallow copy containing elements that pass the logical condition. Methods like `push`, `reverse`, and `splice` modify the array in place.",
+      "answers": [
+        { "id": "a", "label": "`splice()`", "isCorrect": false },
+        { "id": "b", "label": "`reverse()`", "isCorrect": false },
+        { "id": "c", "label": "`filter()`", "isCorrect": true },
+        { "id": "d", "label": "`push()`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "js-array-flatmap",
+      "prompt": "What is the primary operational advantage of using `Array.prototype.flatMap()` over combining `map()` and `flat(1)`?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`flatMap` is functionally identical to a map followed by a flat of depth 1, but it is more efficient because it avoids allocating a temporary intermediate array structure.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It flattens deeply nested structures recursively.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It avoids allocating a temporary intermediate array structure by mapping and flattening in a single pass.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It enables asynchronous mapping operations.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It processes elements from right to left.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-function-rest-vs-arguments",
+      "prompt": "What is a major structural difference between the legacy `arguments` object and ES6 rest parameters (`...args`)?",
+      "level": "mid",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Rest parameters generate a real Array instance, granting full access to methods like `map` or `filter`. The `arguments` object is an array-like structure lacking these methods natively.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are exactly identical.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Rest parameters create a real Array instance; the legacy arguments object is an array-like structure without array methods.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Arguments can only track string types.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Rest parameters break execution context bindings.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "js-function-currying",
+      "prompt": "What functional programming technique transforms a function that accepts multiple parameters into a sequential chain of functions that each take a single parameter?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Currying breaks down a multi-argument function into unary functions executing sequentially until all criteria are fulfilled.",
+      "answers": [
+        { "id": "a", "label": "Memoization", "isCorrect": false },
+        { "id": "b", "label": "Composition", "isCorrect": false },
+        { "id": "c", "label": "Currying", "isCorrect": true },
+        { "id": "d", "label": "Debouncing", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../_schemas/exam.schema.json",
+  "key": "quick",
+  "category": "preset",
+  "label": "Quick exam (≈ 15 min)",
+  "module": null,
+  "meta": {
+    "details": "1 quiz module · 1 assessment module · 1 challenge",
+    "quiz": 1,
+    "assessment": 1,
+    "challenges": 1,
+    "timeBudgetMin": 15
+  }
+}

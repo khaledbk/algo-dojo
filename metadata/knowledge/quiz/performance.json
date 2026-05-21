@@ -1,0 +1,279 @@
+{
+  "kind": "qcm",
+  "moduleKey": "performance",
+  "topic": "Performance",
+  "moduleLabel": "Performance and Latency",
+  "description": "Performance and concurrency practice questions: percentiles, threads vs processes, locks, deadlock, GC, race conditions.",
+  "version": 2,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "performance-p99-meaning",
+      "prompt": "What does p99 latency describe?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "p99 is the latency below which 99 percent of requests complete, making it a strong signal for tail behavior.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The average latency over all requests.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The slowest request in the sample.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The latency value that 99 percent of requests beat.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The latency after removing all outliers.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "performance-cache-correctness-debt",
+      "prompt": "True or false: a cache is an unqualified win once it makes one benchmark faster, even if invalidation has not been proven.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Caches create correctness risk until invalidation and freshness behavior are actually proven.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "performance-high-utilization-latency",
+      "prompt": "Why does very high utilization often increase latency sharply even before the system is fully saturated?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Queueing delay grows quickly as utilization rises, so near-full systems accumulate wait time and tail latency spikes.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because CPU instructions become less deterministic at high utilization.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because queueing delay rises as systems spend more time waiting for scarce capacity.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because p99 automatically becomes equal to p50.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because caches are always disabled under high load.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "perf-concurrency-vs-parallelism",
+      "prompt": "What is the difference between concurrency and parallelism?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Concurrency = dealing with many things at once (interleaved progress). Parallelism = doing many things at the same instant (simultaneous execution on multiple cores). A single-core CPU can be concurrent but not parallel.",
+      "answers": [
+        { "id": "a", "label": "They are synonyms.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Concurrency is structuring work to make progress on many tasks; parallelism is actually executing them simultaneously.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Concurrency requires multiple cores; parallelism does not.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Parallelism is impossible on modern CPUs.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "perf-deadlock-conditions",
+      "prompt": "Which set of conditions must all hold simultaneously for a deadlock to occur (Coffman conditions)?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Mutual exclusion + hold-and-wait + no preemption + circular wait. Breaking any one of the four prevents deadlock (e.g., total lock ordering breaks circular wait).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Mutual exclusion, hold-and-wait, no preemption, circular wait.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Atomicity, consistency, isolation, durability.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Latency, throughput, jitter, packet loss.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Read, write, modify, commit.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "perf-mutex-vs-semaphore",
+      "prompt": "What is the key conceptual difference between a mutex and a counting semaphore?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A mutex protects mutual exclusion: it has an owner and only the owner can release it. A counting semaphore is a signaling primitive that allows up to N concurrent holders; ownership is not enforced.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are identical, just different names.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A mutex enforces exclusive ownership; a semaphore is a counter for signaling that allows up to N holders without ownership.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A mutex is faster than any semaphore.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A semaphore can only count to one.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "perf-race-condition",
+      "prompt": "In concurrent code, what is a race condition?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A race condition is when the correctness of a program depends on the relative timing/interleaving of operations on shared state. Fix: synchronization, atomic operations, immutability, or message passing.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "When two threads run on the same CPU.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "When the result depends on the unpredictable interleaving of concurrent operations on shared state.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "When the network is faster than the CPU.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "When a thread runs faster than expected.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "perf-thread-vs-process",
+      "prompt": "At the OS level, the main difference between a thread and a process is:",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Threads of the same process share the address space (heap, file descriptors); processes are isolated and communicate via IPC. Threads have lower context-switch and creation cost but weaker isolation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Threads use more memory than processes.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Threads share an address space within a process; processes are isolated and communicate via IPC.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Processes can never run in parallel.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Threads cannot be scheduled by the OS.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "perf-amortized-analysis",
+      "prompt": "In algorithm analysis, why is the amortized cost of `push` on a dynamic array (with doubling capacity) considered O(1)?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Most pushes are O(1); only occasional resize copies are O(n). Spread across N pushes, the total work is O(N), so amortized per push is O(1).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because resizing never happens.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because the rare O(n) resize cost amortizes to O(1) per operation across a sequence of pushes.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because the array is always pre-allocated.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because all operations are O(log n).",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "perf-tail-latency-fanout",
+      "prompt": "True or false: when a request fans out to many backend calls, the user-perceived latency is dominated by the average backend latency.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "False. With high fan-out, the slowest call dominates: the user waits for the worst tail latency. This is why p99 (and tail-tolerant techniques like hedged requests) matter more than the average in fan-out architectures.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    }
+  ]
+}

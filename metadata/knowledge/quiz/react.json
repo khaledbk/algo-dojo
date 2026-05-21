@@ -1,0 +1,209 @@
+{
+  "kind": "qcm",
+  "moduleKey": "react",
+  "topic": "Frontend",
+  "moduleLabel": "React",
+  "description": "React essentials: keys, hooks rules, `useMemo`, Context re-renders, StrictMode, controlled inputs, Suspense.",
+  "version": 1,
+  "passingScore": 25,
+  "questions": [
+    {
+      "id": "react-keys",
+      "prompt": "Why are `key` props required on list items?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Keys give React a stable identity for each element across renders so it can match, reorder, and reuse components instead of recreating them.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "For accessibility screen readers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To give each element a stable identity for diffing across renders.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "To allow CSS selectors.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "They are purely a TypeScript requirement.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "react-key-index-anti",
+      "prompt": "Why is using the array index as `key` for a reorderable list a problem?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Index-as-key associates state with the position, not the item. When the list reorders, React reuses the wrong component state (inputs, focus, animations).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It breaks TypeScript inference.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It associates component state with the position instead of the item.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It forces a full unmount on every render.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Indexes are not unique enough for React.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "react-hooks-rules",
+      "prompt": "What is the most important rule of hooks?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Hooks must be called in the same order on every render: at the top level, never inside conditionals, loops, or nested functions.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Hooks can be called anywhere as long as they return.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Hooks must be called in the same order on every render.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Hooks must be called inside `useEffect`.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Hooks must be declared with `function*`.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "react-usememo-purpose",
+      "prompt": "What is the primary purpose of `useMemo`?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`useMemo` caches the result of an expensive calculation (or stabilizes a referential value) across renders when its deps are unchanged. It is not a free 'make-it-faster' button.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To skip re-renders entirely.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To cache a computed value or stable reference between renders.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "To replace `useState`.", "isCorrect": false },
+        { "id": "d", "label": "To run side effects.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "react-context-rerenders",
+      "prompt": "True or false: components that consume a Context re-render whenever any property of the provider's value object changes by reference.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "Context propagates by reference identity of the `value`. A fresh object on every render forces all consumers to re-render — a common performance pitfall.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "react-strict-mode",
+      "prompt": "In React 18 development mode, why does `StrictMode` double-invoke effects?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Double-invocation surfaces bugs caused by effects that are not idempotent or that fail to clean up — preparing the codebase for future reusable-state features.",
+      "answers": [
+        { "id": "a", "label": "To stress-test the GPU.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "To surface effects that are not idempotent or that leak.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "It is a bug in React 18.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "To enable concurrent rendering.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "react-controlled-input",
+      "prompt": "A controlled `<input>` in React is one whose value is:",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "A controlled input has its value driven by React state; an uncontrolled one keeps state in the DOM and is read via a ref.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Driven by React state via `value` and `onChange`.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Driven by the DOM and read via a ref.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Driven by a Redux store only.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Read-only.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "react-suspense",
+      "prompt": "What does `<Suspense>` allow you to do?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Suspense declaratively renders a fallback while a child is waiting (lazy component, data fetcher integrated with Suspense, or React Server Components stream).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Throttle network requests automatically.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Declaratively render a fallback while a child is waiting on something async.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Force every child to re-render.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Disable concurrent rendering.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

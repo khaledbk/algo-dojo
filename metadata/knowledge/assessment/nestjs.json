@@ -1,0 +1,25 @@
+{
+  "kind": "assessment",
+  "moduleKey": "nestjs",
+  "topic": "Backend",
+  "moduleLabel": "NestJS",
+  "description": "Open-answer NestJS questions: modular monolith vs microservices, when to extract a service, enforcing module boundaries.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 6,
+  "questions": [
+    {
+      "id": "nest-modular-monolith",
+      "prompt": "You are starting a new product with one team. Argue for or against shipping it as a NestJS modular monolith vs a set of microservices on day one.",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Default to a modular monolith. With one team, microservices buy you operational complexity (deployments, observability across services, network failures, eventual consistency, schema versioning) before you have the boundaries to justify them. NestJS modules and clear bounded contexts let you keep separation of concerns inside one deployable. Extract a service only when a module has independent scaling, independent release cadence, or a hard ownership boundary that the monolith cannot enforce. The trade-off accepted: a monolith can become a 'big ball of mud' if module boundaries are not respected — enforce them with module exports, lint rules on cross-module imports, and architectural tests. Microservices first is only justified when there is real heterogeneity, regulatory isolation, or scaling asymmetry from day one.",
+      "gradingRubric": [
+        "Recommends modular monolith as the default for a single team.",
+        "Names concrete microservice costs (ops, observability, eventual consistency, schema versioning).",
+        "Mentions extracting a service only on real triggers (scaling, ownership, release cadence).",
+        "Acknowledges the monolith risk and how to keep boundaries enforced."
+      ]
+    }
+  ]
+}

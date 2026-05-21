@@ -1,0 +1,25 @@
+{
+  "kind": "assessment",
+  "moduleKey": "nextjs",
+  "topic": "Frontend",
+  "moduleLabel": "Next.js (App Router)",
+  "description": "Open-answer Next.js questions: React Server Components vs Client Components, composition, serialization boundary, cache semantics.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 6,
+  "questions": [
+    {
+      "id": "next-rsc-vs-csr",
+      "prompt": "Explain when you would render a feature as a React Server Component vs a Client Component in a Next.js App Router app, and the trade-offs.",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Default to Server Components: they fetch data on the server, keep secrets and ORM clients off the wire, ship zero JS for non-interactive UI, and stream HTML. Use Client Components for anything that needs interactivity, browser APIs, local state, effects, or third-party UI libraries that depend on those. Trade-offs: RSCs cannot use hooks or event handlers and cannot be imported into a `'use client'` tree as server logic — they can still be passed as children. Mix them by keeping the leaf interactive parts client and the data-heavy shells server. The cost is reasoning about where code runs, the serialization boundary between server and client, and cache/revalidation semantics.",
+      "gradingRubric": [
+        "States that RSC is default and reduces JS payload / keeps data access on server.",
+        "Names client-only triggers (hooks, events, browser APIs, stateful UI).",
+        "Mentions the composition pattern (server shells with client leaves / children).",
+        "Surfaces a trade-off (mental model, serialization boundary, cache semantics)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "kind": "qcm",
+  "moduleKey": "aws",
+  "topic": "Infrastructure & DevOps",
+  "moduleLabel": "AWS",
+  "description": "AWS core services: Regions vs AZs, IAM least privilege, SQS vs SNS, S3 consistency, Lambda cold starts, VPC NAT Gateway, Certificates, and Infrastructure Scaling.",
+  "version": 1,
+  "passingScore": 45,
+  "questions": [
+    {
+      "id": "aws-region-vs-az",
+      "prompt": "What is the difference between an AWS Region and an Availability Zone?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "A Region is a geographic area containing multiple isolated, low-latency Availability Zones. AZs are independent failure domains (separate power, networking, cooling).",
+      "answers": [
+        { "id": "a", "label": "They are aliases.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "A Region contains multiple Availability Zones, each an independent failure domain.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "An AZ is bigger than a Region.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Regions are virtual; AZs are physical.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "aws-iam-least-priv",
+      "prompt": "What is the IAM principle of least privilege?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Grant exactly the permissions a principal needs to perform its task, no more. Default deny, then opt in.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Use root credentials by default.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Grant only the permissions needed for the task; default deny.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Use one role for the whole account.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Disable IAM in dev environments.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "aws-sqs-vs-sns",
+      "prompt": "Which AWS service is a pub/sub fan-out (one publish, many subscribers)?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "SNS is pub/sub (topics → subscribers). SQS is a point-to-point queue (one consumer per message). The fan-out pattern is SNS → multiple SQS queues.",
+      "answers": [
+        { "id": "a", "label": "SQS", "isCorrect": false },
+        { "id": "b", "label": "SNS", "isCorrect": true },
+        { "id": "c", "label": "DynamoDB Streams", "isCorrect": false },
+        { "id": "d", "label": "RDS", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "aws-s3-strong-consistency",
+      "prompt": "True or false: S3 today provides strong read-after-write consistency for new and overwritten objects.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Since December 2020, S3 provides strong read-after-write consistency for PUTs of new objects and overwrites, and for LIST operations.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "aws-lambda-cold-start",
+      "prompt": "What does 'cold start' mean for AWS Lambda?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "When no warm execution environment exists, Lambda provisions one (download package, init runtime, run init code). That extra latency on the first request is the cold start.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The runtime is being patched.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Lambda must provision a fresh execution environment before handling the request.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "The function timed out.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "The region is in maintenance.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "aws-vpc-private-subnet",
+      "prompt": "What gives AWS instances in a private subnet outbound internet access without making them reachable from outside?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "A NAT Gateway (or NAT instance) in a public subnet lets private-subnet traffic egress to the internet while blocking unsolicited inbound connections.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Internet Gateway attached directly to the private subnet.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A NAT Gateway in a public subnet routed from the private subnet.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "An Elastic IP on each instance.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "A Route 53 record.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "aws-acm-renewal",
+      "prompt": "How does AWS Certificate Manager (ACM) handle validation for automatic renewals of public SSL/TLS certificates?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "ACM can automatically renew certificates if DNS validation is configured and the CNAME record remains in place, or via email validation if the domain owner responds.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "ACM automatically renews certificates without requiring any validation checks.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "ACM uses DNS validation or email validation to check domain ownership prior to auto-renewal.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Certificates must be manually re-uploaded every 90 days.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "ACM relies entirely on IAM Roles to validate domain renewals.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "aws-ec2-pricing-grades",
+      "prompt": "Which EC2 pricing model provides the highest cost savings for steady-state, predictable workloads over a 1 or 3-year commitment?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Reserved Instances and Savings Plans offer significant discounts (up to 72%) compared to On-Demand pricing for committed long-term usage.",
+      "answers": [
+        { "id": "a", "label": "On-Demand Instances", "isCorrect": false },
+        { "id": "b", "label": "Spot Instances", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "Reserved Instances / Savings Plans",
+          "isCorrect": true
+        },
+        { "id": "d", "label": "Dedicated Hosts", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "aws-iam-evaluation-logic",
+      "prompt": "If an IAM policy contains an explicit Deny statement and an explicit Allow statement targeting the same action, what is the outcome?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "In AWS IAM evaluation logic, an explicit deny always overrides any explicit allow statements.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The request is allowed because the Allow statement takes priority.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The request is denied because an explicit deny always overrides an allow.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The evaluation fails with an internal server syntax error.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "AWS splits the permissions evenly based on execution time.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "aws-rds-multi-az-vs-read-replica",
+      "prompt": "What is the primary architectural purpose of an RDS Multi-AZ deployment compared to an RDS Read Replica?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Multi-AZ configuration provides synchronous replication for high availability and automated disaster recovery failover. Read Replicas provide asynchronous replication optimized for read scalability.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Multi-AZ is used for scaling read performance, while Read Replicas are for high availability.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Multi-AZ provides synchronous replication for high availability/failover, while Read Replicas scale read queries asynchronously.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Both features perform identical synchronous mirroring across regions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Multi-AZ is a backup retention mechanism, whereas Read Replicas serve as the main data cache.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "aws-alb-vs-nlb",
+      "prompt": "Which AWS Load Balancer should be selected to route traffic based on HTTP headers and URL paths?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Application Load Balancers (ALB) operate at Layer 7 (Application) and understand HTTP/HTTPS attributes, enabling routing based on paths and headers. Network Load Balancers operate at Layer 4 (Transport).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Network Load Balancer (NLB)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Application Load Balancer (ALB)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Classic Load Balancer (CLB)",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Gateway Load Balancer (GWLB)",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "aws-kms-envelope-encryption",
+      "prompt": "What is envelope encryption as implemented by AWS Key Management Service (KMS)?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Envelope encryption is the practice of encrypting plaintext data with a unique data key, and then encrypting that data key under a root customer master key (KMS CMK).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Encrypting the entire VPC network interface inside an isolated container.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Encrypting data using a data key, and then encrypting the data key under a root key managed by KMS.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Wrapping an SSL certificate inside an IAM policy payload.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A protocol for safely sending structural hardware components between regions.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

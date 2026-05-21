@@ -1,0 +1,249 @@
+{
+  "kind": "qcm",
+  "moduleKey": "ai-evaluation",
+  "topic": "AI",
+  "moduleLabel": "AI Evaluation",
+  "description": "AI evaluation practice questions: golden sets, BLEU/ROUGE limits, LLM-as-judge, online vs offline eval, drift, A/B testing.",
+  "version": 2,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "ai-evaluation-functional-correctness",
+      "prompt": "When an AI task has a synthetic or executable ground truth, what is the strongest evaluation method?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Functional correctness beats fuzzy proxies whenever the output can be tested directly, such as code or SQL.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Functional correctness",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Average token length",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Prompt popularity",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Temperature diversity",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-evaluation-judge-calibration",
+      "prompt": "True or false: if you use AI as a judge, you should still calibrate it against a small human-labeled gold set.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Judge models drift and carry bias, so they need calibration against real human labels.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-evaluation-structured-output",
+      "prompt": "For production structured outputs, what is preferred over regex parsing when the provider supports it?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Constrained decoding or schema-based structured output is more reliable than regex scraping free-form text.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Longer regex chains",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Constrained decoding or schema-based structured output",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Higher temperature sampling",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Removing all punctuation before parsing",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-eval-golden-set",
+      "prompt": "What is the role of a 'golden set' in an AI eval pipeline?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A golden set is a curated, version-controlled list of inputs with expected outputs/labels used as a regression baseline. Every prompt/model/RAG change is scored against it before shipping.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A list of trusted users who can override the model.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A curated, versioned set of inputs with expected outputs used as a regression baseline.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A premium tier of API access.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The training data the model was pretrained on.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-eval-bleu-limits",
+      "prompt": "Why are BLEU and ROUGE alone insufficient to evaluate a modern LLM application?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "BLEU/ROUGE measure n-gram overlap with a reference; they penalize valid paraphrases, ignore factual correctness, and miss instruction-following. Use them as one signal alongside reference-free, LLM-as-judge, and human eval.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are too expensive to run.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "They reward surface n-gram overlap, ignoring paraphrase, factuality, and instruction-following.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They only work for image models.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They guarantee perfect quality if the score is high.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-eval-llm-as-judge-bias",
+      "prompt": "What is a known bias when using LLM-as-a-judge to score outputs?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Judge models exhibit position bias (favoring the first/last option), verbosity bias (preferring longer answers), and self-enhancement bias (preferring outputs from the same category). Mitigate via randomization, paired comparisons, and judge calibration.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are perfectly objective.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Position bias, verbosity bias, and self-enhancement bias toward outputs from the same model category.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They cannot output numeric scores.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They always agree with human raters.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-eval-online-vs-offline",
+      "prompt": "What is the difference between offline and online evaluation of an AI feature?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Offline eval runs against held-out datasets before deploy (fast, controlled, but synthetic). Online eval measures real production behavior (A/B tests, user feedback, business KPIs). You need both.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Offline is for free models; online is for paid models.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Offline runs against curated datasets pre-deploy; online measures real user behavior in production (A/B, feedback, KPIs).",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "They are interchangeable.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "Online eval requires no monitoring.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-eval-drift-monitoring",
+      "prompt": "In production, what is 'drift monitoring' for an AI feature?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Drift monitoring tracks distribution changes over time — input distribution drift, output distribution drift, and quality drift (eval-score regression). Triggers retraining, prompt updates, or rollback.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Watching CPU usage of the model server.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Tracking input/output distribution and eval-score changes over time to detect quality regression.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Monitoring the cost per token only.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Counting the number of API calls per minute.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-eval-pinning-versions",
+      "prompt": "True or false: leaving a production system pinned to a 'latest' model alias (instead of a specific version) is acceptable as long as eval scores are good.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. The provider can silently roll the underlying model, invalidating your evals and changing behavior. Pin a specific model version in production and re-eval before bumping.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    }
+  ]
+}

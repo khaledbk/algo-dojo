@@ -1,0 +1,60 @@
+{
+  "kind": "assessment",
+  "moduleKey": "algorithm-thinking",
+  "topic": "Algorithms",
+  "moduleLabel": "Algorithm Thinking Frameworks",
+  "description": "Open-answer questions on reusable problem-solving frameworks such as sliding window, binary search invariants, backtracking, and prefix-based array techniques.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 24,
+  "questions": [
+    {
+      "id": "algorithm-thinking-window-vs-pointers",
+      "prompt": "How do you distinguish a sliding-window problem from a general two-pointer problem?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A sliding window is a special two-pointer pattern for contiguous ranges where the algorithm expands and shrinks one active interval while maintaining a running condition such as frequency counts, distinct elements, or a budget. A general two-pointer problem is broader: the pointers may move toward each other or across sorted data without representing one maintained window. The key distinction is whether you are managing a single contiguous window with an invariant that must be restored after each move.",
+      "gradingRubric": [
+        "States that sliding window works on one maintained contiguous interval.",
+        "Explains that the window is governed by an invariant such as counts or a budget.",
+        "Contrasts that with broader two-pointer movement patterns on sorted arrays or opposite ends."
+      ]
+    },
+    {
+      "id": "algorithm-thinking-prefix-vs-difference",
+      "prompt": "Compare prefix sums with difference arrays. What question does each one answer efficiently?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Prefix sums make range-query answers cheap: after preprocessing, you can compute the sum of any interval quickly from two prefix values. Difference arrays solve the opposite style of problem: repeated range updates become cheap because you mark only where a change starts and ends, then rebuild the final values with a prefix walk. So prefix sums optimize many reads over fixed data, while difference arrays optimize many interval writes before materializing the final array.",
+      "gradingRubric": [
+        "Explains that prefix sums are for fast range queries.",
+        "Explains that difference arrays are for fast repeated range updates.",
+        "States the read-heavy vs update-heavy trade-off clearly."
+      ]
+    },
+    {
+      "id": "algorithm-thinking-binary-search-invariant",
+      "prompt": "Why is a binary-search loop invariant more important than memorizing one exact code template?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "The loop invariant states what remains true about the search interval after every iteration, such as which side still may contain the answer and which side is already eliminated. Once the invariant is explicit, it determines the branch conditions, pointer updates, and termination check for that specific variant. Memorizing one template without the invariant often leads to off-by-one errors because different tasks ask for exact match, first true, left boundary, or right boundary answers.",
+      "gradingRubric": [
+        "Defines the invariant as the truth that must remain valid about the interval.",
+        "Explains that the invariant drives updates and stopping conditions.",
+        "Mentions that different binary-search variants need different invariants or boundaries."
+      ]
+    },
+    {
+      "id": "algorithm-thinking-backtracking-tree",
+      "prompt": "How should you explain a backtracking solution so that the search tree and pruning strategy are both clear?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Start by naming the state carried through recursion, the available choices at each level, and the condition that makes a branch complete. Then describe how each recursive call chooses one option, advances the state, and restores the state while backtracking. Finally, explain the pruning rules separately: what condition proves a branch cannot lead to a valid or better answer, so the algorithm can stop exploring it early. A good explanation makes the search tree shape and the reason pruning is safe explicit.",
+      "gradingRubric": [
+        "Names state, choices, and completion condition as the search-tree structure.",
+        "Explains choose -> recurse -> undo as the backtracking loop.",
+        "Explains pruning as an early-stop rule that safely eliminates useless branches."
+      ]
+    }
+  ]
+}

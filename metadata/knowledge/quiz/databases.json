@@ -1,0 +1,393 @@
+{
+  "kind": "qcm",
+  "moduleKey": "databases",
+  "topic": "Databases",
+  "moduleLabel": "Databases",
+  "description": "Database fundamentals: ACID, isolation, indexes, normalization, replication, sharding, SQL vs NoSQL.",
+  "version": 2,
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "db-acid-purpose",
+      "prompt": "What is the main purpose of ACID in transactional systems?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "ACID properties help preserve reliable state changes under concurrency and failure in transactional workloads.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To guarantee that every query is eventually cached.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To preserve reliable transactions under failure and concurrency.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To maximize analytics compression ratios.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To replace backups and replication.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-covering-index",
+      "prompt": "When is a covering index especially useful?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A covering index can satisfy a query directly from the index when the selected columns are already present there.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "When a query can be answered without returning to the base table heap.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "When a database must elect a leader during failover.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "When compaction should be disabled during writes.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "When foreign keys are not allowed.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-write-skew",
+      "prompt": "True or false: snapshot isolation automatically prevents every write-skew anomaly.",
+      "level": "hard",
+      "score": 10,
+      "type": "true-false",
+      "explanation": "Snapshot isolation prevents some anomalies but not all; write skew remains possible unless the system or design prevents it explicitly.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "db-acid-isolation-meaning",
+      "prompt": "In ACID, what does the 'I' (Isolation) actually guarantee at SERIALIZABLE?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "SERIALIZABLE means the result is equivalent to some serial order of the transactions; it does not require they actually run serially.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "All transactions execute physically one at a time.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The observable outcome is equivalent to some serial order of the concurrent transactions.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Reads are always faster than writes.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Each transaction runs on a dedicated CPU core.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-default-isolation-postgres",
+      "prompt": "In a relational OLTP database (e.g., PostgreSQL), what is the default isolation level for a fresh transaction?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The SQL standard default and the PostgreSQL default is READ COMMITTED. Escalations are conscious choices.",
+      "answers": [
+        { "id": "a", "label": "READ UNCOMMITTED", "isCorrect": false },
+        { "id": "b", "label": "READ COMMITTED", "isCorrect": true },
+        { "id": "c", "label": "REPEATABLE READ", "isCorrect": false },
+        { "id": "d", "label": "SERIALIZABLE", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "db-3nf-definition",
+      "prompt": "In relational normalization, what is the most accurate quick definition of 3NF?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "3NF: every non-key attribute depends on the key, the whole key, and nothing but the key. 1NF requires atomic columns; 2NF removes partial dependencies on a composite key; 3NF removes transitive dependencies.",
+      "answers": [
+        { "id": "a", "label": "Every column is atomic.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Every non-key attribute depends on the key, the whole key, and nothing but the key (no transitive dependency).",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Every table has at most three columns.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Foreign keys are forbidden.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-denormalization-when",
+      "prompt": "In a read-heavy reporting workload, denormalization is justified primarily when:",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Denormalization trades write complexity for fewer joins and faster reads. Justified when measured read latency dominates and the write side can keep duplicates consistent.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "You want to enforce stricter referential integrity.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Measured read latency from joins dominates and you can keep duplicated data consistent.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "You want to save disk space.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "You want to remove the need for backups.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-n-plus-one",
+      "prompt": "In an ORM-backed service, the 'N+1 query problem' refers to:",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "One query loads N parent rows; the code then triggers one extra query per parent to load its children, producing 1 + N round trips. Fix: eager loading / join / batched IN query.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A query that returns N+1 rows when N were expected.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Loading N parent rows in one query, then issuing one additional query per parent to load related rows.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A schema with N+1 indexes per table.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A deadlock between N+1 transactions.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-covering-index-definition",
+      "prompt": "In a relational database, what makes an index a 'covering' index for a given query?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A covering index includes (in the key or as INCLUDE columns) every column the query reads, so the query is served from the index without touching the heap/clustered table.",
+      "answers": [
+        { "id": "a", "label": "It is the primary key.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "All columns the query reads are present in the index, so the table heap is not touched.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It is built with CONCURRENTLY.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "It is rebuilt nightly.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "db-index-write-cost",
+      "prompt": "True or false: every additional secondary index makes writes (INSERT/UPDATE/DELETE) cheaper because the engine can choose more paths.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Each secondary index must be maintained on every write, so more indexes = more write amplification. Indexes are a write-cost / read-benefit trade-off.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "db-replication-sync-vs-async",
+      "prompt": "In a primary-replica topology, what is the trade-off between synchronous and asynchronous replication?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Synchronous replication waits for replicas before commit: zero-loss failover (low RPO) but higher write latency. Async commits locally first: low latency, but failover can lose recent writes.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Synchronous is faster on writes; async is more durable.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Synchronous lowers RPO but raises write latency; async lowers latency but risks losing recent writes on failover.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They are the same with different marketing names.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Async replication guarantees zero data loss.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-read-replica-staleness",
+      "prompt": "In a service that reads from an asynchronously replicated read replica, which anomaly should the application explicitly handle?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Read-after-write anomalies: a user writes to the primary, then reads from a lagging replica and sees stale data. Mitigations: 'read your writes' routing or sticky sessions for a short window.",
+      "answers": [
+        { "id": "a", "label": "Phantom reads only.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Read-your-writes staleness when the replica has not yet caught up.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Deadlocks between replicas.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Loss of foreign-key enforcement.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "db-sharding-key-choice",
+      "prompt": "In a sharded relational store, the most important property of a good shard key is:",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "A good shard key has high cardinality, distributes load uniformly, and aligns with the dominant access pattern. Sharding by current time creates hot tail shards.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It is the current timestamp.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "High cardinality, uniform load distribution, and alignment with the dominant access pattern.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It is always the boolean column with the lowest cardinality.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "It changes on every write.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "db-sql-vs-nosql-fit",
+      "prompt": "For a workload that needs flexible schemas, very high write throughput, and is mostly point lookups by a known key, the most natural fit is:",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "A key-value or document store excels at point lookups and ingest. Pick a relational DB when you need ACID across multiple rows, joins, or strong invariants.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A relational OLTP database in SERIALIZABLE.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A key-value or document NoSQL store.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A columnar analytics warehouse.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "A graph database.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "db-pessimistic-vs-optimistic",
+      "prompt": "In a service with low contention and many short transactions, optimistic concurrency control (e.g., versioned check on write) is preferred over pessimistic locking because:",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Under low contention, optimistic CC avoids lock acquisition cost and lock-induced blocking; conflicts are rare and resolved by retry. Under high contention, pessimistic locking wins.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It guarantees no conflicts ever occur.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It avoids lock overhead and blocking when conflicts are rare, paying only on the rare retry.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It is the only option compatible with READ COMMITTED.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It removes the need for transactions.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

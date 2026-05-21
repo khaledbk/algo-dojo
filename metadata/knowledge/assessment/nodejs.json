@@ -1,0 +1,25 @@
+{
+  "kind": "assessment",
+  "moduleKey": "nodejs",
+  "topic": "Backend",
+  "moduleLabel": "Node.js",
+  "description": "Open-answer Node.js questions: event-loop pathologies, blocking I/O, GC pauses, thread-pool saturation.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 7,
+  "questions": [
+    {
+      "id": "node-blocking-event-loop",
+      "prompt": "A Node.js service has acceptable average latency but p99 is 10x worse. CPU is low. What is your debugging plan and what are the most likely causes?",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Tail-heavy latency with low CPU points at event-loop stalls, GC pauses, or blocking I/O. Start by measuring: enable `--inspect` / clinic.js or perf_hooks `monitorEventLoopDelay` to quantify event-loop lag; enable GC logs; check libuv thread-pool saturation (UV_THREADPOOL_SIZE) for crypto/fs work; profile a flame graph. Common causes: synchronous JSON parsing of large payloads, sync crypto (bcrypt without workers), big regex, large `JSON.stringify`, blocking compression, unbounded concurrency causing GC pressure, or downstream calls without timeouts that pile up. Fixes: move CPU-bound work to `worker_threads`, stream large payloads, bound concurrency, add timeouts and circuit breakers, right-size thread pool.",
+      "gradingRubric": [
+        "Identifies event-loop lag, GC, or blocking I/O as the suspect class given the symptoms.",
+        "Names concrete measurement tools (event-loop delay, GC logs, flame graphs, clinic/0x).",
+        "Lists at least two concrete causes (sync crypto/JSON, regex, libuv pool saturation, unbounded concurrency).",
+        "Proposes mitigations (worker_threads, streams, timeouts/circuit breakers, bounded concurrency)."
+      ]
+    }
+  ]
+}

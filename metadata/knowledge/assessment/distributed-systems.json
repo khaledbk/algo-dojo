@@ -1,0 +1,61 @@
+{
+  "kind": "assessment",
+  "moduleKey": "distributed-systems",
+  "topic": "Distributed Systems",
+  "moduleLabel": "Distributed Systems",
+  "description": "Open-answer questions about latency tails, replication, partitioning, CAP theorem, and idempotency under retry.",
+  "version": 2,
+  "maxAttempts": 3,
+  "passingScore": 28,
+  "questions": [
+    {
+      "id": "distributed-systems-tail-latency",
+      "prompt": "Explain why p99 latency matters more than average latency in a high fan-out distributed system.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "In a high fan-out system, one slow dependency can delay the entire user request, so tail latency dominates the experience. Average latency hides those bad cases, while p99 reveals how often users hit the long tail where the system actually feels slow.",
+      "gradingRubric": [
+        "Explains that a fan-out request depends on multiple downstream calls.",
+        "States that one slow dependency can delay the whole request.",
+        "Explains that averages hide tail behavior while p99 exposes it."
+      ]
+    },
+    {
+      "id": "distributed-systems-partition-key",
+      "prompt": "Describe why partitioning by current time is risky and what a healthier partition key usually needs.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Partitioning by current time is risky because fresh writes pile into the newest partition, creating a hot shard and skewed load. A healthier partition key has high cardinality, spreads traffic more evenly, and still aligns with the dominant access pattern instead of fighting it.",
+      "gradingRubric": [
+        "Mentions hot partitions or skew from current-time writes.",
+        "States that a good partition key should distribute load more evenly.",
+        "Mentions alignment with the real access pattern or query shape."
+      ]
+    },
+    {
+      "id": "distributed-systems-cap-in-your-own-words",
+      "prompt": "State the CAP theorem in your own words and explain why 'pick two of three' is a misleading framing.",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "CAP says that in the presence of a network partition, a distributed system must choose between consistency (every read sees the latest acknowledged write) and availability (every request gets a non-error response). Partition tolerance is not optional in a real network \u2014 partitions happen \u2014 so the practical choice is CP vs AP only during a partition. Outside partitions, both are available. The 'pick two of three' framing wrongly suggests P is optional and ignores that the trade-off is per-operation and time-bounded; modern systems often offer tunable consistency (PACELC).",
+      "gradingRubric": [
+        "States that partitions are unavoidable, so the real trade-off is C vs A during a partition.",
+        "Notes that the trade-off can be tunable per-operation rather than global.",
+        "Mentions PACELC, latency, or that consistency choice also matters when the system is healthy."
+      ]
+    },
+    {
+      "id": "distributed-systems-idempotency-design",
+      "prompt": "Design an idempotent retry-safe write endpoint. What do you need on the client and server, and what edge cases must you handle?",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Client generates a stable idempotency key per logical operation (e.g. UUID) and resends it on retry. Server stores (idempotency_key, request_hash, response, status) in a deduplication table with a TTL covering the retry window. On a repeat key: if the request hash matches, return the stored response; if it differs, return a conflict. Persist the dedup record in the same transaction as the side effect (or use the outbox pattern). Handle: in-flight duplicate requests (lock or unique constraint), expired keys, and partial failures where the response was lost but the work was done.",
+      "gradingRubric": [
+        "Mentions a client-supplied idempotency key and server-side dedup store.",
+        "Explains that the dedup record and the side effect must be persisted atomically (or via outbox).",
+        "Mentions request-hash mismatch handling or in-flight concurrent retries.",
+        "Acknowledges TTL/retention bounds for the dedup window."
+      ]
+    }
+  ]
+}

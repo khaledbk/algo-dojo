@@ -1,0 +1,60 @@
+{
+  "kind": "assessment",
+  "moduleKey": "architecture",
+  "topic": "Architecture",
+  "moduleLabel": "Architecture and Trade-offs",
+  "description": "Open-answer questions about reversibility, flow, modernization strategy, CQRS, and microservices vs monolith.",
+  "version": 2,
+  "maxAttempts": 3,
+  "passingScore": 28,
+  "questions": [
+    {
+      "id": "architecture-flow-vs-utilization",
+      "prompt": "Explain why optimizing for flow is not the same thing as optimizing for utilization, and why that matters in delivery systems.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Flow is about how quickly work moves through the system, while utilization is about keeping every person or resource busy. High utilization increases queues and slows delivery, so teams that optimize for flow intentionally preserve slack to reduce waiting and shorten cycle time.",
+      "gradingRubric": [
+        "Distinguishes flow from utilization.",
+        "Mentions queues, waiting, or cycle time.",
+        "Explains why 100 percent utilization slows delivery."
+      ]
+    },
+    {
+      "id": "architecture-strangler-fig",
+      "prompt": "Describe the Strangler Fig approach and why it is usually safer than a big-bang rewrite.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "The Strangler Fig approach replaces a legacy system incrementally by routing one capability at a time to a new implementation. It is safer than a big-bang rewrite because it reduces blast radius, preserves feedback loops, keeps rollback smaller, and lets the team learn from production behavior as the replacement grows.",
+      "gradingRubric": [
+        "Explains incremental replacement of legacy capabilities.",
+        "Mentions lower blast radius, easier rollback, or safer learning.",
+        "Contrasts it with the risk of a big-bang rewrite."
+      ]
+    },
+    {
+      "id": "architecture-microservices-vs-monolith",
+      "prompt": "How do you decide whether to start with a modular monolith or split into microservices?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Default to a modular monolith with strong internal boundaries (clear modules, no cross-module DB access). Split into a separate service only when there is concrete pain a separate deployable solves: independent scaling, independent release cadence per team (Conway), different runtime needs, or fault isolation. Microservices add operational cost (network, observability, data consistency, deployment), so the move must be justified by measured pain, not by aesthetics or hype.",
+      "gradingRubric": [
+        "States that a modular monolith with strong boundaries is the safer default.",
+        "Names concrete reasons to split: scaling, team ownership, fault isolation, release cadence.",
+        "Mentions the operational and consistency cost added by microservices."
+      ]
+    },
+    {
+      "id": "architecture-cqrs-tradeoffs",
+      "prompt": "What problems does CQRS solve, and what costs does it add?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "CQRS separates the write model (optimized for invariants and commands) from one or more read models (optimized for query shapes). It pays off when read and write needs diverge: heavy denormalized reads, multiple query views, complex reporting, or when the write model is event-sourced. Costs: two models to keep consistent, eventual consistency between them, projection rebuild logic, more moving parts. Don't apply CQRS to plain CRUD \u2014 the cost outweighs the benefit.",
+      "gradingRubric": [
+        "Explains separation of write and read models with their distinct purposes.",
+        "Names eventual consistency or projection maintenance as the principal cost.",
+        "States that CQRS is overkill for plain CRUD or low-complexity domains."
+      ]
+    }
+  ]
+}

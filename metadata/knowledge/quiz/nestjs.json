@@ -1,0 +1,153 @@
+{
+  "kind": "qcm",
+  "moduleKey": "nestjs",
+  "topic": "Backend",
+  "moduleLabel": "NestJS",
+  "description": "NestJS essentials: DI container, modules, guards vs pipes vs interceptors, provider scopes, circular dependencies.",
+  "version": 1,
+  "passingScore": 22,
+  "questions": [
+    {
+      "id": "nest-di-container",
+      "prompt": "How does NestJS wire dependencies between providers by default?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Nest builds a DI graph at startup. Providers are resolved by constructor injection using metadata generated from TypeScript decorators.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Service locator pattern at runtime.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Constructor injection driven by the DI container.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Manual `new` in each controller.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Global singletons via `globalThis`.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "nest-module-purpose",
+      "prompt": "What is the purpose of a Nest `Module`?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Modules group related providers/controllers and declare what is exported to other modules. They are the DI boundary.",
+      "answers": [
+        { "id": "a", "label": "A pure ES module file.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "A DI boundary that groups providers and declares exports.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A database migration unit.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "A test fixture.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "nest-pipe-vs-guard",
+      "prompt": "Which Nest building block is the correct place to enforce authentication on a route?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Guards decide whether a request is allowed to proceed (auth, RBAC). Pipes transform/validate input. Interceptors wrap the handler. Filters handle thrown exceptions.",
+      "answers": [
+        { "id": "a", "label": "Pipe", "isCorrect": false },
+        { "id": "b", "label": "Guard", "isCorrect": true },
+        { "id": "c", "label": "Interceptor", "isCorrect": false },
+        { "id": "d", "label": "Exception filter", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "nest-pipe-purpose",
+      "prompt": "Which Nest building block is designed for validating and transforming incoming DTOs?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Pipes (e.g. `ValidationPipe` with `class-validator` decorators) transform raw request data and reject invalid payloads before the handler runs.",
+      "answers": [
+        { "id": "a", "label": "Interceptors", "isCorrect": false },
+        { "id": "b", "label": "Pipes", "isCorrect": true },
+        { "id": "c", "label": "Guards", "isCorrect": false },
+        { "id": "d", "label": "Middleware", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "nest-provider-scope",
+      "prompt": "What is the default scope of a Nest provider?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Providers are singletons by default (Scope.DEFAULT). REQUEST scope creates a new instance per request and breaks DI caching; TRANSIENT creates a new instance per injection site.",
+      "answers": [
+        { "id": "a", "label": "Request-scoped.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Singleton across the application.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Transient per injection.", "isCorrect": false },
+        { "id": "d", "label": "Scoped per module.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "nest-interceptor-use",
+      "prompt": "Which Nest building block is best for adding cross-cutting logging, response mapping, or timeouts?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Interceptors wrap the handler with RxJS-style before/after logic — ideal for logging, transforming responses, retries, and timeout policies.",
+      "answers": [
+        { "id": "a", "label": "Guards", "isCorrect": false },
+        { "id": "b", "label": "Interceptors", "isCorrect": true },
+        { "id": "c", "label": "Pipes", "isCorrect": false },
+        { "id": "d", "label": "Repositories", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "nest-circular-dep",
+      "prompt": "How do you resolve a circular dependency between two providers in NestJS?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Use `forwardRef(() => OtherService)` on both sides. A circular dep is usually a smell — extract the shared concern into a third module first.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Mark both providers `@Global()`.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Use `forwardRef(() => OtherService)` on both sides.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Move both into the AppModule constructor.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Convert one provider into middleware.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

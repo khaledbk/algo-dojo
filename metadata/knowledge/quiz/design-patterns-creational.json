@@ -1,0 +1,253 @@
+{
+  "kind": "qcm",
+  "moduleKey": "design-patterns-creational",
+  "topic": "Design Patterns",
+  "moduleLabel": "Creational Patterns",
+  "description": "Deep-dive into the five GoF creational patterns: Singleton, Factory Method, Abstract Factory, Builder, and Prototype. Questions target common misconceptions and implementation-level nuances.",
+  "version": 1,
+  "passingScore": 46,
+  "questions": [
+    {
+      "id": "creational-singleton-mt",
+      "prompt": "In a multithreaded environment, a Singleton implemented without synchronization can produce two instances. The minimal fix in Java that prevents this WITHOUT using synchronized on the whole method is:",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Declaring the instance field volatile forces the JVM to flush writes to main memory and prevents instruction reordering, making double-checked locking safe. synchronized on the whole getInstance() method works but causes a lock on every read, which is unnecessary overhead.",
+      "answers": [
+        { "id": "a", "label": "Make the class final", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Declare the instance field volatile and use double-checked locking",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Make the constructor private",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Return a new instance on every call to avoid shared state",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "creational-factory-vs-abstract-factory",
+      "prompt": "What is the most precise distinction between Factory Method and Abstract Factory?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Factory Method uses inheritance: a subclass overrides a single creator method to instantiate one product type. Abstract Factory uses object composition: a factory object exposes multiple creation methods that produce a coordinated category of products (e.g., WindowsButton + WindowsCheckbox vs MacButton + MacCheckbox).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Abstract Factory only works with abstract classes; Factory Method works with interfaces",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Factory Method creates one product via inheritance; Abstract Factory creates a category of related products via composition",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Factory Method is a newer pattern that supersedes Abstract Factory",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They are interchangeable; the difference is only naming convention",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "creational-builder-director",
+      "prompt": "In the Builder pattern, the Director class is best described as:",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Director is optional. It encapsulates a fixed construction sequence so clients don't have to remember step order. Clients can always call builder steps directly and skip the Director entirely—for example, to produce a custom configuration.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The object that decides which Builder implementation to use at runtime",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Mandatory—a Builder cannot produce an object without a Director",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Optional—it encapsulates a specific step sequence but clients may invoke builder steps directly",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The same class as the ConcreteBuilder, just renamed",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "creational-prototype-when",
+      "prompt": "You must clone an object at runtime but the exact concrete type is unknown at the call site. Which pattern directly addresses this?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Prototype delegates cloning to the object itself via a clone() method, so the caller doesn't need to know the concrete class. The other creational patterns all require knowing which class to instantiate.",
+      "answers": [
+        { "id": "a", "label": "Factory Method", "isCorrect": false },
+        { "id": "b", "label": "Prototype", "isCorrect": true },
+        { "id": "c", "label": "Abstract Factory", "isCorrect": false },
+        { "id": "d", "label": "Builder", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "creational-prototype-deep-shallow",
+      "prompt": "True or false: A Prototype's clone() must always perform a deep copy.",
+      "level": "hard",
+      "score": 8,
+      "type": "true-false",
+      "explanation": "False. Whether to deep-copy depends on whether the object holds mutable references that must be independent between original and clone. Shallow copy is correct and cheaper when fields are primitives or immutable objects (e.g., strings). Mandating deep copy for all cases is over-specified and often wasteful.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "creational-singleton-antipattern",
+      "prompt": "Why is Singleton often called an anti-pattern in modern software engineering?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Singleton introduces hidden global state. Classes that rely on it cannot declare their dependency explicitly, making them hard to test (you cannot inject a mock) and hard to reason about (tests pollute each other through shared state).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It is the safest pattern for global configuration objects",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It guarantees thread safety without synchronization",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "It introduces hidden global state, makes dependencies opaque, and hampers unit testing",
+          "isCorrect": true
+        },
+        { "id": "d", "label": "It cannot be serialized", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "creational-factory-method-hook",
+      "prompt": "In the Factory Method pattern, what makes the factory method a 'hook' for variation?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "The factory method is typically defined (or left abstract) in the base class and overridden in subclasses to return a different concrete product. The rest of the algorithm in the base class remains unchanged—subclasses swap only the creation step.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It is always declared static so subclasses can override it without instantiating the parent",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Subclasses override it to change the concrete type of object created, while the parent class consumes the product",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It accepts a type parameter that selects the concrete class at compile time",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It delegates to a Director that decides which subclass to instantiate",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "creational-builder-reuse",
+      "prompt": "A Builder's build() returns a fully-constructed object. What is true about the builder's state after build() is called?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "The GoF pattern does not mandate automatic reset. The builder retains whatever state it had. It is the caller's responsibility to reset fields or create a new builder instance if another product is needed. Calling build() twice on the same builder without resetting typically returns two identical objects.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The builder is automatically reset to its initial state",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The builder is disposed and must never be called again",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The builder retains its accumulated state; the caller decides whether to reset or reuse it",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "build() can only be invoked once per builder instance by contract",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "creational-abstract-factory-scenario",
+      "prompt": "You are building a cross-platform UI toolkit. Buttons and checkboxes must be visually consistent per OS (Windows or macOS). Which creational pattern is the best fit?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Abstract Factory provides an interface that produces a category of related objects (WindowsButton + WindowsCheckbox, or MacButton + MacCheckbox). Swapping the factory object switches the entire widget category atomically, ensuring visual consistency.",
+      "answers": [
+        { "id": "a", "label": "Abstract Factory", "isCorrect": true },
+        { "id": "b", "label": "Builder", "isCorrect": false },
+        { "id": "c", "label": "Prototype", "isCorrect": false },
+        { "id": "d", "label": "Singleton", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "creational-singleton-holder",
+      "prompt": "The 'Initialization-on-Demand Holder' (Bill Pugh) idiom for Singleton in Java is considered superior to eager initialization because:",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Java guarantees that a nested static class is loaded and initialized only when it is first referenced. The class loader's initialization lock ensures the instance is created exactly once without explicit synchronization—combining lazy initialization with thread safety at zero runtime cost.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It avoids the need for a private constructor",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The JVM's class-loading mechanism guarantees lazy, thread-safe initialization without explicit synchronization",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It allows multiple instances to coexist in separate class loaders on purpose",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It makes the Singleton serializable by default",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

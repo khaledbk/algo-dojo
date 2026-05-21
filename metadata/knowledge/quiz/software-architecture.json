@@ -1,0 +1,275 @@
+{
+  "kind": "qcm",
+  "moduleKey": "software-architecture",
+  "topic": "Architecture",
+  "moduleLabel": "Software Architecture",
+  "description": "Architecture practice questions covering monolith vs microservices, event-driven, CQRS, hexagonal/layered, and core principles (DRY/KISS/YAGNI).",
+  "version": 2,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "architecture-rate-of-change",
+      "prompt": "According to Hohpe's framing, architecture is primarily about what?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Architecture matters because it determines how easily the system can change, not because of today's diagram alone.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The rate of change the system can sustain.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The number of services on a diagram.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The length of the technology stack.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "How many frameworks the team can list.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-cheapest-pattern",
+      "prompt": "True or false: when multiple designs are possible, the default should be the most sophisticated pattern so the system is future-proof.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "The project explicitly prefers the cheapest pattern that fits the actual complexity today.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "architecture-buy-options",
+      "prompt": "What does it mean to 'buy options' in architecture?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Buying options means choosing reversible designs that keep future decisions cheap instead of locking in early.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Adding every plausible extension point up front.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Keeping important decisions reversible and lowering the cost of changing direction later.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Avoiding any decision until the project is already in production.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Standardizing every team on a single canonical model.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-monolith-vs-microservices",
+      "prompt": "For a small team starting a new product with unclear domain boundaries, which architecture is the recommended default?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A modular monolith is the right default: lower operational tax, easier refactoring while boundaries are still being discovered. Microservices pay off later, when teams and load require independent deployment and scaling.",
+      "answers": [
+        { "id": "a", "label": "Microservices on day one.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "A modular monolith, splitting later when boundaries stabilize.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Serverless functions per endpoint.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "A distributed monolith.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "architecture-event-driven-tradeoff",
+      "prompt": "In an event-driven architecture, what trade-off do you accept compared to synchronous request/response?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Event-driven decouples producers and consumers in time and rate (gain in resilience and scalability) but introduces eventual consistency, harder end-to-end debugging, and the need for idempotent consumers and outbox/CDC.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "You gain immediate consistency at the price of throughput.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "You gain temporal decoupling and scalability at the price of eventual consistency and harder debugging.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "You eliminate the need for any error handling.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "You guarantee exactly-once delivery for free.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-cqrs-purpose",
+      "prompt": "In CQRS, what is the primary motivation for splitting the model?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "CQRS lets the write side optimize for invariants and consistency while the read side optimizes for query shape and performance, often via separate stores. It is justified when read and write workloads are very different, not by default.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because event sourcing requires it.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To let writes optimize for invariants and reads optimize for query shape, often with separate models or stores.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To remove the need for transactions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It is mandatory in any microservices architecture.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-hexagonal-purpose",
+      "prompt": "In hexagonal (ports-and-adapters) architecture, what is the central rule about dependencies?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "The domain defines ports (interfaces) and depends on nothing outside itself. Adapters (DB, HTTP, queue, UI) depend inward on the ports. Dependencies always point toward the domain.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The domain depends on the database.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Adapters depend on ports defined by the domain; the domain depends on nothing external.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Each layer can freely depend on any other.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The UI layer must own business rules.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-yagni-meaning",
+      "prompt": "What does the YAGNI principle prescribe?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "YAGNI = 'You Aren't Gonna Need It'. Don't build for hypothetical future requirements. Add complexity only when concrete evidence justifies it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "You should always generalize early in case of future needs.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Do not implement functionality until it is actually needed.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Yet Another Generic Naming Idea.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Always pick the most expressive framework.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-dry-misuse",
+      "prompt": "True or false: 'DRY' (Don't Repeat Yourself) is a license to extract any piece of code that looks similar into a shared abstraction.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "False. DRY is about a single source of truth for one piece of knowledge. Coincidental similarity is not duplication; premature deduplication produces wrong abstractions and tight coupling between unrelated callers.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "architecture-sidecar-pattern",
+      "prompt": "In cloud-native deployments, the sidecar pattern is most useful for:",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "A sidecar attaches cross-cutting infrastructure (proxy, auth, logging, tracing, mTLS) next to the application container without changing the app code, useful for polyglot fleets and service-mesh data planes.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Replacing the main application container.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Attaching cross-cutting infrastructure (proxy, observability, security) next to the app without modifying it.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Holding the database for the app.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Running unit tests in production.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

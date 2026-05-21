@@ -1,0 +1,309 @@
+{
+  "kind": "qcm",
+  "moduleKey": "nextjs",
+  "topic": "Frontend",
+  "moduleLabel": "Next.js (App Router)",
+  "description": "Next.js App Router: RSC vs client components, SSG/SSR/ISR, Middleware runtime, Server Actions, revalidation tags, and layouts.",
+  "version": 1,
+  "passingScore": 50,
+  "questions": [
+    {
+      "id": "next-rsc-default",
+      "prompt": "In the Next.js App Router, components are server components unless they declare:",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Adding `'use client'` at the top of a file opts that module (and its imports of UI primitives) into client-side rendering.",
+      "answers": [
+        { "id": "a", "label": "`'use server'`", "isCorrect": false },
+        { "id": "b", "label": "`'use client'`", "isCorrect": true },
+        {
+          "id": "c",
+          "label": "`export const dynamic = 'force-static'`",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "`getServerSideProps`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "next-ssg-vs-ssr",
+      "prompt": "What is the main difference between SSG and SSR?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "SSG renders HTML at build time; SSR renders it on each request. ISR is the hybrid that revalidates pre-rendered pages on a schedule.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "SSG renders at build time; SSR renders per request.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "SSR is for static blogs only.",
+          "isCorrect": false
+        },
+        { "id": "c", "label": "SSG runs in the browser.", "isCorrect": false },
+        { "id": "d", "label": "They are aliases.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "next-isr-purpose",
+      "prompt": "What problem does Incremental Static Regeneration (ISR) solve?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "ISR lets you serve a pre-rendered page (cheap, fast) while still revalidating in the background after a configured interval, avoiding full SSR cost on every request.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It encrypts SSR responses.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It keeps cached static pages while revalidating them in the background.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It disables server rendering.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It replaces edge functions.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "next-server-components-cannot",
+      "prompt": "Which of the following is NOT allowed in a React Server Component?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "RSCs run on the server: no `useState`, `useEffect`, browser APIs, or event handlers. They can fetch data and render markup; interactivity belongs in client components.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Fetching from a database directly.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Using `useState` or `useEffect`.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Importing a client component.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Reading environment variables.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "next-middleware-runtime",
+      "prompt": "Where does Next.js Middleware execute?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Middleware runs at the Edge runtime before the request reaches a route, with a restricted API surface (no Node.js fs, no native modules).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In the browser before navigation.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "At the Edge runtime before a request hits the route.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Inside each React component.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Only in the build step.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "next-server-actions",
+      "prompt": "True or false: Server Actions let a client component mutate server state without writing a separate API route.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Server Actions are RPC-style functions marked with `'use server'`. The framework handles serialization, auth context, and revalidation tags.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "next-revalidate-tag",
+      "prompt": "After a Server Action mutates a record, what is the idiomatic way to refresh cached fetches that depended on it?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Tag your `fetch` calls with `next: { tags: [...] }`, then call `revalidateTag('...')` inside the Server Action. `revalidatePath` is the path-based variant.",
+      "answers": [
+        { "id": "a", "label": "Restart the dev server.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Call `revalidateTag` (or `revalidatePath`) on the affected tags.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Set `cache: 'no-store'` globally.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Manually clear `localStorage`.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "next-layouts-vs-templates",
+      "prompt": "What distinguishes a Layout (`layout.js`) from a Template (`template.js`) in the App Router?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Layouts preserve their state and DOM structure across sibling route navigations. Templates recreate their instances and reset state on each navigation layout swap.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Templates preserve state, layouts do not.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Layouts preserve state and DOM structure across route changes, whereas templates recreate instances and reset state.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Layouts compile exclusively on client machines.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Templates handle database connections, layouts handle styling.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "next-rsc-nesting-client",
+      "prompt": "How can a developer nest a React Server Component inside a Client Component safely?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "You cannot import a Server Component into a Client Component file directly. Instead, pass the Server Component as a children prop from a parent Server Component wrapper.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "By changing the nested file extension to a client type.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "By passing the Server Component as a children prop within a parent Server Component composition context.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "By leveraging a standard dynamic import with structural overrides.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Nesting server components inside client elements is fully forbidden.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "next-route-handlers",
+      "prompt": "Which file convention allows the creation of custom request endpoints using Web Request and Response APIs?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Route Handlers are configured using a `route.js` or `route.ts` file inside the app router directory structure.",
+      "answers": [
+        { "id": "a", "label": "`api.js`", "isCorrect": false },
+        { "id": "b", "label": "`route.js`", "isCorrect": true },
+        { "id": "c", "label": "`handler.js`", "isCorrect": false },
+        { "id": "d", "label": "`endpoint.js`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "next-generate-static-params",
+      "prompt": "What is the function of `generateStaticParams` inside dynamic route folders?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "`generateStaticParams` replaces the legacy page router `getStaticPaths` system to define route parameters during build compilation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It formats global application metadata parameters.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It specifies route path parameters at build time to pre-render dynamic segments statically.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It feeds real-time updates directly into browser state caches.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It triggers isolated client execution routines.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "next-streaming-suspense",
+      "prompt": "How does the Next.js App Router perform progressive rendering of slow server data requests automatically?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Adding a `loading.js` file instantly sets up a React Suspense boundary around the page, enabling instant streaming of UI shells.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It terminates network traffic after a baseline threshold.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It creates a React Suspense boundary automatically using a `loading.js` file to stream UI pieces.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It transforms server tasks into static client variables.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It halts full element evaluation until database actions finalize.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

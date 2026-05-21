@@ -1,0 +1,259 @@
+{
+  "kind": "qcm",
+  "moduleKey": "ddia-distribution",
+  "topic": "Distributed Systems",
+  "moduleLabel": "DDIA Distribution",
+  "description": "Distributed-systems questions covering CAP, replication, partitioning, leader election, ordering, and saga vs 2PC.",
+  "version": 2,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "ddia-p99",
+      "prompt": "Why is p99 latency usually more useful than average latency for user-facing distributed systems?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Tail latency dominates user experience, especially in high fan-out systems where one slow hop can delay the whole request.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because p99 is always lower than average latency.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because it captures the tail behavior averages hide.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because averages are only valid for batch systems.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because p99 removes all outliers automatically.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddia-eventual-hours",
+      "prompt": "True or false: eventual consistency guarantees that replicas converge quickly enough that staleness is usually negligible without measurement.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "DDIA is explicit that 'eventually' can be minutes or hours, so lag must be measured instead of assumed away.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ddia-current-time-shard",
+      "prompt": "Why is partitioning by current time a dangerous default?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Current-time partitioning concentrates new writes on the hottest partition and creates load skew instead of spreading traffic evenly.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because time-based keys cannot be indexed.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because fresh writes pile onto one hot partition and create skew.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because replicas reject timestamp-based keys by default.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because time-based queries become impossible.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddia-cap-theorem",
+      "prompt": "In distributed systems, what does the CAP theorem actually say a system must choose between during a network partition?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "CAP says: when a network partition (P) occurs, a system must choose between consistency (C) and availability (A). Outside partitions the trade-off is governed more accurately by PACELC (latency vs consistency).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "You can always have all three: consistency, availability, and partition tolerance.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "During a partition, you must choose between consistency and availability.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Partitions never happen in cloud environments.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "CAP is about CPU, ALU, and pipeline.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddia-quorum-formula",
+      "prompt": "In a leaderless replicated store with N replicas, R read replicas, and W write replicas, which condition guarantees that a read sees the latest write?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "R + W > N forces the read and write quorums to overlap on at least one replica, so the read sees the latest write (assuming proper version reconciliation).",
+      "answers": [
+        { "id": "a", "label": "R + W = N", "isCorrect": false },
+        { "id": "b", "label": "R + W > N", "isCorrect": true },
+        { "id": "c", "label": "R = W = 1 always", "isCorrect": false },
+        { "id": "d", "label": "R * W = N", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ddia-vector-clocks",
+      "prompt": "In a distributed system, what is the main purpose of vector clocks?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Vector clocks (and version vectors) capture the partial order of events across nodes so a system can detect concurrent updates and either resolve them or defer to the application. Wall clocks cannot do this safely across nodes.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Synchronize wall clocks via NTP.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Capture causal relationships and detect concurrent updates between nodes.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Replace heartbeats in leader election.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Compress message payloads.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ddia-2pc-vs-saga",
+      "prompt": "For a multi-service business workflow, why is a saga (with compensating actions) usually preferred over two-phase commit?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "2PC blocks all participants on the coordinator, scales poorly, and degrades availability under partial failure. A saga keeps each local transaction independent and uses compensating actions to roll forward/backward.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "2PC is faster but unsupported by databases.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "2PC blocks participants on the coordinator and degrades availability; sagas keep local transactions independent.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Sagas are required by the SQL standard.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "They are equivalent.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ddia-idempotency-key",
+      "prompt": "In a payments API exposed to clients with at-least-once retry behavior, what is the right defense against duplicate side effects?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Idempotency keys (client-supplied, server-deduped) make safe retries possible. Timestamps are unsafe (skew), and 'never retry' is impractical on real networks.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Tell clients never to retry.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Require an idempotency key per logical request and deduplicate server-side.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Order requests by client wall-clock time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Use HTTP GET for all writes.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddia-leader-election-fencing",
+      "prompt": "In a leader-followers cluster, why must every leader operation carry a fencing token (or epoch) when writing to shared storage?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "A new leader can be elected while the old leader is paused (GC, network) and unaware. Fencing tokens are monotonically increasing values; storage rejects writes from a stale leader, preventing split-brain corruption.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To compress the write payload.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "So storage can reject writes from a stale leader and prevent split-brain corruption.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To authenticate end users.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To synchronize NTP across the cluster.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddia-causal-consistency",
+      "prompt": "True or false: causal consistency is strictly weaker than linearizability but strictly stronger than eventual consistency.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "True. Causal consistency preserves the happens-before order between related events but allows concurrent events to be seen in any order; linearizability requires a single global order, eventual consistency promises only convergence.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    }
+  ]
+}

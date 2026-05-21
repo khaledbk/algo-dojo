@@ -1,0 +1,60 @@
+{
+  "kind": "assessment",
+  "moduleKey": "data-structures",
+  "topic": "Data Structures",
+  "moduleLabel": "Data Structures and Traversal Patterns",
+  "description": "Open-answer questions on stacks, queues, BST reasoning, monotonic structures, and the traversal choices that appear in the imported data-structures material.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 24,
+  "questions": [
+    {
+      "id": "data-structures-stack-vs-queue",
+      "prompt": "When does a problem naturally want a stack and when does it naturally want a queue? Explain the behavioral difference instead of only naming LIFO or FIFO.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A stack is natural when the most recently opened or discovered work must be handled next, such as recursion simulation, undo flows, parsing nested structure, or depth-first traversal. A queue is natural when work should be processed in arrival order or by layers, such as breadth-first search, task scheduling, and shortest path on unweighted graphs. The real distinction is the order in which pending work should re-enter control, not just the labels LIFO and FIFO.",
+      "gradingRubric": [
+        "Explains stack behavior in terms of recently added work being handled next.",
+        "Explains queue behavior in terms of arrival order or layer-by-layer processing.",
+        "Gives at least one concrete example for each structure."
+      ]
+    },
+    {
+      "id": "data-structures-bst-ordering",
+      "prompt": "Why does the binary-search-tree ordering property make search efficient, and what is the main limitation of that argument?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A BST keeps all smaller keys on the left and all larger keys on the right, so each comparison can eliminate roughly half of the remaining search space in a balanced tree. That turns search, insert, and delete into operations that depend on the tree height rather than the total node count. The limitation is that the guarantee depends on height: if the tree becomes badly skewed, the height approaches n and the work collapses toward linear time.",
+      "gradingRubric": [
+        "States that ordering lets each comparison discard one side of the tree.",
+        "Connects the work to tree height rather than raw node count.",
+        "Mentions that skewed or unbalanced trees lose the expected efficiency."
+      ]
+    },
+    {
+      "id": "data-structures-monotonic-stack",
+      "prompt": "What invariant makes a monotonic stack useful for next-greater-element style problems?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "A monotonic stack keeps candidates in sorted order, usually decreasing for next-greater-element problems. When a new value arrives, smaller blocked candidates are popped because the new value is the first larger element that resolves them. The invariant means each element is pushed and popped at most once, which explains why the total work stays linear even though a loop may appear nested.",
+      "gradingRubric": [
+        "States that the stack preserves a monotonic ordering of unresolved candidates.",
+        "Explains that a new value resolves popped elements as their first greater element.",
+        "Mentions the amortized linear-time reason that each element is pushed and popped at most once."
+      ]
+    },
+    {
+      "id": "data-structures-bfs-vs-dijkstra",
+      "prompt": "Why is BFS enough for shortest path on an unweighted graph, but not enough once edges have different weights?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "In an unweighted graph, every edge costs the same, so exploring nodes layer by layer guarantees that the first time you reach a node you have used the fewest edges and therefore the shortest path cost. Once edges carry different weights, the fewest edges is no longer the same as the lowest total cost, so a plain FIFO frontier is not enough. You need an algorithm such as Dijkstra that always expands the currently cheapest known path, which is why a priority queue becomes central.",
+      "gradingRubric": [
+        "Explains that BFS is correct when every edge has equal cost.",
+        "Explains why fewest edges and lowest total cost diverge with weighted edges.",
+        "Mentions Dijkstra or the need to expand the cheapest known frontier next."
+      ]
+    }
+  ]
+}

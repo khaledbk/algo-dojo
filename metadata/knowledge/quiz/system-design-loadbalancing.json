@@ -1,0 +1,247 @@
+{
+  "kind": "qcm",
+  "moduleKey": "system-design-loadbalancing",
+  "topic": "System Design",
+  "moduleLabel": "Load Balancing & Service Mesh",
+  "description": "Load balancer distribution algorithms, L4 vs L7, health checks, sticky sessions, and microservice meshes (sidecar proxies, mTLS, traffic policies).",
+  "version": 1,
+  "passingScore": 40,
+  "questions": [
+    {
+      "id": "lb-l4-vs-l7",
+      "prompt": "What is the core difference between an L4 and an L7 load balancer?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "L4 routes on TCP/UDP (IP, port). L7 parses the application protocol (HTTP headers, paths, gRPC methods) and can route, retry, and transform based on that.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "L7 is faster because it does less work.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "L4 routes by TCP/UDP; L7 routes by application-protocol content (HTTP headers, paths).",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "L4 supports TLS; L7 does not.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They are aliases in modern systems.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lb-round-robin-weakness",
+      "prompt": "Why is pure round-robin often a poor algorithm when backend requests vary in cost?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Round-robin ignores how busy each backend is. A slow/long request pinned to one instance can build a queue while peers sit idle. Least-connections or EWMA is usually better.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It requires sticky sessions.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It ignores backend load, so slow instances accumulate queues.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It cannot work behind TLS.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It only supports two backends.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lb-consistent-hash",
+      "prompt": "Why use consistent hashing as the load-balancing strategy in front of a cache cluster?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Consistent hashing minimizes key remapping when nodes are added or removed, preserving cache hit rate. Simple `hash mod N` reshuffles almost every key on a topology change.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It is the fastest hash function.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It minimizes key remapping when the backend pool changes, preserving cache hits.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It guarantees zero collisions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It eliminates the need for health checks.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lb-sticky-session-cost",
+      "prompt": "What is the main downside of session affinity (sticky sessions)?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Sticky sessions bind users to a specific backend. That backend becomes a hotspot, scaling and graceful drain are harder, and a failure loses every pinned user's state. Prefer externalizing session state.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It encrypts traffic twice.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Uneven load, harder failover and scaling, lost state on backend failure.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "It breaks DNS.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "It only works for WebSockets.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lb-health-check-types",
+      "prompt": "What is the difference between a liveness and a readiness probe?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Liveness: 'is the process alive, or should it be restarted?'. Readiness: 'is it ready to serve traffic right now?'. Readiness controls whether the LB sends requests; liveness controls process lifecycle.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are interchangeable terms.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Liveness restarts unhealthy processes; readiness gates LB traffic.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Readiness restarts the process; liveness gates traffic.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Only readiness applies to HTTP services.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "mesh-sidecar",
+      "prompt": "In a service mesh like Istio or Linkerd, where does the data-plane proxy run?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The proxy (e.g. Envoy) runs as a sidecar in the same pod / network namespace as the application, intercepting inbound and outbound traffic transparently.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "On a centralized gateway VM only.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "As a sidecar in the same pod as the service.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Inside the application process as a library.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "On the load-balancer hardware.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "mesh-mtls",
+      "prompt": "What benefit does a service mesh's automatic mTLS provide?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Every service-to-service hop is authenticated and encrypted using short-lived workload identities issued by the mesh — without changing application code. This enables zero-trust networking.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It removes the need for authorization checks.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Authenticated, encrypted service-to-service traffic without application changes (zero-trust).",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It replaces the database TLS configuration.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It is a faster cipher suite.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "mesh-control-vs-data",
+      "prompt": "What is the distinction between the control plane and the data plane in a service mesh?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "The data plane (sidecar proxies) carries actual request traffic. The control plane configures the proxies: policies, routing rules, certificates, telemetry collection.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Control plane handles traffic; data plane handles configuration.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Data plane proxies move traffic; control plane configures the proxies and issues identity.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They are two names for the same thing.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The control plane runs in each pod, the data plane is centralized.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

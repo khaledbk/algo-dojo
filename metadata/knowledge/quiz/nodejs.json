@@ -1,0 +1,163 @@
+{
+  "kind": "qcm",
+  "moduleKey": "nodejs",
+  "topic": "Backend",
+  "moduleLabel": "Node.js",
+  "description": "Node.js runtime: event loop phases, workers vs cluster, streams backpressure, CJS vs ESM, error handling, Buffer.",
+  "version": 1,
+  "passingScore": 22,
+  "questions": [
+    {
+      "id": "node-single-threaded",
+      "prompt": "True or false: Node.js JavaScript code executes on a single thread, but I/O is offloaded.",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "JS runs on the main thread. libuv delegates filesystem, DNS, and some crypto operations to a worker thread pool; network I/O uses the OS async primitives.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "node-loop-phases",
+      "prompt": "Which phase of the Node event loop runs `setImmediate` callbacks?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The phases are: timers → pending callbacks → idle/prepare → poll → check (`setImmediate`) → close callbacks. Microtasks drain between each phase tick.",
+      "answers": [
+        { "id": "a", "label": "Timers", "isCorrect": false },
+        { "id": "b", "label": "Poll", "isCorrect": false },
+        { "id": "c", "label": "Check", "isCorrect": true },
+        { "id": "d", "label": "Close callbacks", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "node-worker-vs-cluster",
+      "prompt": "When should you reach for `worker_threads` instead of `cluster`?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "`worker_threads` are for CPU-bound work that would block the event loop and shares memory via `SharedArrayBuffer`. `cluster` forks whole processes to scale request-handling across CPU cores.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To horizontally scale HTTP request handling across cores.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To run CPU-bound work off the main thread, optionally with shared memory.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To deploy across multiple hosts.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To replace child_process.exec.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "node-streams-backpressure",
+      "prompt": "What does `stream.pipe()` give you that a manual `on('data')` loop does not, by default?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "`pipe` propagates backpressure: when the writable's buffer is full it pauses the readable. A naive `on('data')` keeps reading and balloons memory.",
+      "answers": [
+        { "id": "a", "label": "Encryption", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Automatic backpressure between the readable and writable.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Compression", "isCorrect": false },
+        { "id": "d", "label": "Retries on failure", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "node-cjs-vs-esm",
+      "prompt": "What is a key practical difference between CommonJS and ES Modules in Node?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "ESM is asynchronous and statically analyzed; `require` is synchronous and dynamic. ESM has no `__dirname`/`__filename` by default and cannot `require` ESM directly.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "ESM is synchronous; CJS is asynchronous.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "ESM is asynchronous and statically analyzed; CJS is synchronous and dynamic.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "There is no difference in Node 20+.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "CJS supports top-level await.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "node-error-uncaught",
+      "prompt": "What is the recommended response to an `uncaughtException` event in production?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Log the error and exit. The process is in an undefined state; the supervisor (systemd, PM2, Kubernetes) should restart it. Continuing risks data corruption.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Swallow the error and keep serving traffic.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Log it and let the process exit so the supervisor restarts it.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Restart the event loop manually.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Reset all globals to `null`.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "node-buffer-utf8",
+      "prompt": "Which API safely allocates a zero-filled Buffer of 1024 bytes?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "`Buffer.alloc(size)` returns zero-filled memory. `Buffer.allocUnsafe(size)` is faster but exposes uninitialized memory. `new Buffer(size)` is deprecated.",
+      "answers": [
+        { "id": "a", "label": "`new Buffer(1024)`", "isCorrect": false },
+        { "id": "b", "label": "`Buffer.alloc(1024)`", "isCorrect": true },
+        {
+          "id": "c",
+          "label": "`Buffer.allocUnsafe(1024)`",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "`Buffer.from(1024)`", "isCorrect": false }
+      ]
+    }
+  ]
+}

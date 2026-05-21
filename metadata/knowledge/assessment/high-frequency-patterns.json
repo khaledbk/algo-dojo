@@ -1,0 +1,60 @@
+{
+  "kind": "assessment",
+  "moduleKey": "high-frequency-patterns",
+  "topic": "Algorithms",
+  "moduleLabel": "High-Frequency Problem-Solving Patterns",
+  "description": "Open-answer questions on binary-search applications, island traversal, LRU design, and two-pointer reasoning from high-frequency practice material.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 24,
+  "questions": [
+    {
+      "id": "high-frequency-patterns-binary-search-on-answer",
+      "prompt": "How do you recognize a problem that wants binary search on the answer instead of binary search inside a sorted array?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Binary search on the answer appears when the answer lives in an ordered numeric or capacity range and you can write a monotonic feasibility test such as 'can we finish within this time budget?' or 'is this capacity enough?'. The array itself may not be sorted at all. What matters is that once a candidate answer becomes feasible, all larger answers remain feasible or the reverse for minimizing problems. That monotonic predicate is what binary search exploits.",
+      "gradingRubric": [
+        "States that the search space is the answer range, not necessarily a sorted input array.",
+        "Explains the need for a monotonic feasibility predicate.",
+        "Gives the idea that feasible answers stay feasible on one side of the boundary."
+      ]
+    },
+    {
+      "id": "high-frequency-patterns-island-flood-fill",
+      "prompt": "Why do many island problems reduce to the same DFS or BFS flood-fill pattern?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Island problems usually ask you to count, measure, or transform connected regions on a grid. Once you identify that each land cell belongs to one connected component under fixed neighbor rules, the problem becomes graph traversal on an implicit grid graph. DFS or BFS can visit one component completely, mark it as seen, and then move on. The surrounding business logic changes, but the core traversal pattern is the same flood-fill routine.",
+      "gradingRubric": [
+        "Recognizes islands as connected components on a grid.",
+        "Explains that the grid behaves like an implicit graph.",
+        "States that DFS or BFS visits one component fully and marks it visited."
+      ]
+    },
+    {
+      "id": "high-frequency-patterns-lru-design",
+      "prompt": "Why does an LRU cache classically combine a hash map with a doubly linked list?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "The hash map gives direct access to cached items by key, while the doubly linked list maintains usage order so the least-recently used item can be evicted quickly. When an item is accessed, the node must move to the most-recently used position, and a doubly linked list supports that relocation in constant time when you already hold the node reference from the map. Neither structure alone gives both fast lookup and fast recency updates.",
+      "gradingRubric": [
+        "Explains that the map provides O(1) key lookup.",
+        "Explains that the linked list maintains recency order and supports constant-time moves or eviction.",
+        "States why one structure alone is insufficient."
+      ]
+    },
+    {
+      "id": "high-frequency-patterns-rain-water-two-pointers",
+      "prompt": "What insight makes the two-pointer solution to Trapping Rain Water correct without storing full left-max and right-max arrays?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "At any moment, the side with the smaller current boundary is the limiting wall for trapped water at that side. If leftMax is smaller than or equal to rightMax, the amount above the left bar is already determined by leftMax, regardless of how the far right evolves, so the left pointer can move safely. The symmetric argument holds for the right side. That local minimum-boundary insight is what lets the algorithm replace two precomputed arrays with rolling maxima and two pointers.",
+      "gradingRubric": [
+        "States that the smaller boundary determines the water level for the side being processed.",
+        "Explains why moving that side is safe without knowing more from the opposite side.",
+        "Connects the idea to replacing prefix/suffix arrays with rolling maxima."
+      ]
+    }
+  ]
+}

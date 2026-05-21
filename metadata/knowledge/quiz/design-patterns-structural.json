@@ -1,0 +1,331 @@
+{
+  "kind": "qcm",
+  "moduleKey": "design-patterns-structural",
+  "topic": "Design Patterns",
+  "moduleLabel": "Structural Patterns",
+  "description": "Covers the seven GoF structural patterns\u2014Adapter, Bridge, Composite, Decorator, Facade, Flyweight, and Proxy\u2014with emphasis on the subtle distinctions that trip up even experienced developers.",
+  "version": 1,
+  "passingScore": 47,
+  "questions": [
+    {
+      "id": "structural-adapter-class-vs-object",
+      "prompt": "What is the key difference between a class Adapter and an object Adapter?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "A class Adapter uses multiple inheritance (or extends the adaptee) to inherit the adaptee's interface and override/translate it. An object Adapter holds a reference to the adaptee and delegates calls\u2014this is composition. Object Adapter is more flexible because it can adapt the adaptee and its subclasses.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Class Adapter inherits from the adaptee; object Adapter wraps it via composition",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Object Adapter uses multiple inheritance; class Adapter uses composition",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Class Adapter only works with interfaces; object Adapter works with abstract classes",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They are identical in behavior; the distinction is only stylistic",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "structural-bridge-purpose",
+      "prompt": "What specific problem does Bridge solve that a plain inheritance hierarchy cannot handle well?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Without Bridge, combining two independent dimensions (e.g., shape \u00d7 rendering engine) requires n\u00d7m subclasses. Bridge separates the abstraction hierarchy from the implementation hierarchy so each can vary and grow independently, with one reference connecting them.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It prevents a class from being instantiated more than once",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It eliminates the combinatorial explosion of subclasses when two independent dimensions of variation exist",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It adds new methods to a class without modifying its source code",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It hides the entire subsystem behind a simplified API",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "structural-flyweight-concept",
+      "prompt": "The Flyweight pattern is primarily used to:",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Flyweight reduces memory by sharing fine-grained objects. The key insight: many objects share identical intrinsic state; only extrinsic (context-specific) state differs and is supplied by the caller.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Prevent unauthorized access to an object",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Defer object creation until first use",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Share fine-grained objects to dramatically reduce memory when large numbers of similar objects are needed",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Wrap an object to add logging or caching behavior",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "structural-flyweight-state",
+      "prompt": "In the Flyweight pattern, which part of an object's state is stored inside the flyweight object?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Intrinsic state is shared and context-independent (e.g., a character's font and size). Extrinsic state varies per use (e.g., the character's position on screen) and is passed in at operation time rather than stored in the flyweight.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Extrinsic state (context-dependent data that changes per usage)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Both intrinsic and extrinsic state are stored in the flyweight",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Only mutable state is stored; immutable state is recomputed on the fly",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Intrinsic state (shared, context-independent data)",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "structural-decorator-vs-adapter",
+      "prompt": "Both Decorator and Adapter wrap an object. What distinguishes them?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Decorator keeps the same interface as the wrapped component and adds behavior (e.g., compression on top of a stream). Adapter translates one interface into a different one that the client expects\u2014the whole point is changing the interface.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Decorator changes the interface; Adapter keeps it the same",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Adapter translates the interface; Decorator preserves it and adds behavior",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Decorator can only wrap concrete classes; Adapter works with interfaces",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "There is no meaningful distinction; both change behavior and interface equally",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "structural-composite-contract",
+      "prompt": "In the Composite pattern, what is the most important contract that both Leaf and Composite nodes must fulfill?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "The Component interface is what allows Leaf and Composite to be treated uniformly. Client code operates on the Component abstraction and does not need to know whether it is dealing with a leaf or a branch.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Both must implement the same Component interface so they can be treated uniformly by clients",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Both must support add() and remove() child methods",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Both must return a list of their child nodes",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Both must be immutable after construction",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "structural-proxy-types",
+      "prompt": "Which proxy variant defers instantiation of an expensive resource until it is actually accessed?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A Virtual Proxy stands in for an expensive object and creates it lazily on first access. Protection Proxy controls permissions, Remote Proxy marshals calls across a network, and Caching Proxy stores results of expensive operations.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Protection proxy",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Caching proxy",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Remote proxy",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Virtual proxy",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "structural-decorator-stacking",
+      "prompt": "You need to add logging, compression, and encryption to a byte stream. The features must be composable in any order at runtime. Which pattern is ideal?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Decorator wraps an object implementing the same interface. Each feature (logging, compression, encryption) becomes its own decorator class that can be stacked in any order. Adding a new feature means creating a new decorator, not modifying existing code.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Facade",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Decorator",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Bridge",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Strategy",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "structural-facade-enforcement",
+      "prompt": "True or false: A Facade prevents clients from directly accessing the underlying subsystem classes.",
+      "level": "hard",
+      "score": 8,
+      "type": "true-false",
+      "explanation": "False. Facade provides a convenient entry point but is not an enforcement mechanism. Clients can still access subsystem classes directly if they wish. It is a simplification layer, not an access-control layer. If enforcement is needed, a Proxy or package-visibility modifiers are the right tools.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "structural-proxy-vs-decorator",
+      "prompt": "Which pair of patterns is most frequently confused because both use a wrapper object that implements the same interface as what it wraps?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Proxy and Decorator both wrap a subject via the same interface. The intent differs: Proxy controls or intercepts access to the subject (often managing its lifecycle); Decorator transparently adds behavior. In code they can look identical\u2014intent is the only reliable differentiator.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Singleton and Prototype",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Bridge and Adapter",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Proxy and Decorator",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Flyweight and Composite",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "structural-bridge-decouple",
+      "prompt": "What exactly does Bridge decouple?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Bridge separates the abstraction (high-level policy, e.g., RemoteControl) from the implementation (low-level detail, e.g., device API). Both hierarchies can then evolve independently. Without Bridge, every new abstraction variant would need a subclass per implementation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The client from the factory that creates the object",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The interface from the concrete class by wrapping it with a proxy",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The abstraction hierarchy from the implementation hierarchy so both can vary independently",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The observer from the subject so neither needs to reference the other",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

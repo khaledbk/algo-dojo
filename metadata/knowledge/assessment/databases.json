@@ -1,0 +1,60 @@
+{
+  "kind": "assessment",
+  "moduleKey": "databases",
+  "topic": "Databases",
+  "moduleLabel": "Databases and Consistency",
+  "description": "Open-answer questions about access patterns, storage engines, isolation trade-offs, ACID, and indexing.",
+  "version": 2,
+  "maxAttempts": 3,
+  "passingScore": 28,
+  "questions": [
+    {
+      "id": "databases-access-pattern-engine",
+      "prompt": "Explain why storage engines should be chosen by access pattern instead of hype, and give one example.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Storage engines have different read, write, and compaction trade-offs, so the right choice depends on the workload. For example, a B+Tree-backed relational engine is a strong default for OLTP point lookups and range scans, while an LSM-style engine may be a better fit for write-heavy workloads that tolerate read amplification.",
+      "gradingRubric": [
+        "States that engine selection depends on workload or access pattern.",
+        "Mentions at least one concrete engine category such as B+Tree or LSM.",
+        "Explains a trade-off such as read amplification, write amplification, or range scans."
+      ]
+    },
+    {
+      "id": "databases-write-skew",
+      "prompt": "What is write skew, and why is it important when discussing snapshot isolation versus serializable isolation?",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Write skew happens when two transactions each read a shared condition, both see it as valid, and then write different rows in a way that breaks a business invariant. Snapshot isolation can allow that anomaly, while serializable isolation prevents it by enforcing a serial order of transactions.",
+      "gradingRubric": [
+        "Defines write skew as an anomaly involving concurrent reads and writes.",
+        "Mentions a broken invariant or logically inconsistent outcome.",
+        "Contrasts snapshot isolation with serializable isolation."
+      ]
+    },
+    {
+      "id": "databases-acid-in-your-own-words",
+      "prompt": "Define ACID in your own words and explain what each letter actually guarantees in practice.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Atomicity: a transaction either commits all its changes or none \u2014 partial effects are not visible. Consistency: a transaction takes the database from one valid state (per declared invariants/constraints) to another. Isolation: concurrent transactions appear to execute as if serialized, with the actual guarantee depending on the chosen isolation level (READ COMMITTED, SNAPSHOT, SERIALIZABLE). Durability: once committed, the change survives crashes \u2014 typically guaranteed by an fsynced WAL.",
+      "gradingRubric": [
+        "Explains atomicity and durability correctly (all-or-nothing; survives crash).",
+        "Notes that isolation is not absolute and depends on the chosen level.",
+        "Frames consistency as preserving declared invariants/constraints."
+      ]
+    },
+    {
+      "id": "databases-index-tradeoffs",
+      "prompt": "Explain the trade-offs of adding an index. When does an extra index hurt instead of help?",
+      "level": "mid",
+      "score": 7,
+      "referenceAnswer": "An index speeds up matching reads by avoiding full scans, but every write (INSERT/UPDATE/DELETE) must also update the index, increasing write amplification, lock contention, and storage. Indexes can hurt when: writes vastly outnumber reads, the column has very low cardinality, the optimizer ignores the index, or the table is small enough that a scan is cheaper. Covering indexes help reads but compound the write cost. Measure with EXPLAIN/ANALYZE; never add indexes by guessing.",
+      "gradingRubric": [
+        "Names the read benefit and the write/storage cost.",
+        "Mentions a concrete case where the index hurts (write-heavy, low cardinality, small table).",
+        "Stresses measurement (EXPLAIN/ANALYZE) over guessing."
+      ]
+    }
+  ]
+}

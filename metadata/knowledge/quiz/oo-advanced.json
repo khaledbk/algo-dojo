@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "oo-advanced",
+  "topic": "Object-Oriented Programming",
+  "moduleLabel": "Advanced OO Design",
+  "description": "Senior-level OO concepts: Dependency Injection types, Law of Demeter, anemic domain model, immutability, value objects, coupling/cohesion, DDD aggregates, and common anti-patterns. Targets senior-level engineering practice.",
+  "version": 1,
+  "passingScore": 53,
+  "questions": [
+    {
+      "id": "advanced-di-constructor",
+      "prompt": "Which form of Dependency Injection is generally preferred for mandatory dependencies and why?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Constructor injection makes every mandatory dependency explicit and required at instantiation time. The object can never exist in an incomplete state. It also enables immutability (fields can be final). Setter injection makes dependencies optional and allows partial construction; field injection (annotations) hides dependencies entirely and makes unit testing without a DI container harder.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Constructor injection\u2014it makes dependencies explicit, required at instantiation, and allows the object to be immutable",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Setter injection\u2014it allows changing dependencies after construction",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Field injection\u2014it requires the least boilerplate code",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Method injection\u2014it passes dependencies only when the method that needs them is called",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-program-to-interface",
+      "prompt": "'Program to an interface, not an implementation' means in practice:",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Variable and parameter types should be declared as abstractions (interfaces or abstract classes). The concrete type is only mentioned at the construction/wiring point (e.g., in a factory or DI container). This allows swapping implementations without touching the code that uses them.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Always use the `interface` keyword and never write abstract classes",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Declare variable and parameter types as abstractions; reference concrete types only at the wiring point",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Remove all private methods so callers can see the full implementation",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Replace all class hierarchies with interfaces to avoid inheritance",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-cohesion-coupling-combo",
+      "prompt": "True or false: High cohesion and high coupling can coexist in a module without any design trade-off.",
+      "level": "hard",
+      "score": 8,
+      "type": "true-false",
+      "explanation": "False. A module can technically have both\u2014doing one thing well (high cohesion) while depending on many external details (high coupling)\u2014but the coupling undermines the benefit of cohesion. Ripple effects from external changes propagate into the module despite its focused purpose. The design goal is high cohesion AND low coupling together.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "advanced-lod-definition",
+      "prompt": "The Law of Demeter (Principle of Least Knowledge) says an object should only call methods on:",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "LoD allows calling methods on: (1) itself, (2) objects it created, (3) objects passed as arguments, (4) its direct instance fields. It forbids navigating through chains of objects returned by other calls (e.g., a.getB().getC().doWork()), which couples the caller to the internal structure of B and C.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Any public method of any class in the same package",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Only methods defined in the interfaces it implements",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Itself, objects it created, objects passed as arguments, and its direct fields\u2014not objects reached via chains of calls",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Only its own superclass methods to preserve the inheritance hierarchy",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-train-wreck",
+      "prompt": "Which anti-pattern does the expression `order.getCustomer().getAddress().getCity()` exhibit?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "This is called a 'train wreck' or 'message chain'\u2014a Law of Demeter violation. The caller is tightly coupled to the internal structure of Order, Customer, and Address. If Address is refactored, every train-wreck call site must change. The fix: expose `order.getShippingCity()` and hide the navigation inside Order.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Singleton abuse\u2014global state accessed through chained calls",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "God Object\u2014too much logic in one place",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Train wreck / Law of Demeter violation\u2014navigating deep object graphs from a single call site",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Anemic domain model\u2014the objects expose only data, not behavior",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-anemic-domain-model",
+      "prompt": "What is the primary risk of an anemic domain model (objects with mostly getters/setters and business logic in separate service classes)?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "In an anemic model, business rules are scattered across service layers rather than co-located with the data they protect. This breaks encapsulation: callers can set fields to invalid states, rules are duplicated, and the model offers no guidance on valid operations. The domain becomes a data-transfer bag rather than a behavioral model.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Performance overhead from calling too many trivial accessor methods",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The compiler refuses to compile classes that have no behavior",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Business rules scatter across service layers, invariants are unprotected, and the model is hard to reason about",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Anemic objects cannot be serialized or persisted to a database",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-immutability-thread-safety",
+      "prompt": "True or false: Immutable objects are always thread-safe and require no additional synchronization when shared between threads.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. An immutable object's state cannot change after construction. Since no thread can modify it, there is no race condition on its state. Multiple threads can read an immutable object simultaneously without locks. This is why immutability is a primary tool in concurrent programming.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-value-object",
+      "prompt": "What is the primary benefit of using value objects (immutable, identity-free objects) in domain modeling?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Value objects are equal when their values are equal (structural equality), not when they share identity. Because they are immutable, they can be freely shared, passed without defensive copying, and used as safe map keys. They also make domain concepts explicit (Money, Email, Coordinates) rather than primitive obsession (double, String).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They serialize faster than entity objects",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "They eliminate identity comparisons, can be freely shared due to immutability, and express domain concepts precisely",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They prevent subclassing and hierarchy complexity",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They automatically map themselves to database columns",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-god-object",
+      "prompt": "What defines a 'God Object' anti-pattern?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "A God Object knows too much about the rest of the system or does too much work that should be distributed. It violates SRP, creates high coupling (many classes depend on it or it depends on many), and becomes a bottleneck for every change. Common in legacy code as a 'Manager' or 'Utils' class that accumulated logic over time.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A Singleton that manages all other singletons in the application",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A class that centralizes too much logic and knowledge that should be distributed across multiple classes",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "An abstract class at the top of an inheritance hierarchy that all other classes inherit from",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An object that cannot be modified or subclassed once deployed",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-aggregate-root",
+      "prompt": "In Domain-Driven Design, the purpose of an Aggregate Root is to:",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "An Aggregate Root enforces the consistency boundary of a cluster of related objects. All external references point only to the root; objects inside the aggregate are only accessible through it. Any change that must maintain a transactional invariant goes through the root, ensuring the aggregate is always valid.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Serve as a factory that creates all domain objects in the system",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Map the aggregate's fields to database tables for persistence",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Provide a simplified facade over all domain services",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Enforce the consistency boundary\u2014all changes to the aggregate pass through the root to maintain invariants",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "advanced-cohesion-short-methods",
+      "prompt": "Writing short, well-named, single-purpose methods most directly improves which quality?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Cohesion measures how strongly the elements within a module belong together. Short, single-purpose methods where every line contributes to a single goal maximize cohesion at the method level. Lower coupling is a system-level quality about inter-module dependencies, not intra-method focus.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Low coupling between modules",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Compile-time polymorphism",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "High cohesion within the method and class",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Reduced memory allocation",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-primitive-obsession",
+      "prompt": "A method signature is `createUser(String firstName, String lastName, String email, String phone, String country)`. All parameters are `String`. What anti-pattern does this represent and what is the recommended fix?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Primitive Obsession uses primitive types (String, int) for domain concepts that deserve their own type. A String can hold any text\u2014nothing enforces that 'email' is a valid email or 'phone' has digits. The fix: introduce Value Objects (Email, PhoneNumber, PersonName, Country) that encapsulate validation and make the domain explicit.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "God Object\u2014this method centralizes too much domain logic",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Long Parameter List\u2014group all parameters into a Map<String, String>",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Anemic Model\u2014the method should be moved to a domain service",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Primitive Obsession\u2014replace Strings with Value Objects that encapsulate validation and domain meaning",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

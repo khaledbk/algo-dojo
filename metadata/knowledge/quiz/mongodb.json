@@ -1,0 +1,107 @@
+{
+  "kind": "qcm",
+  "moduleKey": "mongodb",
+  "topic": "Data & Storage",
+  "moduleLabel": "MongoDB",
+  "description": "MongoDB essentials: BSON documents, index types, aggregation pipeline, shard-key choice, write concerns, transaction cost, embed vs reference.",
+  "version": 1,
+  "passingScore": 22,
+  "questions": [
+    {
+      "id": "mongo-document-model",
+      "prompt": "MongoDB stores data in:",
+      "level": "easy",
+      "score": 3,
+      "type": "multiple-choice",
+      "explanation": "MongoDB stores BSON documents (binary JSON superset) grouped into collections inside databases.",
+      "answers": [
+        { "id": "a", "label": "Rows and tables.", "isCorrect": false },
+        { "id": "b", "label": "BSON documents grouped into collections.", "isCorrect": true },
+        { "id": "c", "label": "Key-value pairs only.", "isCorrect": false },
+        { "id": "d", "label": "Edges and vertices.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "mongo-index-types",
+      "prompt": "Which MongoDB index type lets you serve geospatial proximity queries?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`2dsphere` indexes spherical geometries (GeoJSON). `2d` is for flat-plane legacy coords; text is for full-text search; hashed is for sharding keys.",
+      "answers": [
+        { "id": "a", "label": "`text`", "isCorrect": false },
+        { "id": "b", "label": "`hashed`", "isCorrect": false },
+        { "id": "c", "label": "`2dsphere`", "isCorrect": true },
+        { "id": "d", "label": "`wildcard`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "mongo-aggregation-stage",
+      "prompt": "Which MongoDB aggregation pipeline stage performs a left-outer-join-like lookup into another collection?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`$lookup` joins documents from another collection on a foreign field, returning matches as an array sub-field.",
+      "answers": [
+        { "id": "a", "label": "`$match`", "isCorrect": false },
+        { "id": "b", "label": "`$lookup`", "isCorrect": true },
+        { "id": "c", "label": "`$project`", "isCorrect": false },
+        { "id": "d", "label": "`$facet`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "mongo-shard-key-time",
+      "prompt": "Why is a monotonically increasing shard key (e.g. timestamp) usually a bad choice in MongoDB?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "All new writes land on the same chunk on the same shard, producing a hot shard. Hashed shard keys or compound keys distribute writes evenly.",
+      "answers": [
+        { "id": "a", "label": "Reads become impossible.", "isCorrect": false },
+        { "id": "b", "label": "All new writes land on a single shard, creating a hotspot.", "isCorrect": true },
+        { "id": "c", "label": "Indexes cannot be built on timestamps.", "isCorrect": false },
+        { "id": "d", "label": "MongoDB refuses to start.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "mongo-write-concern-majority",
+      "prompt": "What does `writeConcern: { w: 'majority' }` guarantee in MongoDB?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The write is acknowledged only after a majority of replica-set members have applied it — durable across a single failover.",
+      "answers": [
+        { "id": "a", "label": "The write is durable across a single replica failover.", "isCorrect": true },
+        { "id": "b", "label": "All shards have flushed to disk.", "isCorrect": false },
+        { "id": "c", "label": "Reads from any node will be linearizable.", "isCorrect": false },
+        { "id": "d", "label": "The write skips the oplog.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "mongo-transaction-cost",
+      "prompt": "True or false: multi-document transactions in MongoDB have higher overhead than single-document atomic operations and should be used selectively.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Multi-document transactions involve coordination and locking across the replica set. Most workloads model the consistency boundary inside a single document and avoid transactions when possible.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "mongo-embed-vs-reference",
+      "prompt": "When is embedding generally preferred over referencing in MongoDB?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Embed when the child is owned by the parent, accessed together, bounded in size, and changes together. Reference when the child is independently queried, unbounded, or shared.",
+      "answers": [
+        { "id": "a", "label": "When the embedded data is unbounded and grows forever.", "isCorrect": false },
+        { "id": "b", "label": "When the child is owned by the parent, bounded, and read together.", "isCorrect": true },
+        { "id": "c", "label": "Whenever the document might exceed 16MB.", "isCorrect": false },
+        { "id": "d", "label": "Whenever the child has its own primary key.", "isCorrect": false }
+      ]
+    }
+  ]
+}

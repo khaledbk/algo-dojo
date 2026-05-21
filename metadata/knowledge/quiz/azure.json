@@ -1,0 +1,325 @@
+{
+  "kind": "qcm",
+  "moduleKey": "azure",
+  "topic": "Infrastructure & DevOps",
+  "moduleLabel": "Azure",
+  "description": "Azure core services: Regions vs Availability Zones, RBAC assignments, Service Bus vs Event Grid, Storage redundancy, Azure Functions execution, and Azure Bastion.",
+  "version": 1,
+  "passingScore": 45,
+  "questions": [
+    {
+      "id": "azure-region-vs-az",
+      "prompt": "What is the difference between an Azure Region and an Azure Availability Zone?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "An Azure Region is a geographical area containing one or more datacenters. An Availability Zone is a unique physical location within an Azure region, made up of one or more datacenters equipped with independent power, cooling, and networking.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are identical terms used interchangeably.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An Azure Region contains multiple Availability Zones, each representing isolated physical datacenter locations.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Availability Zones are completely virtual logic structures spanning across continents.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Regions are built inside a single datacenter room; Availability Zones are outer buildings.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-rbac-least-priv",
+      "prompt": "What is the primary best practice for configuring Azure Role-Based Access Control (RBAC)?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "The principle of least privilege dictates that you grant users only the precise level of access required to perform their jobs, starting at the narrowest possible scope (e.g., resource group or resource level rather than subscription).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Assign the Owner role at the Subscription level to all team members.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Grant only the minimum permissions necessary at the lowest applicable scope; default to no access.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Use a single shared administrator account across all development teams.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Disable Azure RBAC configurations inside non-production subscriptions.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-servicebus-vs-eventgrid",
+      "prompt": "Which Azure service is designed as an event routing service for reactive, event-driven architectures (pub/sub fan-out)?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Azure Event Grid is a highly scalable, serverless event routing service that uses a publish/subscribe model. Azure Service Bus is an enterprise message broker designed for high-value transactional messaging and queues.",
+      "answers": [
+        { "id": "a", "label": "Azure Service Bus Queues", "isCorrect": false },
+        { "id": "b", "label": "Azure Event Grid", "isCorrect": true },
+        {
+          "id": "c",
+          "label": "Azure Cosmos DB Change Feed",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Azure SQL Database", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "azure-storage-ra-grs",
+      "prompt": "True or false: Read-access geo-redundant storage (RA-GRS) replicates your data to a secondary region and allows read access to the secondary endpoint simultaneously.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "RA-GRS cross-replicates data asynchronously to a secondary geographic region and provides a secondary read-only endpoint so you can read data even if the primary region experiences an outage.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "azure-functions-cold-start",
+      "prompt": "What triggers a 'cold start' event in serverless Azure Functions?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "On serverless consumption plans, if an Azure Function has been idle, Azure deallocates the underlying compute hosting environment. When a new event arrives, Azure must allocate a new instance and instantiate the runtime process, causing initial invocation latency.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The storage account behind the function is undergoing a backup routine.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The hosting infrastructure must spin up a fresh runtime container after being idle with no active instances.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The function code encountered an unhandled execution timeout exception.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The Azure region has entered a scheduled data cooling maintenance window.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-bastion-access",
+      "prompt": "What solution provides secure RDP and SSH access to Azure Virtual Machines directly through the Azure portal over SSL, without exposing public IP addresses?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Azure Bastion is a fully platform-managed PaaS service provisioned inside a virtual network. It provides secure, seamless RDP/SSH connectivity to VMs directly over TLS from the Azure portal, removing the need for public IPs on individual VMs.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "An Internet Gateway attached directly to a private subnet backend route table.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Azure Bastion deployed inside a dedicated subnet within the Virtual Network.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Assigning a Public Load Balancer standard SKU with an explicit inbound NAT rule.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An Azure DNS private zone routing trick.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-keyvault-rotation",
+      "prompt": "How does Azure Key Vault manage the lifecycle validation and automated rotation of managed domain certificates?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Azure Key Vault integrates with selected integrated Certificate Authorities (CAs) to automate certificate issuance, validation checks, and automatic renewal/rotation patterns based on lifecycle policies.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Key Vault alters security parameters directly in the OS of your VMs without external checks.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Key Vault coordinates directly with integrated CAs to reissue and validate certificates automatically based on specified lifecycle policies.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Certificates must be hand-compiled using administrative CLI tools every 60 days.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Key Vault depends on Entra ID enterprise applications to execute manual code compilation.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-vm-pricing-tiers",
+      "prompt": "Which Azure compute purchasing mechanism offers deep discounts for non-urgent workloads by leveraging unused capacity, with the caveat that instances can be evicted at short notice?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Azure Spot Virtual Machines utilize unused Azure capacity at significant cost savings. However, when Azure requires the capacity back, the infrastructure will evict the Spot VMs with a short notice.",
+      "answers": [
+        { "id": "a", "label": "Pay-as-you-go Instances", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Dedicated Hardware Clusters",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Azure Spot Virtual Machines",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Azure Reserved Virtual Machine Instances",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-policy-effect-logic",
+      "prompt": "In Azure Policy evaluation logic, if a resource creation request triggers a policy with a 'Deny' effect alongside an 'Audit' effect, what occurs?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Azure Policy processes specific effects before others during resource deployment. The 'Deny' effect is evaluated and executed before audit rules, resulting in immediate block of the deployment resource creation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The deployment succeeds completely, but logs a high-severity alert.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The deployment is blocked entirely because the Deny effect takes precedence and fails the request evaluation.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The request defaults to a quarantined Resource Group status for manual override validation.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The ARM engine overrides the policy if the user has subscription admin rights.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-sql-failover-groups",
+      "prompt": "What is the operational difference between Azure SQL Database Geo-Replication and Azure SQL Auto-Failover Groups?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Active Geo-Replication allows readable secondary databases in any region but requires manual failover initiation per database. Auto-Failover Groups allow replication of a group of databases to a secondary region and provide group-level automated failover endpoints.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Geo-Replication handles compute processing power scaling, whereas Auto-Failover Groups act as cold tape backups.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Auto-Failover Groups manage a collection of databases with a single listener endpoint and automated disaster failover execution, whereas standalone Geo-Replication requires manual orchestration per database.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Geo-Replication is strictly synchronous, whereas Auto-Failover Groups use cross-continent fiber lines for cache mirroring.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "There is no difference; they are different UI names for the exact same underlying PaaS script.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "azure-agw-vs-lb",
+      "prompt": "Which Azure load balancing solution operates at Layer 7 (Application Layer) and supports URL path-based routing and SSL termination?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Azure Application Gateway is a web traffic load balancer (Layer 7) that can make routing decisions based on attributes of an HTTP request, such as URI path or host headers. Azure Load Balancer operates at Layer 4.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Azure Load Balancer (Standard SKU)",
+          "isCorrect": false
+        },
+        { "id": "b", "label": "Azure Application Gateway", "isCorrect": true },
+        { "id": "c", "label": "Azure Traffic Manager", "isCorrect": false },
+        { "id": "d", "label": "Azure ExpressRoute Gateway", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "azure-disk-encryption-dek-kek",
+      "prompt": "How does Azure Disk Encryption utilize a Key Encryption Key (KEK) to protect virtual machine storage disks?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Azure Disk Encryption uses BitLocker/DM-Crypt to encrypt the disk with a Data Encryption Key (DEK). To add an extra layer of protection, that DEK is wrapped (encrypted) by a Key Encryption Key (KEK) managed in Azure Key Vault.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The KEK establishes a continuous hardware firewall perimeter around physical data arrays.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The disk is encrypted using a Data Encryption Key (DEK), which is subsequently wrapped and safeguarded by the Key Encryption Key (KEK) housed inside Azure Key Vault.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It checks authentication tokens before assigning structural computing IP tags.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The KEK converts local premium storage structures into readable blobs directly inside standard containers.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

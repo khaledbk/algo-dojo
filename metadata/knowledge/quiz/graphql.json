@@ -1,0 +1,163 @@
+{
+  "kind": "qcm",
+  "moduleKey": "graphql",
+  "topic": "Backend",
+  "moduleLabel": "GraphQL",
+  "description": "GraphQL fundamentals: query trees, over/under-fetching, N+1 with DataLoader, query vs mutation semantics, error shape, persisted queries, subscriptions.",
+  "version": 1,
+  "passingScore": 22,
+  "questions": [
+    {
+      "id": "gql-query-tree",
+      "prompt": "Which data shape best describes a GraphQL query?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "A GraphQL query is a hierarchical tree of fields rooted at an operation (Query/Mutation/Subscription). The response mirrors that tree's shape exactly.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A flat list of column names.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A hierarchical tree of fields whose shape mirrors the response.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "A SQL statement.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "A URL with path parameters.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "gql-overfetch",
+      "prompt": "Which REST problem does GraphQL primarily aim to reduce?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "By letting the client pick exactly the fields it needs, GraphQL reduces both over-fetching (extra fields) and under-fetching (multiple round trips).",
+      "answers": [
+        { "id": "a", "label": "TLS overhead.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Over- and under-fetching of fields.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "CORS handshakes.", "isCorrect": false },
+        { "id": "d", "label": "Database deadlocks.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "gql-n-plus-1",
+      "prompt": "What is the canonical fix for the N+1 query problem in resolvers?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "DataLoader batches and dedupes per-request lookups, turning N child resolver calls into a single batched fetch.",
+      "answers": [
+        { "id": "a", "label": "Disable caching.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Batch and dedupe child fetches with a DataLoader-style loader.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Use REST instead.", "isCorrect": false },
+        { "id": "d", "label": "Always SELECT *.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "gql-mutation-vs-query",
+      "prompt": "True or false: queries and mutations differ at the protocol level only in name; both can mutate server state.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "By contract, queries are side-effect-free and may be executed in parallel; mutations are guaranteed to run sequentially. Mutating from a query violates the contract clients rely on.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "gql-error-shape",
+      "prompt": "When a resolver throws, what does a GraphQL response typically look like?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "GraphQL returns 200 OK with a body containing `errors[]` and a partial `data` object (the offending field set to `null`). Status-code error semantics are HTTP-level.",
+      "answers": [
+        { "id": "a", "label": "HTTP 500 with no body.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "HTTP 200 with `data` (partial) and an `errors` array.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "HTTP 4xx with a stack trace.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "A binary protobuf payload.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "gql-persisted",
+      "prompt": "What problem do persisted queries solve?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Clients send a query hash instead of the full text. The server only executes pre-registered queries — smaller payloads, allow-listed shapes, and a defense against arbitrary expensive queries.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Replace database transactions.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Smaller payloads plus an allow-list of executable query shapes.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Force every query to be a subscription.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Disable schema introspection.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "gql-subscriptions-transport",
+      "prompt": "Which transport is the modern default for GraphQL subscriptions?",
+      "level": "hard",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "`graphql-ws` over WebSockets is the current standard; the older `subscriptions-transport-ws` is deprecated. Server-Sent Events is an alternative for one-way streams.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Long-polling over HTTP/1.0.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "WebSockets via the `graphql-ws` protocol.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "gRPC bidirectional streams.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "FTP.", "isCorrect": false }
+      ]
+    }
+  ]
+}

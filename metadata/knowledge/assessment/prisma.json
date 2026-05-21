@@ -1,0 +1,25 @@
+{
+  "kind": "assessment",
+  "moduleKey": "prisma",
+  "topic": "Data & Storage",
+  "moduleLabel": "Prisma",
+  "description": "Open-answer Prisma questions: serverless connection storms, external poolers, per-instance connection limits, edge runtime constraints.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 6,
+  "questions": [
+    {
+      "id": "prisma-serverless-connections",
+      "prompt": "A Prisma-based Next.js app on a serverless platform starts throwing 'too many connections' as traffic grows. Walk through why and how you would fix it.",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Each cold-started serverless instance instantiates its own PrismaClient and opens its own connection pool. Under burst, hundreds of concurrent instances can multiply into thousands of database connections — far beyond Postgres's default limits. Symptoms: P1001/P1017 errors, latency spikes, the DB pgbouncer or RDS proxy refusing new connections. Fixes, layered: (1) reuse the PrismaClient across invocations by caching it on the global object in dev/preview environments; (2) put an external pooler in front of the database (PgBouncer in transaction mode, RDS Proxy, Prisma Accelerate, Neon's pooler); (3) lower per-instance `connection_limit` in the datasource URL; (4) for edge runtimes that cannot hold TCP pools, use a Data Proxy / HTTP-based driver; (5) cap concurrency at the platform level so traffic shed beats DB collapse.",
+      "gradingRubric": [
+        "Explains why serverless multiplies connections (cold-start, per-instance pools).",
+        "Recommends an external pooler (PgBouncer, RDS Proxy, Accelerate, or equivalent).",
+        "Mentions lowering per-instance connection_limit and/or reusing PrismaClient via global cache.",
+        "Mentions edge/runtime constraints or concurrency shedding as additional levers."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "kind": "assessment",
+  "moduleKey": "ddd",
+  "topic": "DDD",
+  "moduleLabel": "DDD Fundamentals",
+  "description": "Open-answer questions about bounded contexts, aggregates, integration boundaries, ubiquitous language, and anticorruption layers.",
+  "version": 2,
+  "maxAttempts": 3,
+  "passingScore": 28,
+  "questions": [
+    {
+      "id": "ddd-bounded-context-purpose",
+      "prompt": "Explain what a bounded context is and why sharing one canonical model across every part of a system is usually a mistake.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A bounded context is a language and model boundary where one domain model is internally consistent. A single canonical model across the whole system causes coupling because the same term often has different meanings in different subdomains. Separate contexts let each team evolve its own model and integrate explicitly.",
+      "gradingRubric": [
+        "Defines a bounded context as a model/language boundary.",
+        "Explains that the same term can mean different things in different subdomains.",
+        "Calls out coupling or loss of autonomy from a shared canonical model."
+      ]
+    },
+    {
+      "id": "ddd-aggregate-boundary",
+      "prompt": "Describe what an aggregate boundary protects and why cross-aggregate consistency is usually eventual instead of immediate.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "An aggregate boundary protects invariants that must hold atomically in one transaction. Cross-aggregate updates usually become eventual because one transaction should touch one aggregate; broader consistency is coordinated through domain events, process managers, or other asynchronous integration patterns.",
+      "gradingRubric": [
+        "Mentions invariants or transactional consistency.",
+        "States that one transaction typically covers one aggregate.",
+        "Explains eventual consistency through events or orchestration."
+      ]
+    },
+    {
+      "id": "ddd-ubiquitous-language",
+      "prompt": "What is the Ubiquitous Language and why does it matter for code quality?",
+      "level": "mid",
+      "score": 7,
+      "referenceAnswer": "The Ubiquitous Language is the shared vocabulary used by domain experts and developers within a single bounded context. The same terms appear in conversations, requirements, code, tests, database columns, and events. It matters because translation gaps between business terms and code names produce bugs, misunderstandings, and brittle abstractions. When code names match the language, intent is obvious and changes are localized.",
+      "gradingRubric": [
+        "Defines it as a shared vocabulary across business and code, scoped to a bounded context.",
+        "Mentions that it is reflected in code, tests, schema, and events \u2014 not only in docs.",
+        "Explains the cost of translation gaps: bugs, misunderstandings, or brittle abstractions."
+      ]
+    },
+    {
+      "id": "ddd-anticorruption-layer",
+      "prompt": "What is an Anticorruption Layer (ACL), and when do you reach for one?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "An ACL is a translation layer that sits between your bounded context and an upstream model you do not control \u2014 a legacy system, third-party API, or another team's BC \u2014 to keep its concepts from leaking into yours. It maps the foreign model into your Ubiquitous Language, isolates schema/version churn, and gives you an explicit place to validate and enforce invariants on incoming data. Reach for it when integrating with messy, unstable, or conceptually misaligned upstream systems.",
+      "gradingRubric": [
+        "Describes ACL as a translation/isolation layer between bounded contexts.",
+        "States that it protects the local Ubiquitous Language and invariants from foreign concepts.",
+        "Names a concrete trigger: legacy, third-party, or misaligned upstream."
+      ]
+    }
+  ]
+}

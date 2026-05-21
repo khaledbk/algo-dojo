@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "oo-solid-principles",
+  "topic": "Object-Oriented Programming",
+  "moduleLabel": "SOLID Principles",
+  "description": "The five SOLID principles with senior-level scenario questions and tricky distractors. Mastering these is essential for systems-design and code-review practice.",
+  "version": 1,
+  "passingScore": 47,
+  "questions": [
+    {
+      "id": "solid-srp-definition",
+      "prompt": "The Single Responsibility Principle (SRP) is most precisely stated as:",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "SRP is about change, not method count. A class has one responsibility if there is only one actor (stakeholder group) whose requirements could drive a change to it. Robert Martin's refined definition: 'A module should be responsible to one, and only one, actor.'",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A class should have only one public method",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A class should never depend on more than one other class",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A class should have only one reason to change",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A class should be used in only one module of the system",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-lsp-instanceof",
+      "prompt": "A method accepts a `Bird` parameter and calls `bird.fly()`. A `Penguin` subclass throws `UnsupportedOperationException` from `fly()`. Which SOLID principle is violated?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "LSP requires that a subtype be fully substitutable for its supertype. Code written to use Bird expects fly() to work. A Penguin that throws breaks the contract, meaning callers must guard against it\u2014Penguin is not a behavioral subtype of Bird. The fix: refactor the hierarchy so `fly()` is not in Bird base class.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Single Responsibility Principle",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Open/Closed Principle",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Liskov Substitution Principle",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Interface Segregation Principle",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-ocp-direction",
+      "prompt": "The Open/Closed Principle states software entities should be:",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "OCP says: open for extension (new behavior can be added), closed for modification (existing tested code is not changed). The canonical mechanism is abstractions (interfaces/abstract classes) that new concrete types implement.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Open to modification and closed to extension",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Closed to both extension and modification once deployed",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Open to both extension and modification at all times",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Open to extension and closed to modification",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "solid-srp-violation-class",
+      "prompt": "A `UserService` class handles: validating user input, persisting to a database, sending welcome emails, and writing audit logs. Which principle is most directly violated?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "UserService has four reasons to change: validation rules change, DB schema changes, email template changes, audit format changes. It serves four different stakeholders. SRP is violated\u2014it should be split into specialized services.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Single Responsibility Principle",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Open/Closed Principle",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Dependency Inversion Principle",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Interface Segregation Principle",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-isp-fat-interface",
+      "prompt": "What does the Interface Segregation Principle recommend when a large interface has methods that not all implementors need?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "ISP says clients should not be forced to depend on methods they do not use. The fix is to split the fat interface into smaller, role-specific interfaces. Classes implement only the interfaces relevant to them, and callers depend only on the interface they actually use.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Have all implementors provide a no-op or throw for unneeded methods",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Replace interfaces with abstract classes that provide default implementations",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Split the fat interface into smaller, role-specific interfaces that clients depend on selectively",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Create one master implementation class that fulfills all interface methods",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-dip-definition",
+      "prompt": "True or false: The Dependency Inversion Principle states that both high-level and low-level modules should depend on abstractions, not on each other directly.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. DIP has two rules: (1) high-level modules must not import from low-level modules; (2) abstractions must not depend on details\u2014details must depend on abstractions. This is the theoretical basis for Dependency Injection frameworks.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-lsp-rectangle-square",
+      "prompt": "A `Rectangle` class has independent `setWidth()` and `setHeight()`. A `Square` subclass overrides both setters to keep sides equal. A method that creates a 4\u00d75 rectangle via setters and asserts area = 20 fails with a Square. Which principle is violated?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "This is the canonical LSP example. Square IS-A Rectangle geometrically, but it is not a behavioral subtype: it breaks the invariant that width and height are independent. Code written for Rectangle cannot safely substitute a Square. The fix is to not inherit Square from Rectangle\u2014use composition or a common abstract shape.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "SRP\u2014Rectangle and Square have different responsibilities",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "LSP\u2014Square is not a behavioral subtype of Rectangle; it breaks the setters' independence invariant",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "OCP\u2014Rectangle was not designed to be extended",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "DIP\u2014Rectangle depends on Square's concrete implementation",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-ocp-new-format",
+      "prompt": "A new report format (CSV) must be added to a report generator. Which approach best honors OCP?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Creating a new CSVFormatter class that implements the ReportFormatter interface adds the new behavior without touching the existing PDF or HTML formatters or the report generator core. The core is closed for modification; the system is open for extension via a new class.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Add a CSV branch to the existing `if-else` chain in the report generator",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Define a ReportFormatter interface and create a new CSVFormatter class without modifying existing code",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Use a Singleton to cache all formatters including the new one",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Subclass the main report class once to handle all new formats in a single override",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-isp-robot-worker",
+      "prompt": "An `IWorker` interface has `work()` and `eat()`. A `RobotWorker` class must implement `IWorker` but throws `UnsupportedOperationException` from `eat()`. Which design principle is the root cause of this problem?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "The IWorker interface forces RobotWorker to depend on `eat()`, which is irrelevant to it. This is an ISP violation: the interface is too fat and forces implementors to depend on methods they do not need. The fix: split into `IWorkable` (work()) and `IFeedable` (eat()). Note the resulting broken substitution is also an LSP smell, but the root design flaw is ISP.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "SRP\u2014IWorker is doing two things",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "OCP\u2014IWorker was not designed for extension",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "DIP\u2014RobotWorker depends on a concrete class",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "ISP\u2014IWorker forces RobotWorker to depend on a method it cannot implement",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "solid-dip-practical",
+      "prompt": "What is the practical code-level effect of applying Dependency Inversion correctly?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "High-level classes declare their dependencies as interface or abstract-type parameters (typically in constructors). Concrete implementations are passed in (injected) at composition time. The high-level class never calls `new ConcreteClass()` directly, so it is decoupled from the concrete implementation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "High-level classes reference abstract types; concrete implementations are injected from outside",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Classes are instantiated fewer times due to shared caching",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "All dependencies are resolved and wired at compile time",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Private fields replace all public method parameters",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-ocp-strategy-link",
+      "prompt": "Which SOLID principle is most directly supported by the Strategy pattern?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Strategy lets you add new algorithms by introducing new classes without modifying the context class\u2014a classic OCP implementation. DIP is also supported (context depends on the strategy abstraction), but OCP is the most direct intent: the context is closed for modification, open for extension via new strategy implementations.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Single Responsibility Principle",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Open/Closed Principle",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Liskov Substitution Principle",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Interface Segregation Principle",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "solid-solid-result",
+      "prompt": "True or false: Rigorously applying all SOLID principles typically results in more classes and interfaces, each with a narrower responsibility.",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "True. SOLID trades monolithic classes for a larger number of small, focused abstractions. The upside: each piece is easier to understand, test, and change. The trade-off: more files and a steeper initial navigation cost. This is a deliberate and widely accepted trade-off in professional codebases.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "assessment",
+  "moduleKey": "ai",
+  "topic": "AI",
+  "moduleLabel": "AI Systems",
+  "description": "Open-answer questions about evaluation, guardrails, model gateways, RAG vs fine-tune, and prompt-injection defense.",
+  "version": 2,
+  "maxAttempts": 3,
+  "passingScore": 28,
+  "questions": [
+    {
+      "id": "ai-eval-before-code",
+      "prompt": "Explain why an evaluation set should exist before an AI feature is treated as production-ready.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "An evaluation set gives the team a stable way to measure quality before and after changes. Without it, prompt edits, model swaps, or retrieval changes become guesswork because regressions are only discovered from production incidents or anecdotes.",
+      "gradingRubric": [
+        "Explains that evals create a stable baseline for change.",
+        "Mentions regression detection or comparison before and after changes.",
+        "States that relying on anecdotes or complaints is not enough."
+      ]
+    },
+    {
+      "id": "ai-gateway-guardrails",
+      "prompt": "Describe why production AI calls should go through a gateway with guardrails instead of calling the provider SDK directly from feature code.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "A model gateway centralizes model routing, version pinning, cost control, telemetry, caching, and safety controls. Guardrails around the call enforce input and output validation, PII handling, injection defenses, and consistent observability across every feature using the model.",
+      "gradingRubric": [
+        "Mentions centralized routing or model/version control.",
+        "Mentions guardrails such as validation, safety, or PII handling.",
+        "Mentions shared telemetry, cost control, or caching benefits."
+      ]
+    },
+    {
+      "id": "ai-rag-vs-finetune-tradeoff",
+      "prompt": "When would you prefer RAG over fine-tuning, and vice versa? Give the trade-offs.",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "Use RAG when knowledge changes often, must be auditable, or comes from private docs you cannot bake into a model: it grounds answers at inference time, is cheap to update, and easy to govern. Use fine-tuning when you need to change style/format/tone, internalize a stable skill, reduce prompt length, or hit latency/cost targets a smaller model would meet. They combine: fine-tune for behavior, RAG for fresh facts.",
+      "gradingRubric": [
+        "Names freshness, governance, or cost as RAG strengths.",
+        "Names style, format, latency, or stable-skill internalization as fine-tune strengths.",
+        "Mentions that the two approaches are often combined rather than mutually exclusive."
+      ]
+    },
+    {
+      "id": "ai-prompt-injection-defense",
+      "prompt": "Describe the defenses you would put in place against prompt injection (direct and indirect) for an LLM feature that uses tools and retrieved documents.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Treat all external text \u2014 user input, retrieved documents, tool outputs \u2014 as untrusted. Layer defenses: (1) input guardrails (PII redaction, injection classifiers, schema validation); (2) clear privilege separation between system instructions and untrusted content (delimiters, structured prompts, never instruction-merge); (3) least-privilege tool permissions and human approval for write actions; (4) output guardrails (schema validation, content filters, allow/deny lists); (5) tracing and per-feature evals that include adversarial cases. No single layer is enough.",
+      "gradingRubric": [
+        "Distinguishes direct from indirect injection or treats retrieved/tool text as untrusted.",
+        "Mentions input guardrails or classifiers and output guardrails or schema validation.",
+        "Mentions least privilege for tools or human approval for write actions.",
+        "States that defenses must be layered rather than relying on a single control."
+      ]
+    }
+  ]
+}

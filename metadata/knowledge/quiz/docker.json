@@ -1,0 +1,149 @@
+{
+  "kind": "qcm",
+  "moduleKey": "docker",
+  "topic": "Infrastructure & DevOps",
+  "moduleLabel": "Docker",
+  "description": "Docker essentials: images vs containers, layer caching, multi-stage builds, volumes vs bind mounts, non-root users, CMD vs ENTRYPOINT.",
+  "version": 1,
+  "passingScore": 20,
+  "questions": [
+    {
+      "id": "docker-image-vs-container",
+      "prompt": "What is the relationship between a Docker image and a container?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "An image is the immutable, layered template. A container is a running (or stopped) instance with a writable top layer.",
+      "answers": [
+        { "id": "a", "label": "They are the same thing.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "An image is a template; a container is a running instance with a writable layer.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A container is an image compiled to a binary.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An image runs inside a container.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "docker-layer-cache",
+      "prompt": "Why should you copy `package.json` and run `npm ci` BEFORE copying the rest of the source code in a Dockerfile?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Each Dockerfile instruction is a cacheable layer. Installing dependencies first means changes to source files do not invalidate the dependency layer.",
+      "answers": [
+        { "id": "a", "label": "It enables HTTPS.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "To cache the dependency install layer across source-only changes.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It is required for multi-arch builds.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "To trigger BuildKit.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "docker-multistage",
+      "prompt": "What is the main benefit of a multi-stage Dockerfile?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Build tooling stays in the build stage; only the runtime artifacts are copied into the final, smaller image with a reduced attack surface.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It speeds up `docker pull` automatically.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Smaller, leaner final image — build tools stay in the build stage.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "It enables GPU support.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "It is required for Docker Compose.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "docker-volume-vs-bind",
+      "prompt": "What is the practical difference between a Docker named volume and a bind mount?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Named volumes are managed by Docker and portable across hosts; bind mounts map a specific host path into the container, tying it to that host's filesystem layout.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Bind mounts are encrypted.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Named volumes are Docker-managed; bind mounts pin a host path into the container.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Volumes are read-only by default.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They are the same in modern Docker.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "docker-root-user",
+      "prompt": "True or false: running a container as root inside the container is harmless because the container is isolated.",
+      "level": "hard",
+      "score": 8,
+      "type": "true-false",
+      "explanation": "Containers share the host kernel. A root process inside a container is the prime target for container escapes; always drop to a non-root `USER` and consider `no-new-privileges` and read-only rootfs.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "docker-cmd-vs-entrypoint",
+      "prompt": "What is the difference between `CMD` and `ENTRYPOINT` in a Dockerfile?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "`ENTRYPOINT` defines the executable; `CMD` provides its default arguments. Arguments passed to `docker run image ...` override `CMD` but are appended to `ENTRYPOINT`.",
+      "answers": [
+        { "id": "a", "label": "They are identical.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "`ENTRYPOINT` is the executable; `CMD` provides default args that `docker run` can override.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "`CMD` is required; `ENTRYPOINT` is optional and ignored.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Only `CMD` runs as PID 1.", "isCorrect": false }
+      ]
+    }
+  ]
+}

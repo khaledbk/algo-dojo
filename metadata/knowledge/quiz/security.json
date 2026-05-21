@@ -1,0 +1,451 @@
+{
+  "kind": "qcm",
+  "moduleKey": "security",
+  "topic": "Security",
+  "moduleLabel": "Security and Web Auth",
+  "description": "Practice questions covering web vulnerabilities (XSS, CSRF, SQLi), TLS, hashing vs encryption, OAuth/JWT, and secret hygiene.",
+  "version": 2,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "security-input-validation-boundary",
+      "prompt": "Where should input validation happen first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Input validation starts at trust boundaries because the network is a liar.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "At the first trust boundary where untrusted input enters the system.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Only in the database layer.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Only in the frontend form.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Validation is optional when the upstream service is internal.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-pii-in-logs",
+      "prompt": "True or false: it is acceptable to send full prompts with PII to third-party observability if the team needs debugging detail.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "The baseline rule is no secrets, no PII, and no raw prompts in third-party observability systems.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "security-least-privilege",
+      "prompt": "What does least privilege mean in practice for a service account?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Least privilege means granting only the permissions the service needs, and nothing broader, by default.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Granting admin to speed up delivery, then removing it later.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Granting only the minimal permissions required for the service's actual tasks.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Sharing one high-privilege identity between all services in the environment.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Relying on network isolation instead of explicit permissions.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-xss-types",
+      "prompt": "In web security, what is the key difference between stored (persistent) XSS and reflected XSS?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Stored XSS persists the attacker's payload in the server (DB, comment, profile) so every viewer is hit. Reflected XSS bounces the payload off the server in a single response, usually via a crafted URL.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Stored XSS only affects the attacker; reflected XSS affects every user.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Stored XSS persists the payload server-side and is delivered to many viewers; reflected XSS echoes it back in one response.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Reflected XSS requires a database; stored XSS does not.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They are the same vulnerability under different names.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-csrf-defense",
+      "prompt": "In a backend serving cookie-authenticated browsers, which is the most effective defense against CSRF on state-changing requests?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "CSRF tokens (synchronizer tokens) bound to the user's session, plus SameSite=Lax/Strict cookies, are the standard defense. Input validation alone does not stop CSRF.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Server-side input validation.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A per-session anti-CSRF token combined with SameSite cookies.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Hashing all request bodies.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Disabling JavaScript on the client.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-sqli-defense",
+      "prompt": "In a backend that builds SQL from user input, what is the primary defense against SQL injection?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Parameterized queries (a.k.a. prepared statements) keep code and data separate so user input cannot become SQL syntax. Manual escaping is fragile and error-prone.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Manually escaping quotes in user input.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Parameterized queries / prepared statements.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Storing only hashed user input.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Disabling logging on the database.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-hash-vs-encrypt",
+      "prompt": "In cryptography, what is the difference between hashing and encryption?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Hashing is a one-way function used to verify integrity or store passwords. Encryption is reversible with a key and used to keep data confidential.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Hashing is reversible with a key; encryption is one-way.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Hashing is a one-way function for integrity/passwords; encryption is reversible with a key for confidentiality.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They are interchangeable terms.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Both produce variable-length outputs.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-password-storage",
+      "prompt": "In a backend that stores user passwords, what is the right approach?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Use a slow, salted, memory-hard hash (bcrypt, scrypt, or Argon2). Salt prevents rainbow tables; slow/memory-hard cost frustrates brute force.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Encrypt them with AES so they can be shown in support tools.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Hash them with a slow, salted, memory-hard function such as bcrypt, scrypt, or Argon2.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Hash them with SHA-256 once, no salt.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Store them base64-encoded.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "security-tls-handshake",
+      "prompt": "In TLS, what is the main purpose of the handshake before application data flows?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "The handshake authenticates the server (and optionally the client) via certificates, negotiates a cipher suite, and establishes the symmetric session keys used for the rest of the connection.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To compress data before encryption.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To authenticate the peers, agree on a cipher suite, and derive symmetric session keys.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To synchronize clocks between client and server.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To open a second TCP connection for binary data.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-jwt-structure",
+      "prompt": "In auth, a JWT consists of which three parts, in order?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "A JWT is `header.payload.signature`, all base64url-encoded and joined with dots. The signature is computed over header.payload using the algorithm declared in the header.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Header, payload, signature.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Username, password, expiration.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Algorithm, key, ciphertext.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Issuer, audience, scope.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "security-jwt-confidentiality",
+      "prompt": "True or false: a standard signed JWT (e.g., HS256 or RS256) keeps its payload confidential because it is base64-encoded.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Base64 is encoding, not encryption. A signed JWT proves integrity and authenticity but anyone holding the token can decode the payload. Use JWE if you need confidentiality.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "security-oauth-purpose",
+      "prompt": "In OAuth 2.0, what is the protocol's primary purpose?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "OAuth 2.0 is an authorization framework: it lets a user grant a third-party app limited access to their resources without sharing credentials. Authentication of the user is OpenID Connect, layered on top of OAuth 2.0.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To authenticate the user with a username and password.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To delegate scoped access to a user's resources to a third-party application.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To encrypt all HTTP traffic between client and server.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To replace TLS for browser apps.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-oauth-pkce",
+      "prompt": "In a public OAuth 2.0 client (mobile or single-page app) using the authorization-code flow, which extension is required to defend against authorization-code interception?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "PKCE (Proof Key for Code Exchange) binds the authorization request to the token request via a code_verifier/code_challenge so a stolen code cannot be redeemed by an attacker.",
+      "answers": [
+        { "id": "a", "label": "Implicit flow.", "isCorrect": false },
+        { "id": "b", "label": "PKCE.", "isCorrect": true },
+        { "id": "c", "label": "Client secret in the URL.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "Refresh-token rotation only.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-cors-purpose",
+      "prompt": "In a browser, what does CORS (Cross-Origin Resource Sharing) actually control?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "CORS is a browser-enforced relaxation of the same-origin policy: it lets a server explicitly opt in (via response headers) to letting JavaScript on a different origin read its responses. It does not protect the server itself.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It blocks attackers from sending requests to the server.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It lets the server opt in to letting cross-origin browser JavaScript read its responses.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It encrypts cross-origin traffic automatically.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It is the same as a firewall.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-https-vs-http",
+      "prompt": "True or false: HTTPS protects message integrity and confidentiality on the wire and authenticates the server's identity to the client via certificates.",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "HTTPS = HTTP over TLS. TLS provides confidentiality (encryption), integrity (MAC/AEAD), and server authentication via X.509 certificates.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "security-authn-vs-authz",
+      "prompt": "In access control, what is the difference between authentication and authorization?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Authentication answers 'who are you?' (identity proof). Authorization answers 'what are you allowed to do?' (permission check). They are separate steps and must both be enforced.",
+      "answers": [
+        { "id": "a", "label": "They are synonyms.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Authentication proves identity; authorization decides what that identity is permitted to do.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Authentication is for users; authorization is only for services.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Both are handled automatically by HTTPS.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "security-defense-in-depth",
+      "prompt": "In production security, why is defense in depth preferred over a single strong control at the perimeter?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Single layers fail (misconfig, zero-day, insider). Defense in depth assumes any one control may be bypassed and adds independent layers so a compromise of one does not become a full breach.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because perimeter controls are always disabled in cloud environments.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because any single control can fail or be bypassed; multiple independent layers reduce blast radius.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because compliance auditors require at least three firewalls.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because layered controls are cheaper than a single strong one.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

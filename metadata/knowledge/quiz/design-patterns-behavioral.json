@@ -1,0 +1,177 @@
+{
+  "kind": "qcm",
+  "moduleKey": "design-patterns-behavioral",
+  "topic": "Design Patterns",
+  "moduleLabel": "Behavioral Patterns",
+  "description": "Covers all ten GoF behavioral patterns—Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, and Visitor—with tricky comparisons and edge cases.",
+  "version": 1,
+  "passingScore": 51,
+  "questions": [
+    {
+      "id": "behavioral-cor-no-handler",
+      "prompt": "In a Chain of Responsibility, what happens if no handler in the chain can handle the request?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The pattern does not mandate a specific outcome. Common implementations silently drop the request, throw an exception, or route it to a catch-all default handler at the end of the chain. The pattern leaves this policy to the concrete chain setup.",
+      "answers": [
+        { "id": "a", "label": "The request is automatically retried from the start of the chain", "isCorrect": false },
+        { "id": "b", "label": "The first handler always handles it as a fallback", "isCorrect": false },
+        { "id": "c", "label": "An exception is always thrown by the pattern itself", "isCorrect": false },
+        { "id": "d", "label": "It depends on the implementation—it may be silently dropped, thrown, or caught by a default handler", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "behavioral-memento-vs-command-undo",
+      "prompt": "A text editor stores the entire document state as a snapshot before each edit to support undo. Which pattern best describes this approach?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Memento captures and externalizes an object's internal state so it can be restored later. Command can also support undo by storing inverse operations, but that requires each command to know how to reverse itself. Storing full snapshots is the hallmark of Memento.",
+      "answers": [
+        { "id": "a", "label": "Memento", "isCorrect": true },
+        { "id": "b", "label": "Command", "isCorrect": false },
+        { "id": "c", "label": "State", "isCorrect": false },
+        { "id": "d", "label": "Prototype", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-strategy-vs-state",
+      "prompt": "What is the sharpest difference between Strategy and State?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "In Strategy the client explicitly selects and swaps the algorithm—the context is passive. In State, the context or the state objects themselves trigger transitions; the client is usually unaware which concrete state is active. Strategy is about choosing between algorithms; State is about a machine that moves through states based on events.",
+      "answers": [
+        { "id": "a", "label": "Strategy uses composition; State uses inheritance only", "isCorrect": false },
+        { "id": "b", "label": "Strategy cannot change behavior at runtime; State can", "isCorrect": false },
+        { "id": "c", "label": "In State, transitions are managed internally; in Strategy, the client explicitly selects the algorithm", "isCorrect": true },
+        { "id": "d", "label": "State is structural; Strategy is behavioral", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-visitor-best-fit",
+      "prompt": "The Visitor pattern is best suited when:",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Visitor separates operations from the object structure. When the structure is stable but operations need to be added frequently, Visitor adds a new operation by creating a new Visitor class without touching any element class. The trade-off: adding new element types requires updating every Visitor.",
+      "answers": [
+        { "id": "a", "label": "You need to traverse a collection sequentially without exposing its internals", "isCorrect": false },
+        { "id": "b", "label": "You want to add operations to a stable object structure without modifying the element classes", "isCorrect": true },
+        { "id": "c", "label": "Objects must notify multiple dependents when their state changes", "isCorrect": false },
+        { "id": "d", "label": "You want to route requests through a pipeline of handlers", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-mediator-vs-observer",
+      "prompt": "True or false: Observer and Mediator both reduce coupling, but Observer can evolve into complex dependency webs, while Mediator centralizes communication at the risk of becoming a God Object.",
+      "level": "hard",
+      "score": 8,
+      "type": "true-false",
+      "explanation": "True. In Observer, every subject-observer relationship is a direct coupling; with many observers, the web of dependencies becomes hard to trace. Mediator funnels all communication through one place (cleaner coupling graph) but the mediator itself tends to grow into a bloated centralized controller.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-template-method-invariant",
+      "prompt": "In the Template Method pattern, the invariant steps of the algorithm are defined in:",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "The abstract base class holds the template method (the skeleton) with concrete steps that must not change. Subclasses override only the 'hook' or abstract step methods. This is the inheritance-based way to enforce a fixed algorithm shape.",
+      "answers": [
+        { "id": "a", "label": "The abstract base class", "isCorrect": true },
+        { "id": "b", "label": "Concrete subclasses, which call super to preserve order", "isCorrect": false },
+        { "id": "c", "label": "An external strategy object injected at runtime", "isCorrect": false },
+        { "id": "d", "label": "A separate director class that orchestrates the subclasses", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-command-first-class",
+      "prompt": "Which pattern turns a method call into a first-class object so it can be queued, logged, or transmitted across a network?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Command encapsulates a request (receiver + action + parameters) as an object. This makes it serializable, storable in a queue, and reversible (if an undo method is added).",
+      "answers": [
+        { "id": "a", "label": "Memento", "isCorrect": false },
+        { "id": "b", "label": "Observer", "isCorrect": false },
+        { "id": "c", "label": "Chain of Responsibility", "isCorrect": false },
+        { "id": "d", "label": "Command", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "behavioral-iterator-separation",
+      "prompt": "Why does Iterator separate the traversal logic from the collection itself?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Separating iterator from collection allows multiple independent cursors over the same collection simultaneously, hides whether the underlying structure is an array, tree, or linked list, and lets clients change traversal strategy without modifying the collection.",
+      "answers": [
+        { "id": "a", "label": "So the collection can be garbage-collected while iteration is still in progress", "isCorrect": false },
+        { "id": "b", "label": "To make all collections thread-safe automatically", "isCorrect": false },
+        { "id": "c", "label": "To allow multiple simultaneous traversals and hide the collection's internal structure", "isCorrect": true },
+        { "id": "d", "label": "So the iterator can notify the collection of changes during traversal", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-state-explicit",
+      "prompt": "Which pattern represents a workflow where an object's behavior changes as its internal state changes, and each state transition is an explicit first-class concept?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "State pattern replaces large if/switch chains based on a state variable with distinct State objects. Each state encapsulates its own behavior and can trigger transitions to other states, making state machines self-documenting.",
+      "answers": [
+        { "id": "a", "label": "Strategy", "isCorrect": false },
+        { "id": "b", "label": "State", "isCorrect": true },
+        { "id": "c", "label": "Template Method", "isCorrect": false },
+        { "id": "d", "label": "Chain of Responsibility", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-observer-pitfall",
+      "prompt": "Which is a well-known pitfall of the Observer pattern that can cause hard-to-debug bugs?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "If a notified observer modifies the Subject (or triggers another notification), it can cause recursive or cascading notifications. This leads to stack overflows, infinite loops, or objects observed in an intermediate inconsistent state. Guards (e.g., a 'notifying' flag) are often needed.",
+      "answers": [
+        { "id": "a", "label": "Observers cannot be added to a Subject at runtime", "isCorrect": false },
+        { "id": "b", "label": "Notification always arrives in a guaranteed, deterministic order", "isCorrect": false },
+        { "id": "c", "label": "A notified observer that modifies the Subject can trigger recursive or cascading update cycles", "isCorrect": true },
+        { "id": "d", "label": "Observers must always pull data; push-based notification is not supported", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-cor-vs-observer",
+      "prompt": "An HTTP middleware pipeline processes a request through authentication, rate-limiting, and logging handlers in order. Only one handler can short-circuit and return an error response early. Which pattern best describes this?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Chain of Responsibility passes a request along a chain where each handler decides to handle it (and optionally stop propagation) or pass it to the next. Observer broadcasts to all listeners—it does not support early termination. Mediator centralizes coordination rather than pipelining.",
+      "answers": [
+        { "id": "a", "label": "Observer", "isCorrect": false },
+        { "id": "b", "label": "Chain of Responsibility", "isCorrect": true },
+        { "id": "c", "label": "Mediator", "isCorrect": false },
+        { "id": "d", "label": "Command", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "behavioral-template-vs-strategy-tradeoff",
+      "prompt": "Template Method and Strategy both allow varying part of an algorithm. Which statement correctly identifies their trade-off?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Template Method uses inheritance—the algorithm skeleton is fixed in the parent, and variation is through overriding. This couples the variant to the parent class hierarchy. Strategy uses composition—the variable algorithm is injected as an object, making it easier to swap and test independently. Strategy is more flexible; Template Method is simpler for tightly related variants.",
+      "answers": [
+        { "id": "a", "label": "Template Method supports runtime algorithm swapping; Strategy requires compile-time selection", "isCorrect": false },
+        { "id": "b", "label": "Strategy is behavioral; Template Method is structural", "isCorrect": false },
+        { "id": "c", "label": "Template Method fixes the algorithm in a parent class via inheritance; Strategy injects the variable part via composition, making it easier to swap independently", "isCorrect": true },
+        { "id": "d", "label": "They are identical in implementation; the distinction is only conceptual", "isCorrect": false }
+      ]
+    }
+  ]
+}

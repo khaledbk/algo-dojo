@@ -1,0 +1,253 @@
+{
+  "kind": "qcm",
+  "moduleKey": "typescript",
+  "topic": "Frontend",
+  "moduleLabel": "TypeScript",
+  "description": "TypeScript core concepts: structural typing, unknown safety, utility types, discriminated unions, generics, as const, and advanced type transformations.",
+  "version": 1,
+  "passingScore": 50,
+  "questions": [
+    {
+      "id": "ts-structural",
+      "prompt": "TypeScript's type system is primarily:",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "TypeScript uses structural typing: two types are compatible if their shapes match, regardless of declaration names.",
+      "answers": [
+        { "id": "a", "label": "Nominal", "isCorrect": false },
+        { "id": "b", "label": "Structural", "isCorrect": true },
+        {
+          "id": "c",
+          "label": "Duck-typed only at runtime",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Dependently typed", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ts-unknown-vs-never",
+      "prompt": "What is the operational difference between the `unknown` type and the `never` type?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "`unknown` is a top type that accepts all assignments but forces a narrowing verification check before usage. `never` is a bottom type representing unreachable code blocks or values that cannot exist.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are alternative names for identical behaviors.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "`unknown` allows all inputs but blocks property access until narrowed; `never` represents an impossible type that accepts no values.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "`never` allows arbitrary method invocation without prior verification checks.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "`unknown` can only be deployed inside class constructors.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ts-utility-pick-omit",
+      "prompt": "Which built-in utility type produces a fresh type with a subset of properties from `T`?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "`Pick<T, K>` selects the keys `K` from `T`. `Omit<T, K>` acts as the inverse operation.",
+      "answers": [
+        { "id": "a", "label": "`Partial<T>`", "isCorrect": false },
+        { "id": "b", "label": "`Pick<T, K>`", "isCorrect": true },
+        { "id": "c", "label": "`Record<K, V>`", "isCorrect": false },
+        { "id": "d", "label": "`Required<T>`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ts-discriminated-union",
+      "prompt": "What feature lets TypeScript narrow a union type by inspecting a shared literal property?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Discriminated unions employ a shared literal field (such as `kind`) enabling the compiler to safely narrow down the specific structure inside a logical block.",
+      "answers": [
+        { "id": "a", "label": "Type assertion", "isCorrect": false },
+        { "id": "b", "label": "Discriminated unions", "isCorrect": true },
+        { "id": "c", "label": "Mapped types", "isCorrect": false },
+        { "id": "d", "label": "Conditional types", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ts-strict-null-checks",
+      "prompt": "True or false: with `strictNullChecks` enabled, a `string` type implicitly includes `null` and `undefined`.",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "With `strictNullChecks` activated, `null` and `undefined` are extracted from regular types and must be explicitly appended via a union signature.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": false },
+        { "id": "false", "label": "False", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "ts-generic-constraint",
+      "prompt": "Which syntax constrains a generic `T` to types that possess a `length` property?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`T extends { length: number }` specifies a constraint so the compiler knows the property exists.",
+      "answers": [
+        { "id": "a", "label": "`T implements Lengthwise`", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "`T extends { length: number }`",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "`T : { length: number }`", "isCorrect": false },
+        { "id": "d", "label": "`T as { length: number }`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ts-readonly-vs-const",
+      "prompt": "What does `as const` achieve when applied to an object literal?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "`as const` narrows fields to literal values and marks each property as `readonly`. Arrays transform into fixed immutable tuples.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Freezes the object structure at execution runtime.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Marks every property readonly and infers specific literal types.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Forces the object literal into a concrete instance class.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Disables structural type tracking for that specific assignment.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ts-infer-keyword",
+      "prompt": "What is the role of the `infer` keyword inside TypeScript conditional types?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "The `infer` keyword introduces a generic placeholder type variable within a conditional check block to extract a type dynamically.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It marks an object property as optional.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It declares a type variable to be extracted dynamically from an evaluated condition.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It enforces strict runtime checking rules for class declarations.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It transforms a structure to match a primitive variable directly.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ts-exhaustive-check",
+      "prompt": "Which type is utilized to achieve compile-time exhaustive checks inside a conditional switch block?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Assigning the fallback default branch to a variable of type `never` triggers a compile error if a added union variant is left unhandled.",
+      "answers": [
+        { "id": "a", "label": "`void`", "isCorrect": false },
+        { "id": "b", "label": "`never`", "isCorrect": true },
+        { "id": "c", "label": "`unknown`", "isCorrect": false },
+        { "id": "d", "label": "`undefined`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ts-mapped-type-syntax",
+      "prompt": "Which syntax demonstrates a mapped type that changes properties of `T` into boolean values?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "The syntax `{[K in keyof T]: boolean}` iterates over all keys of `T` to form a customized type structure.",
+      "answers": [
+        { "id": "a", "label": "`{[K of T]: boolean}`", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "`{[K in keyof T]: boolean}`",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "`<K extends T>(boolean)`", "isCorrect": false },
+        { "id": "d", "label": "`Type.map(T, boolean)`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ts-returntype-utility",
+      "prompt": "Which native utility extracts the evaluation output type of a function signature?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`ReturnType<T>` reads a function type configuration and produces the type of its outcome value.",
+      "answers": [
+        { "id": "a", "label": "`FunctionValue<T>`", "isCorrect": false },
+        { "id": "b", "label": "`ReturnType<T>`", "isCorrect": true },
+        { "id": "c", "label": "`GetResult<T>`", "isCorrect": false },
+        { "id": "d", "label": "`TypeOf<T>`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ts-template-literal-type",
+      "prompt": "What type capability is generated by the syntax `type Event = `on${Action}`` where Action is a union of literal strings?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Template literal types allow manipulating and combining string values to build a customized string union type at compile time.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A regular expression pattern validator targeting input components.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A template literal type that creates a string union.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A runtime string substitution directive for logging tools.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An internal macro compiler configuration flag.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

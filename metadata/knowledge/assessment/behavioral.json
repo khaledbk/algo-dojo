@@ -1,0 +1,77 @@
+{
+  "kind": "assessment",
+  "moduleKey": "behavioral",
+  "topic": "Behavioral",
+  "moduleLabel": "Behavioral Practice",
+  "description": "Senior-level behavioral questions: ownership, conflict, technical leadership, failure, and trade-off communication. Practice answering in STAR format.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 25,
+  "questions": [
+    {
+      "id": "behav-disagreement-senior",
+      "prompt": "Describe a time you disagreed with a senior engineer or manager on a technical decision. How did you handle it and what was the outcome?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A strong answer uses STAR (Situation, Task, Action, Result). Briefly frame the context and what was at stake. Show that you separated the disagreement from the person: you sought to understand their reasoning first, then presented your position with evidence (data, prototypes, references). Describe how you escalated calmly if needed (an ADR, a spike, a time-boxed experiment). Close with the outcome and what you learned — including cases where you were the one who changed your mind, which signals maturity.",
+      "gradingRubric": [
+        "Uses STAR-like structure with a concrete situation, not a generic answer.",
+        "Shows seeking to understand the other side before pushing back.",
+        "Describes evidence-based persuasion (data, prototype, ADR, spike).",
+        "Closes with outcome and a learning, including willingness to be wrong."
+      ]
+    },
+    {
+      "id": "behav-production-incident",
+      "prompt": "Tell me about a serious production incident you were involved in. What was your role, what did you do, and what changed afterwards?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "A strong answer briefly states user impact and timeline, then your concrete actions during the incident: triage, communication, mitigation (not necessarily the full fix). Then root-cause analysis — distinguishing the trigger from the underlying cause — and the systemic changes made afterwards (runbooks, alerts, guardrails, post-mortem actions). Senior signal: no scapegoating, focus on the system not the individual, and concrete follow-ups that were actually shipped, not just promised.",
+      "gradingRubric": [
+        "Gives concrete impact and a brief timeline.",
+        "Describes specific actions during the incident (triage, comms, mitigation).",
+        "Separates trigger from root cause (blameless framing).",
+        "Lists shipped follow-ups, not vague promises."
+      ]
+    },
+    {
+      "id": "behav-mentoring",
+      "prompt": "How have you helped a more junior engineer grow? Give a specific example.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "A strong answer is specific: who, what they were struggling with, what you actually did (paired sessions, code review style, pointing at the right resource, sponsoring them for a high-visibility task), and the measurable change in their behavior or output. Avoid generic 'I always help my team'. Show that mentoring is a deliberate practice, not an accident.",
+      "gradingRubric": [
+        "Specific person and specific gap.",
+        "Concrete mentoring actions (not generalities).",
+        "Measurable outcome or behavior change.",
+        "Treats mentoring as a deliberate practice."
+      ]
+    },
+    {
+      "id": "behav-tradeoff-communication",
+      "prompt": "Describe a time you had to explain a complex technical trade-off to a non-technical stakeholder (e.g. product, sales, leadership). How did you frame it?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A strong answer shows translation, not jargon-dropping. Start from the business outcome the stakeholder cares about (revenue, time-to-market, customer trust, cost, risk). Present at least two options with their cost in that vocabulary, not in engineering vocabulary. Use analogies sparingly and accurately, surface what is reversible vs not, and recommend — don't just enumerate. Close with how the decision was recorded so it would not be re-litigated.",
+      "gradingRubric": [
+        "Starts from the stakeholder's vocabulary (business outcome), not engineering jargon.",
+        "Presents options with cost/risk in that vocabulary.",
+        "Surfaces reversibility and a clear recommendation.",
+        "Mentions recording the decision (ADR, doc, follow-up email) so it persists."
+      ]
+    },
+    {
+      "id": "behav-said-no",
+      "prompt": "Tell me about a time you pushed back on a feature request or deadline you believed was unrealistic. How did you handle it?",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "A strong answer shows that 'no' is paired with alternatives. Acknowledge the requester's goal, quantify the cost (engineering time, risk, opportunity cost of not doing X), and offer at least one viable alternative: smaller scope, phased delivery, a feature flag rollout, or a clearly stated trade-off ('we can ship by Friday, but without the audit trail; that adds 2 weeks'). Senior signal: you do not over-promise to avoid conflict, and you do not refuse without offering a path forward. Close with the eventual outcome and what was learned.",
+      "gradingRubric": [
+        "Acknowledges the requester's goal before pushing back.",
+        "Quantifies cost or risk in concrete terms.",
+        "Offers at least one alternative (scope cut, phased delivery, trade-off).",
+        "Shows neither over-promising nor blunt refusal — a path forward."
+      ]
+    }
+  ]
+}

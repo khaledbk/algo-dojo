@@ -1,0 +1,131 @@
+{
+  "kind": "qcm",
+  "moduleKey": "linux",
+  "topic": "Infrastructure & DevOps",
+  "moduleLabel": "Linux",
+  "description": "Linux essentials: permissions, signals (SIGTERM vs SIGKILL), stream redirection, `top` vs `ps`, listing listening ports, OOM killer.",
+  "version": 1,
+  "passingScore": 18,
+  "questions": [
+    {
+      "id": "linux-perm-755",
+      "prompt": "What does `chmod 755 file` grant?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "7 = rwx (owner), 5 = r-x (group), 5 = r-x (others). Owner can read/write/execute; group and others can read/execute only.",
+      "answers": [
+        { "id": "a", "label": "rwx for everyone.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "rwx for owner; r-x for group and others.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "r-- for everyone.", "isCorrect": false },
+        { "id": "d", "label": "rwx for group only.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "linux-signal-term-vs-kill",
+      "prompt": "What is the difference between `SIGTERM` and `SIGKILL`?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`SIGTERM` (15) is a polite request the process can catch and clean up. `SIGKILL` (9) is delivered by the kernel and cannot be caught, blocked, or ignored.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "`SIGTERM` cannot be caught; `SIGKILL` can.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "`SIGTERM` is catchable for graceful shutdown; `SIGKILL` is forced by the kernel.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "They are identical.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "`SIGTERM` reboots the host.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "linux-pipe-redirect",
+      "prompt": "What does `command 2>&1 | grep error` do?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`2>&1` redirects stderr to stdout, then the pipe sends the combined stream into `grep` so error messages from stderr are also filtered.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Sends only stderr to grep.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Redirects stderr into stdout and pipes the combined stream into grep.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Discards stderr.", "isCorrect": false },
+        { "id": "d", "label": "Runs grep before command.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "linux-ps-vs-top",
+      "prompt": "Which Linux tool gives a live, refreshing view of process CPU and memory usage?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "`top` (or `htop`) refreshes interactively. `ps` is a one-shot snapshot.",
+      "answers": [
+        { "id": "a", "label": "`ps aux`", "isCorrect": false },
+        { "id": "b", "label": "`top`", "isCorrect": true },
+        { "id": "c", "label": "`ls`", "isCorrect": false },
+        { "id": "d", "label": "`du`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "linux-find-open-ports",
+      "prompt": "Which command lists processes listening on TCP ports?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "`ss -ltnp` (or older `netstat -ltnp`) shows listening TCP sockets and the owning process. `lsof -iTCP -sTCP:LISTEN` is an alternative.",
+      "answers": [
+        { "id": "a", "label": "`ss -ltnp`", "isCorrect": true },
+        { "id": "b", "label": "`df -h`", "isCorrect": false },
+        { "id": "c", "label": "`ip route`", "isCorrect": false },
+        { "id": "d", "label": "`uname -a`", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "linux-oom-killer",
+      "prompt": "What does the Linux OOM killer do?",
+      "level": "hard",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "When the kernel runs out of memory, it picks a process to kill (scored by `oom_score`) to keep the system alive. Critical services should adjust `oom_score_adj`.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Reboots the machine on every memory allocation failure.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Kills a chosen process when the kernel runs out of memory.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Compresses swap to disk.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "Sends SIGTERM to all user processes.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

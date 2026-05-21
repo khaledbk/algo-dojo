@@ -1,0 +1,321 @@
+{
+  "kind": "qcm",
+  "moduleKey": "data-structures",
+  "topic": "Data Structures",
+  "moduleLabel": "Data Structures and Algorithms",
+  "description": "Practice questions covering arrays, trees, hashing, sorts, search, recursion, and Big-O reasoning.",
+  "version": 2,
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "ds-b-tree-purpose",
+      "prompt": "What is the main advantage of a B-tree index in an OLTP database?",
+      "level": "easy",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "B-trees keep keys ordered and balanced, which makes point lookups and range scans efficient on disk-backed data.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It is optimized only for append-only workloads.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It keeps keys ordered and supports efficient point lookups and range scans.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It guarantees constant-time traversal for every tree height.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It removes the need for page caching.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ds-lsm-tree-tradeoff",
+      "prompt": "Which workload most strongly favors an LSM-tree over a B-tree?",
+      "level": "mid",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "LSM-trees favor write-heavy workloads by batching writes and paying the compaction cost later.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Heavy write throughput with acceptable compaction trade-offs.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Low-latency random range scans on a fully in-memory dataset.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Constant-time graph traversal between arbitrary nodes.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Deterministic breadth-first tree search.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ds-percentiles-meaning",
+      "prompt": "True or false: if an API has a p95 latency of 200 ms, then 95% of requests completed in 200 ms or less during the measured window.",
+      "level": "hard",
+      "score": 9,
+      "type": "true-false",
+      "explanation": "Percentiles describe the distribution boundary, not an average; p95 of 200 ms means 95% of observed requests were at or below 200 ms.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ds-bigo-arraylookup",
+      "prompt": "In a dynamic array (vector, ArrayList), what is the average time complexity of accessing an element by index?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Indexed access in a contiguous array is O(1) because the address is computed directly from the base pointer and element size.",
+      "answers": [
+        { "id": "a", "label": "O(1)", "isCorrect": true },
+        { "id": "b", "label": "O(log n)", "isCorrect": false },
+        { "id": "c", "label": "O(n)", "isCorrect": false },
+        { "id": "d", "label": "O(n log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-sort-merge-bigo",
+      "prompt": "In an algorithms drill, you are asked: 'a sort recursively splits the input in half, sorts each half, then merges the two sorted halves'. What is the worst-case time complexity?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "That description is merge sort. It has O(n log n) worst case because the recursion is log n deep and each level does O(n) merge work.",
+      "answers": [
+        { "id": "a", "label": "O(n)", "isCorrect": false },
+        { "id": "b", "label": "O(n log n)", "isCorrect": true },
+        { "id": "c", "label": "O(n²)", "isCorrect": false },
+        { "id": "d", "label": "O(log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-sort-quick-worst",
+      "prompt": "In a coding drill, a candidate describes a sort that picks a pivot, partitions the array, then recurses on each side. What is its worst-case time complexity if the pivot is always the smallest element?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "That is quick sort. With an always-bad pivot, partitions are unbalanced and the recursion degenerates to O(n²).",
+      "answers": [
+        { "id": "a", "label": "O(n log n)", "isCorrect": false },
+        { "id": "b", "label": "O(n²)", "isCorrect": true },
+        { "id": "c", "label": "O(n)", "isCorrect": false },
+        { "id": "d", "label": "O(log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-sort-bubble-best",
+      "prompt": "In a sorting question, you describe an algorithm that repeatedly swaps adjacent out-of-order elements and stops early once a full pass makes no swaps. What is its best-case time complexity on an already-sorted input?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "That is optimized bubble sort. On a sorted input the first pass makes zero swaps, so it terminates after one O(n) sweep.",
+      "answers": [
+        { "id": "a", "label": "O(1)", "isCorrect": false },
+        { "id": "b", "label": "O(n)", "isCorrect": true },
+        { "id": "c", "label": "O(n log n)", "isCorrect": false },
+        { "id": "d", "label": "O(n²)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-binary-search-bigo",
+      "prompt": "In algorithms, a search repeatedly halves a sorted array until it finds the target or the range is empty. What is its worst-case time complexity?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "That describes binary search, which runs in O(log n) on a sorted random-access input.",
+      "answers": [
+        { "id": "a", "label": "O(1)", "isCorrect": false },
+        { "id": "b", "label": "O(log n)", "isCorrect": true },
+        { "id": "c", "label": "O(n)", "isCorrect": false },
+        { "id": "d", "label": "O(n log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-hashmap-average",
+      "prompt": "In a backend service, what is the average-case time complexity of a lookup in a well-sized hash table?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "With a good hash function and load factor, hash table lookup is amortized O(1). The worst case (heavy collisions) is O(n).",
+      "answers": [
+        { "id": "a", "label": "O(1)", "isCorrect": true },
+        { "id": "b", "label": "O(log n)", "isCorrect": false },
+        { "id": "c", "label": "O(n)", "isCorrect": false },
+        { "id": "d", "label": "O(n log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-linked-vs-array-insert",
+      "prompt": "In a data-structure question, what is the cost of inserting at the head of a singly linked list versus the head of a dynamic array?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Linked list head insert is O(1) (just rewire the head pointer). Dynamic array head insert is O(n) because every existing element must shift.",
+      "answers": [
+        { "id": "a", "label": "Both are O(1).", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Linked list is O(1); dynamic array is O(n).",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Linked list is O(n); dynamic array is O(1).",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Both are O(log n).", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-bst-balanced-search",
+      "prompt": "In trees, what is the average time to search a key in a balanced binary search tree of n nodes?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "A balanced BST has height O(log n), so search is O(log n). An unbalanced BST can degrade to O(n).",
+      "answers": [
+        { "id": "a", "label": "O(1)", "isCorrect": false },
+        { "id": "b", "label": "O(log n)", "isCorrect": true },
+        { "id": "c", "label": "O(n)", "isCorrect": false },
+        { "id": "d", "label": "O(n log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-heap-extract-min",
+      "prompt": "In a priority queue backed by a binary heap, what is the time complexity of extracting the minimum element?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Removing the root is O(1), but restoring the heap property by sifting down costs O(log n). Total: O(log n).",
+      "answers": [
+        { "id": "a", "label": "O(1)", "isCorrect": false },
+        { "id": "b", "label": "O(log n)", "isCorrect": true },
+        { "id": "c", "label": "O(n)", "isCorrect": false },
+        { "id": "d", "label": "O(n log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-graph-bfs-bigo",
+      "prompt": "In graphs, what is the time complexity of breadth-first search on a graph with V vertices and E edges using an adjacency list?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "BFS visits each vertex and traverses each edge at most once, giving O(V + E) on an adjacency list.",
+      "answers": [
+        { "id": "a", "label": "O(V)", "isCorrect": false },
+        { "id": "b", "label": "O(V * E)", "isCorrect": false },
+        { "id": "c", "label": "O(V + E)", "isCorrect": true },
+        { "id": "d", "label": "O(V²)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-bigo-comparison",
+      "prompt": "True or false: O(n log n) grows asymptotically faster than O(n) but slower than O(n²).",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "That is the standard ordering: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!).",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-recursion-fibonacci",
+      "prompt": "In algorithms, naive recursive Fibonacci (`fib(n) = fib(n-1) + fib(n-2)`) without memoization has what worst-case time complexity?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "The recursion tree branches twice per call, giving exponential growth: O(2ⁿ). Memoization brings it down to O(n).",
+      "answers": [
+        { "id": "a", "label": "O(n)", "isCorrect": false },
+        { "id": "b", "label": "O(n²)", "isCorrect": false },
+        { "id": "c", "label": "O(2ⁿ)", "isCorrect": true },
+        { "id": "d", "label": "O(log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-stable-sort",
+      "prompt": "In sorting, what does it mean for a sort algorithm to be 'stable'?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "A stable sort preserves the relative order of records with equal keys. This matters when you sort by one field and want the prior order kept for ties.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It always runs in O(n log n).",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It preserves the relative order of equal-key elements.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It uses O(1) extra memory.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "It cannot be parallelized.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ds-space-recursion",
+      "prompt": "In recursion, why does a deeply recursive algorithm risk a stack overflow even when its time complexity is acceptable?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Each recursive call consumes a stack frame. Deep call chains exhaust the call stack, independent of total work done.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because recursion is always slower than iteration.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because each call adds a stack frame and the call stack is bounded.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because the heap cannot grow during recursion.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because the GC pauses during recursive calls.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

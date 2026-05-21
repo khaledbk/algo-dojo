@@ -1,0 +1,25 @@
+{
+  "kind": "assessment",
+  "moduleKey": "graphql",
+  "topic": "Backend",
+  "moduleLabel": "GraphQL",
+  "description": "Open-answer GraphQL questions: N+1 diagnosis, DataLoader batching, pagination, persisted queries, complexity limits.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 6,
+  "questions": [
+    {
+      "id": "gql-n-plus-1-diagnose",
+      "prompt": "A GraphQL endpoint that returns a list of users and each user's recent posts is slow. Explain your diagnosis and your fix.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "This is the classic N+1 problem: the parent resolver returns N users, then the `posts` resolver fires one query per user — 1 + N round trips. Confirm by enabling query logging on the database and seeing N identical-shape queries per request. Fix with a per-request DataLoader that batches and dedupes lookups: collect all parent IDs in a tick, issue one `WHERE userId IN (...)` query, and return results in the order requested. Other levers: cap list size with pagination, persisted queries to limit shapes, and depth/complexity limits. With Prisma specifically, prefer a top-level `findMany({ include: { posts: true } })` when the join is cheap, but for cross-service / cross-data-source resolution DataLoader is the right tool.",
+      "gradingRubric": [
+        "Names the N+1 problem and explains the 1 + N query pattern.",
+        "Describes per-request batching/dedup (DataLoader or equivalent).",
+        "Mentions confirming via DB query logs or tracing.",
+        "Adds a secondary lever (pagination, persisted queries, complexity/depth limits, or eager join when applicable)."
+      ]
+    }
+  ]
+}

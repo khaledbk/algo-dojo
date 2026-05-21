@@ -1,0 +1,233 @@
+{
+  "kind": "qcm",
+  "moduleKey": "reliability",
+  "topic": "Reliability",
+  "moduleLabel": "Reliability",
+  "description": "Reliability practice questions: SLI/SLO/SLA, error budgets, MTBF/MTTR, idempotency, backpressure, bulkheads, graceful degradation.",
+  "version": 2,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "reliability-fault-vs-failure",
+      "prompt": "Which statement best distinguishes a fault from a failure?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A fault is something going wrong internally or externally, while a failure is the user-visible loss of correct service.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A fault is user-visible, while a failure stays hidden inside the system.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A fault is a cause or defect; a failure is the resulting loss of service.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They mean the same thing in production engineering.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A fault only exists in hardware and a failure only exists in software.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "reliability-average-latency",
+      "prompt": "True or false: average latency on its own is usually enough to describe user experience in production.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Averages hide the tail. Production discussions should rely on p95, p99, or higher percentiles.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "reliability-boundary-defenses",
+      "prompt": "Which bundle of controls is the best default when calling an external dependency?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Every external boundary is adversarial, so the defensive baseline includes timeouts, retries with backoff and jitter, validation, and circuit breaking where needed.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "No timeout, but detailed logs in case something hangs.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Timeouts, retries with backoff and jitter, schema validation, and circuit breaking.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Synchronous retries in a while(true) loop until success.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An average latency dashboard only.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "reliability-sli-slo-sla",
+      "prompt": "What is the difference between an SLI, an SLO, and an SLA?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "SLI = the measured indicator (e.g., success rate, latency). SLO = the internal target on the SLI (e.g., 99.9% over 30 days). SLA = an external contractual promise with consequences if violated.",
+      "answers": [
+        { "id": "a", "label": "They mean the same thing.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "SLI = measured indicator; SLO = internal target on the SLI; SLA = external contractual promise with consequences.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "SLA is technical, SLO is legal.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "SLI is a brand of monitoring tool.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "reliability-error-budget",
+      "prompt": "What is the primary purpose of an error budget in SRE?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "An error budget = (1 - SLO) over a time window. It quantifies how much unreliability is acceptable, and is spent on shipping changes. When exhausted, the team slows down change to recover.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To reward engineers for shipping outages.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To make the trade-off between change velocity and reliability explicit, and govern release pace.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To replace the need for monitoring.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To track the QA team's bug count.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "reliability-mtbf-mttr",
+      "prompt": "For a system that ships frequently, which strategy yields better availability per dollar?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Optimizing MTTR (fast detection, fast rollback, blameless recovery) usually beats trying to push MTBF to infinity. Cheap recovery enables small frequent changes, which themselves reduce risk.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Maximize MTBF only and ignore MTTR.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Optimize MTTR (fast detection and rollback) alongside MTBF; cheap recovery beats heroic prevention.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Replace SLOs with hope.", "isCorrect": false },
+        { "id": "d", "label": "Make all releases manual.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "reliability-backpressure",
+      "prompt": "In a service with a producer faster than its consumer, what is the right architectural response?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Apply backpressure: bounded queues, rate limiting, or explicit slowdowns propagated upstream. Without backpressure, queues grow unboundedly and the system fails (OOM or cascading timeouts).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Use unbounded queues to absorb everything.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Apply backpressure: bounded queues, rate limiting, slowdown signals to upstream.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Increase RAM and hope.", "isCorrect": false },
+        { "id": "d", "label": "Disable retries.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "reliability-bulkhead",
+      "prompt": "In a service that calls multiple downstreams, what is the bulkhead pattern?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Isolate resource pools (threads, connections, queues) per downstream so a failing dependency cannot exhaust the entire process and take down healthy paths. Named after ship compartments.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A single shared thread pool for all downstreams.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Isolated resource pools per downstream so one failure cannot exhaust all the resources.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A retry policy with infinite attempts.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A type of caching strategy.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "reliability-graceful-degradation",
+      "prompt": "True or false: graceful degradation means returning a partial or cached result instead of a full failure when a non-critical dependency is unavailable.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. Degradation preserves user-visible value during partial outages (e.g., search works without personalization). It is a deliberate design choice aligned with harvest/yield trade-offs.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "kind": "qcm",
+  "moduleKey": "design-patterns-applied",
+  "topic": "Design Patterns",
+  "moduleLabel": "Pattern Application & Trade-offs",
+  "description": "Scenario-based questions requiring you to select, combine, or critique patterns in realistic situations. FAANG-level difficulty: distractors are deliberately plausible.",
+  "version": 1,
+  "passingScore": 49,
+  "questions": [
+    {
+      "id": "applied-adapter-legacy-sdk",
+      "prompt": "A third-party payment SDK exposes `LegacyGateway.sendTransaction(amount, currency)`. Your system depends on a `PaymentProcessor` interface with `processPayment(Payment payment)`. You cannot modify the SDK. Which pattern solves this with the least disruption to existing code?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Adapter wraps LegacyGateway and translates the processPayment(Payment) call into sendTransaction(amount, currency). No existing code that uses PaymentProcessor changes, and the SDK is untouched.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Decorator\u2014add behavior on top of LegacyGateway",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Facade\u2014expose a simpler API over the SDK",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Adapter\u2014translate the PaymentProcessor interface to the SDK's interface",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Proxy\u2014intercept SDK calls for logging",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "applied-template-method-report",
+      "prompt": "A report generator follows identical data-gathering steps for every output format, but rendering differs per format (PDF, HTML, CSV). You want to reuse the algorithm skeleton in a base class and override only the rendering step. Which pattern applies?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Template Method defines the skeleton (gather data, transform, render, finalize) in the base class and leaves the render step as an abstract or hook method for subclasses to override. Strategy would also work but requires the base class to accept an injected renderer object.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Strategy",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Builder",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Decorator",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Template Method",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "applied-observer-logger",
+      "prompt": "You must design a logger that simultaneously writes to a file, a database, and an HTTP endpoint. Log targets must be addable and removable at runtime without modifying the logger. Which pattern fits?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Observer (or publish-subscribe) lets the logger maintain a list of log targets (observers) and notify all of them on each log event. New targets are registered at runtime; removing one does not affect others or the logger itself.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Observer",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Command",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Bridge",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Facade",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "applied-singleton-test-problem",
+      "prompt": "A codebase uses Singleton for a database connection pool. Unit tests cannot swap the real connection for an in-memory mock. What is the root design cause?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Singleton hides its dependency inside the getInstance() call. No mechanism exists to inject a substitute. This is the core anti-pattern argument: global state is not injectable, so tests cannot replace it with a test double. The fix is Dependency Injection: accept a connection pool interface through a constructor.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The Singleton holds too many connections",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Singleton is not serializable, so tests cannot persist it",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The Singleton creates hidden, non-injectable global state\u2014clients cannot substitute a test double",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The Singleton's constructor is private, preventing mock frameworks from subclassing it",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "applied-proxy-not-strategy",
+      "prompt": "Which of the following is NOT a valid use case for Proxy?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Replacing an algorithm with a faster one at runtime is the job of the Strategy pattern (or a configuration change). Proxy controls or intercepts access to the real object; it does not swap the underlying algorithm. Counting invocations (instrumentation proxy), role-based access control (protection proxy), and lazy loading (virtual proxy) are all classic Proxy use cases.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Counting how many times a service method is called",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Restricting access to a resource based on user role",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Replacing the sorting algorithm with a faster one at runtime",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Loading a high-resolution image only when it is scrolled into view",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "applied-composite-visitor",
+      "prompt": "You need to serialize an expression tree (Add, Multiply, Literal nodes) into multiple formats (JSON, XML, pretty-print). Adding a new format should not require modifying any node class. Which combination fits best?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Composite models the tree (uniform treatment of leaves and branches). Visitor separates the serialization operation from the node classes: each new format is a new Visitor without touching the AST nodes. Together they form a canonical solution for extensible tree operations.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Iterator + Observer",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Composite (for the tree structure) + Visitor (for operations over it)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Strategy + Singleton",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Template Method + Factory Method",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "applied-decorator-interface",
+      "prompt": "When Decorator objects are stacked (e.g., EncryptedCompressedLoggingStream), what happens to the outermost object's interface contract?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Each Decorator implements the same Component interface as the object it wraps. No matter how many layers are stacked, the outermost object still satisfies the same interface. This is what makes decorators transparent to the client.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The outermost decorator exposes a richer, extended interface",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Only the innermost object's interface is visible to callers",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Stacking decorators requires all of them to extend the same abstract class",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The interface contract is preserved at every layer\u2014the outermost still satisfies the base Component interface",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "applied-flyweight-scenario",
+      "prompt": "Which scenario BEST demonstrates where Flyweight provides a measurable benefit?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "A word processor that models each character as an object faces millions of objects. Flyweight shares intrinsic state (font, size, style) across all characters with identical formatting, reducing object count from millions to a handful of flyweight instances. A Singleton config object already has one instance\u2014no sharing benefit. A thread pool and connection pool are resource management patterns, not Flyweight.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A single application-wide configuration object shared across all classes",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A database connection pool that recycles connections",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A word processor that models every character as an object and needs to avoid millions of duplicate font/style allocations",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "An HTTP server that reuses one handler instance per endpoint",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "applied-event-listener",
+      "prompt": "A button widget maintains a list of `onClick` callbacks. When clicked, all registered callbacks are invoked. Which pattern does this implement?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Observer defines a one-to-many notification contract: one subject (the button) notifies multiple observers (the callbacks) on a state event (the click). Chain of Responsibility passes to the first handler that matches; Mediator centralizes coordination; Command encapsulates a single action.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Command",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Chain of Responsibility",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Mediator",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Observer",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "applied-facade-vs-mediator",
+      "prompt": "Both Facade and Mediator introduce a single point through which other objects communicate. What is the most precise distinction?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Facade simplifies a one-way relationship: external clients call into a subsystem through the facade; subsystem objects are unaware of the facade and do not talk back through it. Mediator coordinates bidirectional communication among a group of peer objects; the colleagues know the mediator and route interactions through it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Facade is behavioral; Mediator is structural",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Facade and Mediator are equivalent patterns with different names",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Facade simplifies one-way client access to a subsystem; Mediator coordinates bidirectional communication among peer objects that are aware of it",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Facade prevents direct access to subsystem classes; Mediator does not",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "kind": "qcm",
+  "moduleKey": "architect-elevator",
+  "topic": "Architecture",
+  "moduleLabel": "Architect Elevator (Book)",
+  "description": "Architect-elevator practice questions: ride-the-elevator, governance by inception, optimize-for-flow, Conway's Law, Five Whys.",
+  "version": 2,
+  "passingScore": 50,
+  "questions": [
+    {
+      "id": "architect-elevator-gardener",
+      "prompt": "Which architect persona is the preferred default for large systems in Hohpe's framing?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The gardener prunes, nurtures, and steers change without pretending to control every detail from above.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Master planner",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Gardener",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Wizard of Oz",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Movie star architect",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architect-elevator-first-derivative",
+      "prompt": "True or false: architecture should be judged mostly by the current static diagram, not by how quickly and safely the system can change.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Hohpe's core point is that architecture lives in the first derivative: rate of change, not the frozen picture.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "architect-elevator-options",
+      "prompt": "What does it mean when architecture is described as 'selling options'?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Architecture creates reversible choices so teams can defer costly irreversible commitments until uncertainty falls.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Standardizing every team on one stack immediately.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Buying reversible decisions so the cost of changing direction stays low.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Avoiding all decisions until the project ships.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Creating architecture committees for every new feature.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architect-elevator-five-whys",
+      "prompt": "What is the purpose of the 'Five Whys' technique?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Iteratively asking 'why' (typically about five times) drills past symptoms to the real root cause, instead of stopping at the first convenient explanation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To rank engineers by curiosity.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To drill past symptoms and reach the actual root cause of a problem.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To compress decision documents.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "To replace ADRs entirely.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "architect-elevator-conways-law",
+      "prompt": "What does Conway's Law state?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Conway's Law: systems mirror the communication structures of the organizations that build them. Implication: changing the architecture often requires changing the team topology.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Software complexity doubles every 18 months.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Systems tend to mirror the communication structure of the organization that builds them.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "All systems trend toward microservices.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Architecture is independent of org structure.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architect-elevator-flow-vs-utilization",
+      "prompt": "In transformation work, why does Hohpe argue you should optimize for flow rather than for utilization?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "By Little's Law, high utilization creates long queues, which slows flow and increases lead time. Optimizing for flow (small batches, idle slack, fast handoffs) delivers faster end-to-end value, even if utilization looks lower.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because high utilization always means high productivity.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because high utilization causes long queues (Little's Law) and slows end-to-end flow.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because flow metrics are easier to game.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because utilization can never be measured.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architect-elevator-governance-inception",
+      "prompt": "What does 'governance by inception' mean for an architect?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Publish a superior reference implementation that teams adopt willingly because it solves their pain. Decree-based governance is brittle; inception-based governance scales.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Force teams to adopt standards by decree.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Make the right path the easy path via a superior reference implementation teams adopt willingly.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Create a steering committee to approve every PR.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Outsource decisions to vendors.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architect-elevator-strangler-fig",
+      "prompt": "In legacy modernization, why is the Strangler Fig pattern preferred over a big-bang rewrite?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Strangler Fig replaces capabilities incrementally behind the same public interface, keeping the system shippable, lowering blast radius, and enabling continuous learning. Big-bang rewrites routinely fail or stall.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because rewriting from scratch is faster.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because incremental replacement keeps the system shippable, lowers blast radius, and enables learning along the way.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because legacy code never has bugs.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because Strangler Fig requires no tests.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architect-elevator-ride",
+      "prompt": "True or false: 'riding the elevator' means the architect spends proportional time on every floor — leadership, product, dev, ops — translating in both directions.",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "True. The architect carries strategy down to engineering and engineering constraints up to leadership. Living on only one floor (ivory tower or engine room) is the failure mode.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    }
+  ]
+}

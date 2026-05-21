@@ -1,0 +1,321 @@
+{
+  "kind": "qcm",
+  "moduleKey": "oo-fundamentals",
+  "topic": "Object-Oriented Programming",
+  "moduleLabel": "OO Fundamentals",
+  "description": "Core OO concepts: encapsulation, abstraction, inheritance, polymorphism, overloading vs overriding, interfaces vs abstract classes, and the fragile base class problem. Foundational for technical practice.",
+  "version": 1,
+  "passingScore": 46,
+  "questions": [
+    {
+      "id": "oo-encapsulation-invariant",
+      "prompt": "An object exposes a `withdraw(amount)` method instead of a public `balance` field. The method throws an exception when `amount` is negative. This best demonstrates:",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "Encapsulation hides internal state and enforces access through controlled behavior. By gating withdrawals through a method, the object can validate and protect the balance invariant (never negative). Exposing a raw field would let callers bypass this rule.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Encapsulation protecting an object invariant",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Runtime polymorphism via dynamic dispatch",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The Factory Method pattern",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Composition over inheritance",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-abstract-concrete-methods",
+      "prompt": "True or false: An abstract class can contain non-abstract methods with a concrete implementation.",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "True. An abstract class is a class that cannot be instantiated directly and may declare abstract methods, but it can also provide concrete methods. This is the basis of the Template Method pattern.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-overloading-vs-overriding",
+      "prompt": "Which statement correctly distinguishes method overloading from method overriding?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Overloading (static dispatch) defines multiple methods with the same name but different parameter signatures within the same or sibling classes; the correct version is resolved at compile time. Overriding (dynamic dispatch) redefines a superclass method in a subclass; the correct version is selected at runtime based on the actual object type.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Overloading is resolved at runtime; overriding is resolved at compile time",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Overloading changes the return type only; overriding changes the parameters",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Overloading is only possible with static methods",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Overloading defines multiple methods with the same name but different signatures; overriding replaces a superclass method in a subclass",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "oo-diamond-problem",
+      "prompt": "What is the 'diamond problem' in object-oriented inheritance?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "When class D inherits from B and C, and both B and C inherit from A, D inherits two paths to A's methods. If B and C override a method differently, it is ambiguous which version D should use. Java avoids this with single class inheritance; C++ allows it and requires explicit resolution; Python uses MRO.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Performance degrades quadratically when more than four parent classes exist",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A circular reference where two objects hold strong references to each other",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Ambiguity that arises when a class inherits the same method through two paths from a common ancestor",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Deep inheritance hierarchies that break polymorphism below the fifth level",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-interface-vs-abstract",
+      "prompt": "Which statement most accurately describes the practical difference between an interface and an abstract class?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "An abstract class can hold fields (state) and concrete method implementations\u2014it describes what a class IS. An interface defines a pure contract\u2014what a class CAN DO\u2014with no state (in most languages). Modern languages (Java 8+, C# 8+) allow default methods in interfaces, but the key distinction remains: abstract classes model identity/state; interfaces model capabilities.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A class can implement multiple abstract classes but only one interface",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Interfaces are compiled; abstract classes are interpreted at runtime",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An abstract class can hold state and partial implementations; an interface defines a contract and cannot hold instance state",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "An interface cannot have any method bodies under any circumstances",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-static-dispatch",
+      "prompt": "Static dispatch (compile-time polymorphism) in OO languages is achieved through:",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Method overloading and generics are resolved at compile time based on declared types\u2014this is static dispatch. Method overriding and virtual dispatch rely on the actual runtime type of the object\u2014that is dynamic dispatch.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Method overloading and generic type parameters resolved at compile time",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Method overriding in subclasses via virtual method tables",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Abstract class hierarchies with mandatory overrides",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Interfaces that enforce a single implementation per class",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-tell-dont-ask",
+      "prompt": "The 'Tell, Don't Ask' principle states:",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Callers should issue commands to objects (tell them what to do), not query their state and make decisions on their behalf (ask). Moving decision logic into the object that owns the data improves cohesion and reduces the risk of violating encapsulation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Objects should expose their internal state so callers can make informed decisions",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Methods should never return values; they should only mutate state",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Callers should command an object to perform work rather than query its state to make the decision externally",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Interfaces should declare a single method to keep interactions simple",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-fragile-base-class",
+      "prompt": "What is the 'fragile base class' problem?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Subclasses may depend on specific implementation details of the base class (method call order, internal state). A seemingly safe change to the base class can unexpectedly break subclasses that were not designed for the change. This is one reason 'favor composition over inheritance' is recommended.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Abstract base classes cannot be instantiated, causing NullPointerExceptions",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Changes to a base class can unintentionally break subclasses that depend on its internal behavior",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Base classes with many fields consume too much memory when subclassed",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The JVM cannot optimize class hierarchies deeper than five levels",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-self-enforced-invariant",
+      "prompt": "True or false: In a well-designed OO system, an object should be responsible for enforcing its own invariants.",
+      "level": "easy",
+      "score": 4,
+      "type": "true-false",
+      "explanation": "True. Placing invariant enforcement inside the object (through private fields and controlled methods) ensures the invariant is never violated regardless of which caller interacts with the object. This is the practical payoff of encapsulation.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-has-a-is-a",
+      "prompt": "In OO modeling, 'has-a' expresses which type of relationship?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "'Is-a' describes inheritance (a Dog IS-A Animal). 'Has-a' describes composition or aggregation (a Car HAS-A Engine). Confusing the two leads to incorrect use of inheritance for reuse rather than for true subtype relationships.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Inheritance",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Dependency injection",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Composition or aggregation",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Runtime polymorphism",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "oo-lsp-subtype",
+      "prompt": "A method accepts a base-class `Shape` parameter and contains `if (shape instanceof Circle) { ... } else if (shape instanceof Rectangle) { ... }`. Which OO principle does this violate?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "Branching on concrete subtypes means the method cannot treat them uniformly through the base-class abstraction. It is tightly coupled to every concrete subtype, and adding a new Shape requires modifying this method. This violates the Liskov Substitution Principle (subtypes must be substitutable without requiring callers to know which type they have) and the Open/Closed Principle.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Encapsulation\u2014the method exposes internal shape state",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Liskov Substitution Principle\u2014subtypes must be substitutable without caller awareness of their concrete type",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Single Responsibility\u2014the method handles too many shape types",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "DRY\u2014the same logic exists in multiple shapes",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

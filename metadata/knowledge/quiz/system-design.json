@@ -1,0 +1,505 @@
+{
+  "kind": "qcm",
+  "moduleKey": "system-design",
+  "topic": "System Design",
+  "moduleLabel": "System Design",
+  "description": "FAANG-style system design questions: APIs (REST/GraphQL/gRPC/WebSockets), caching, rate limiting, load balancing, queues, and integration patterns.",
+  "version": 2,
+  "passingScore": 80,
+  "questions": [
+    {
+      "id": "system-design-dual-write-risk",
+      "prompt": "Why is writing to the database and the message bus in the same request handler without an outbox considered dangerous?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Dual writes create split-brain outcomes when one write succeeds and the other fails.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Because it always makes the request too slow.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Because the two writes can diverge when one succeeds and the other fails.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Because message buses only work with eventual reads.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Because SQL transactions cannot be used with application code.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-cdc-preferred",
+      "prompt": "True or false: change data capture is usually safer than dual writes for keeping a derived store such as search in sync.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "CDC preserves one source of truth and avoids split-brain writes to multiple systems.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-process-manager",
+      "prompt": "What is the preferred coordination pattern for a long-running workflow that crosses several bounded contexts and needs explicit compensations?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "A process manager makes the workflow state and compensation logic explicit instead of hiding it across distributed event choreography.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Two-phase commit across all services.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Process manager with compensating steps.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A shared database table across all teams.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Wall-clock ordering between services.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-rest-constraints",
+      "prompt": "Which of the following is NOT one of REST's architectural constraints (Fielding)?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "REST's six constraints are client-server, stateless, cacheable, layered system, uniform interface, and (optional) code-on-demand. 'Stateful sessions' is the opposite of REST.",
+      "answers": [
+        { "id": "a", "label": "Stateless interactions.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Stateful sessions on the server.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Uniform interface.", "isCorrect": false },
+        { "id": "d", "label": "Cacheability.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "system-design-http-idempotent-methods",
+      "prompt": "In HTTP, which set of methods is defined as idempotent by the spec?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "GET, HEAD, PUT, DELETE, and OPTIONS are idempotent: repeating them yields the same server state. POST is not, by spec.",
+      "answers": [
+        { "id": "a", "label": "GET, POST, PUT.", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "GET, HEAD, PUT, DELETE, OPTIONS.",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "POST, PATCH, DELETE.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "All HTTP methods are idempotent.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-graphql-vs-rest",
+      "prompt": "Compared to a REST API, the typical advantage of GraphQL for a complex client is:",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "GraphQL lets the client request exactly the fields it needs in one round trip, avoiding REST over-fetching and under-fetching. Trade-offs: harder HTTP caching and more complex authorization.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Stronger HTTP-cache friendliness out of the box.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The client picks exactly the fields it needs in a single round trip.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It removes the need for authorization checks.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It uses UDP instead of TCP.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-grpc-tradeoff",
+      "prompt": "Compared to JSON over HTTP/1.1, gRPC primarily wins on:",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "gRPC uses Protocol Buffers over HTTP/2 with multiplexed streams and a compact binary wire format, lowering latency and payload size for service-to-service traffic. Trade-off: less browser-friendly and harder ad-hoc debugging.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Browser support without any proxy.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Compact binary payload, multiplexed streams over HTTP/2, contract-first schemas.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Removing the need for retries.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Built-in encryption stronger than TLS.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-websockets-vs-polling",
+      "prompt": "For a low-latency, bidirectional, server-pushed channel between a browser and a backend, which option is the right default?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "WebSockets give a single, persistent, full-duplex TCP connection. SSE is unidirectional (server-to-client). Polling is high-latency and wasteful.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Short polling every second.",
+          "isCorrect": false
+        },
+        { "id": "b", "label": "WebSockets.", "isCorrect": true },
+        { "id": "c", "label": "Server-Sent Events.", "isCorrect": false },
+        {
+          "id": "d",
+          "label": "Plain HTTP/1.0 GET requests.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-cache-write-policies",
+      "prompt": "In caching, what is the key trade-off between write-through and write-back (write-behind)?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Write-through writes to the cache and store synchronously: simpler consistency, slower writes. Write-back writes to the cache first and asynchronously to the store: faster writes, risk of data loss on crash before flush.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Write-through is faster on writes; write-back is more consistent.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Write-through trades write latency for stronger consistency; write-back trades durability for write speed.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Both are identical except in the name.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Write-back can never lose data.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-cache-eviction",
+      "prompt": "Which cache eviction policy evicts the entry that has not been used for the longest time?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "LRU (Least Recently Used) evicts by recency of access. LFU evicts by access frequency. FIFO evicts by insertion order. TTL evicts by absolute age.",
+      "answers": [
+        { "id": "a", "label": "LFU", "isCorrect": false },
+        { "id": "b", "label": "LRU", "isCorrect": true },
+        { "id": "c", "label": "FIFO", "isCorrect": false },
+        { "id": "d", "label": "TTL", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "system-design-rate-limit-token-bucket",
+      "prompt": "In rate limiting, what behavior does a token-bucket algorithm allow that a strict leaky-bucket does not?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Token bucket lets unused capacity accumulate (up to a cap) and so permits short bursts. Leaky bucket smooths traffic to a strictly fixed rate.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It strictly smooths traffic to a constant output rate.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It allows controlled bursts up to the bucket capacity while enforcing a long-run rate.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It blocks all requests once the first one arrives.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It requires no state per client.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-load-balancer-l4-l7",
+      "prompt": "What is the difference between an L4 and an L7 load balancer?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "L4 routes on TCP/UDP (IP + port) without inspecting payload. L7 understands the application protocol (HTTP path/header/cookie) and can do path-based routing, header rewriting, and TLS termination.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "L4 understands HTTP; L7 understands TCP only.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "L4 routes on transport (IP/port); L7 routes on application data such as HTTP path/headers.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They are identical, just different vendors.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "L7 is always slower because it uses UDP.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-consistent-hashing",
+      "prompt": "In a distributed cache, why is consistent hashing preferred over plain `hash(key) % N` for choosing the shard?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "With `hash % N`, adding or removing a node remaps almost every key. Consistent hashing remaps only ~1/N of keys, which is essential for caches and dynamic clusters.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It removes the need for a hash function.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Adding or removing a node remaps only a small fraction of keys instead of nearly all of them.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It guarantees zero collisions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It allows skipping replication.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-bloom-filter",
+      "prompt": "In a backend serving lookups, what guarantee does a Bloom filter provide?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "A Bloom filter is a probabilistic membership structure: it can answer 'definitely not present' or 'probably present', so false positives exist but false negatives do not. Used to skip expensive lookups (e.g., LSM-tree disk reads).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It can produce false negatives but never false positives.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It can produce false positives but never false negatives.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It is exact in both directions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It stores the full keys for fast lookup.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-circuit-breaker",
+      "prompt": "In a service that calls a flaky downstream, what is the primary purpose of a circuit breaker?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A circuit breaker fails fast once a downstream is judged unhealthy, which prevents thread/connection exhaustion and gives the downstream time to recover. It is not the same as a retry policy.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Encrypt traffic to the downstream.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Fail fast when a downstream is unhealthy to avoid cascading exhaustion and allow recovery.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Replace the need for timeouts.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Automatically retry forever until success.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-api-gateway-vs-reverse-proxy",
+      "prompt": "How does an API gateway typically differ from a generic reverse proxy?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "A reverse proxy mostly forwards and load-balances. An API gateway adds API-aware concerns: authn/authz, rate limiting, request transformation, schema validation, request fan-out/aggregation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are identical concepts.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An API gateway adds API-aware concerns (auth, rate limiting, transformation, aggregation) on top of reverse proxying.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A reverse proxy is only used in monoliths.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An API gateway can only run on the client.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "system-design-stateless-horizontal-scale",
+      "prompt": "True or false: making a service stateless (offloading session/state to a shared store) is the prerequisite for cheap horizontal scaling.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "Stateless instances are interchangeable, so any request can hit any node and instances can be added/removed at will. Stateful instances require sticky sessions or coordination.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "system-design-cdn-purpose",
+      "prompt": "In a global web app, what is the primary benefit of a CDN?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "A CDN caches and serves content from edge POPs near users, lowering latency and offloading traffic from the origin. It also helps absorb DDoS and provides TLS termination at the edge.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Replace the origin database.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Serve content from edge locations near the user to reduce latency and offload origin traffic.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Encrypt the database at rest.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "Replace HTTPS.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "system-design-message-broker-vs-rpc",
+      "prompt": "In a backend integration, when should you prefer an asynchronous message broker over synchronous RPC?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Async messaging decouples producers from consumers in time and rate, absorbs spikes via the queue, and tolerates downstream outages. Synchronous RPC is simpler but couples both availability and latency.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "When the caller needs the result immediately to render to the user.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "When you want to decouple availability and rate, and tolerate downstream outages or bursts.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "When latency must be sub-millisecond.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "When transactions must span both services.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

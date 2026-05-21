@@ -1,0 +1,60 @@
+{
+  "kind": "assessment",
+  "moduleKey": "solid",
+  "topic": "Architecture",
+  "moduleLabel": "SOLID Principles",
+  "description": "Open-answer questions about maintainable object-oriented design, interface boundaries, SRP, OCP, and dependency inversion.",
+  "version": 2,
+  "maxAttempts": 3,
+  "passingScore": 26,
+  "questions": [
+    {
+      "id": "solid-liskov-substitution",
+      "prompt": "Explain the Liskov Substitution Principle in practical engineering terms and give one example of a violation.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "The Liskov Substitution Principle means code that works with a base type should continue to work correctly when a subtype is supplied. A violation happens when a subtype changes expected behavior or throws unsupported-operation errors that break callers relying on the parent contract.",
+      "gradingRubric": [
+        "States that subtypes should preserve the parent contract.",
+        "Mentions callers should not need special-case logic for the subtype.",
+        "Provides a realistic violation example, such as unsupported operations or broken postconditions."
+      ]
+    },
+    {
+      "id": "solid-interface-segregation",
+      "prompt": "Why does the Interface Segregation Principle matter in large systems, and what failure mode appears when interfaces become too broad?",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "Interface Segregation matters because clients should depend only on the behavior they actually use. When interfaces become too broad, implementations are forced to carry methods they do not need, which increases coupling, makes testing harder, and often leads to no-op or exception-throwing methods.",
+      "gradingRubric": [
+        "Says clients should depend only on relevant behavior.",
+        "Mentions coupling, testability, or maintenance cost.",
+        "Identifies broad interfaces causing no-op or exception-driven implementations."
+      ]
+    },
+    {
+      "id": "solid-srp-in-practice",
+      "prompt": "What does the Single Responsibility Principle actually mean in practice? Give a concrete example of a violation and how you would fix it.",
+      "level": "mid",
+      "score": 7,
+      "referenceAnswer": "SRP says a module should have one reason to change \u2014 i.e., one axis of responsibility tied to one stakeholder or concern. Example violation: an `Invoice` class that computes totals, formats PDF output, and sends email. Three reasons to change (pricing rules, document layout, delivery channel) collide in one place. Fix: split into `InvoiceCalculator` (domain logic), `InvoiceRenderer` (formatting), `InvoiceNotifier` (delivery), each owned by the relevant concern. SRP is about cohesion of change, not 'one method per class'.",
+      "gradingRubric": [
+        "Frames SRP as 'one reason to change' or one axis of responsibility, not 'one method'.",
+        "Provides a concrete example of mixed concerns and a sensible split.",
+        "Connects the principle to maintainability or change isolation."
+      ]
+    },
+    {
+      "id": "solid-ocp-and-dip",
+      "prompt": "Explain the Open/Closed Principle and the Dependency Inversion Principle, and give a concrete example showing how they typically work together.",
+      "level": "hard",
+      "score": 9,
+      "referenceAnswer": "OCP: modules should be open to extension but closed to modification \u2014 add new behavior by adding new code, not by editing stable code. DIP: high-level policy modules should not depend on low-level details; both depend on abstractions. They combine via interfaces/ports. Example: a `PaymentService` (high level) depends on a `PaymentGateway` interface (abstraction). Adding a new provider (Stripe, PayPal) means adding a new adapter that implements the interface \u2014 no edit to `PaymentService`. The high-level policy is closed for modification (OCP) and decoupled from the concrete provider (DIP).",
+      "gradingRubric": [
+        "Defines OCP as extension without modification of stable code.",
+        "Defines DIP as high-level policy depending on abstractions, not on concrete details.",
+        "Provides an example using an interface/port and adapters where adding a new variant requires no edit to existing code."
+      ]
+    }
+  ]
+}

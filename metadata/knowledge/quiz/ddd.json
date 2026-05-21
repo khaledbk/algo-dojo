@@ -1,0 +1,247 @@
+{
+  "kind": "qcm",
+  "moduleKey": "ddd",
+  "topic": "DDD",
+  "moduleLabel": "DDD Fundamentals",
+  "description": "DDD practice questions covering ubiquitous language, entities, value objects, aggregates, repositories, and integration patterns (ACL, OHS).",
+  "version": 2,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "ddd-ubiquitous-language",
+      "prompt": "What is the main purpose of a ubiquitous language in a bounded context?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A ubiquitous language aligns code and conversation so the model reflects the business accurately inside the bounded context.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "To give every team a canonical enterprise-wide glossary.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "To keep code and domain conversations aligned inside one context.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "To replace all technical documentation with diagrams.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To avoid writing tests for domain behavior.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddd-one-transaction-one-aggregate",
+      "prompt": "True or false: if two aggregates live in the same service, it is fine to update both in one transaction by default.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "Khononov's default rule is one transaction per aggregate. Cross-aggregate consistency is usually eventual.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ddd-legacy-integration-pattern",
+      "prompt": "Which integration pattern is the usual default when a clean bounded context must consume a messy legacy model?",
+      "level": "hard",
+      "score": 9,
+      "type": "multiple-choice",
+      "explanation": "An anticorruption layer shields the clean model from upstream concepts and coupling.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Shared Kernel",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Anticorruption Layer",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Big-bang rewrite",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Two-phase commit",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddd-entity-vs-value-object",
+      "prompt": "In DDD, what is the defining difference between an entity and a value object?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "An entity has a stable identity that distinguishes it across time and state changes (e.g., Booking #123). A value object is defined entirely by its attributes and is immutable (e.g., Money(10, 'EUR')).",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Entities are stored in databases; value objects are not.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An entity has a stable identity across changes; a value object is defined by its attributes and is typically immutable.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Value objects are always primitive types.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "There is no real difference.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddd-domain-event-tense",
+      "prompt": "In DDD, domain events are conventionally named in which tense?",
+      "level": "easy",
+      "score": 4,
+      "type": "multiple-choice",
+      "explanation": "Domain events are past-tense facts that have already happened (e.g., `BookingConfirmed`, `PayoutIssued`). Imperative tense is reserved for commands.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Imperative present (e.g., 'ConfirmBooking').",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Past tense (e.g., 'BookingConfirmed').",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Future tense (e.g., 'WillConfirmBooking').",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Whatever the framework imposes.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddd-repository-purpose",
+      "prompt": "In DDD, what is the role of a repository?",
+      "level": "mid",
+      "score": 6,
+      "type": "multiple-choice",
+      "explanation": "A repository abstracts the persistence of an aggregate so the domain code can load/save whole aggregates without knowing about SQL, ORM, or storage details. One repository per aggregate root, not per table.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A grab-bag for SQL helpers across all tables.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A collection-like abstraction that loads and persists whole aggregates, hiding storage details from the domain.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A subclass of Active Record.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A read-only cache for queries.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ddd-subdomain-classification",
+      "prompt": "In DDD strategic design, which subdomain type is typically the right place to spend the most engineering investment?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Core subdomains carry the competitive differentiator and are where the business strategy lives. Supporting subdomains can be built simply; Generic subdomains should be bought, not built.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Generic subdomains (buy / off-the-shelf).",
+          "isCorrect": false
+        },
+        { "id": "b", "label": "Core subdomains.", "isCorrect": true },
+        {
+          "id": "c",
+          "label": "Supporting subdomains only.",
+          "isCorrect": false
+        },
+        { "id": "d", "label": "All subdomains equally.", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ddd-anticorruption-layer",
+      "prompt": "When integrating with a messy legacy system or a third-party API, which DDD context-mapping pattern is the right default?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "An Anticorruption Layer (ACL) translates the foreign model into your bounded context's ubiquitous language so the legacy/third-party model does not pollute your domain.",
+      "answers": [
+        { "id": "a", "label": "Conformist", "isCorrect": false },
+        { "id": "b", "label": "Anticorruption Layer", "isCorrect": true },
+        { "id": "c", "label": "Shared Kernel", "isCorrect": false },
+        { "id": "d", "label": "Big Ball of Mud", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ddd-ohs-published-language",
+      "prompt": "In DDD, when a bounded context exposes a stable, well-documented contract for many downstream consumers, which integration pattern best describes it?",
+      "level": "hard",
+      "score": 8,
+      "type": "multiple-choice",
+      "explanation": "Open-Host Service + Published Language: the upstream offers a deliberate public protocol/schema so downstreams can integrate without bespoke per-consumer translation.",
+      "answers": [
+        { "id": "a", "label": "Conformist", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Open-Host Service with Published Language",
+          "isCorrect": true
+        },
+        { "id": "c", "label": "Shared Kernel", "isCorrect": false },
+        { "id": "d", "label": "Separate Ways", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "ddd-aggregate-reference",
+      "prompt": "True or false: an aggregate should reference other aggregates only by ID, not by holding a direct object reference.",
+      "level": "mid",
+      "score": 6,
+      "type": "true-false",
+      "explanation": "True. Referencing by ID keeps the transactional consistency boundary one aggregate wide, avoids loading large object graphs, and prevents accidental cross-aggregate mutation.",
+      "answers": [
+        { "id": "true", "label": "True", "isCorrect": true },
+        { "id": "false", "label": "False", "isCorrect": false }
+      ]
+    }
+  ]
+}
