@@ -1,0 +1,29 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "composite",
+  "category": "gof",
+  "label": "Composite",
+  "module": "src/patterns/composite.ts",
+  "meta": {
+    "order": 200,
+    "summary": [
+      "Treat leaf objects and nested groups uniformly through the same interface."
+    ],
+    "example": ["rootFolder.add(documentsFolder); rootFolder.show()"],
+    "keyTypes": [
+      {
+        "name": "FolderComposite",
+        "role": "Stores child items and delegates the same operation down the tree."
+      },
+      {
+        "name": "FileLeaf",
+        "role": "Represents an indivisible item at the edge of the tree."
+      },
+      {
+        "name": "FileSystemItem",
+        "role": "The common contract that lets leaves and composites be treated the same way."
+      }
+    ],
+    "runEntry": "runCompositeExample"
+  }
+}

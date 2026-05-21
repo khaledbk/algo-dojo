@@ -1,0 +1,25 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "template-method",
+  "category": "gof",
+  "label": "Template Method",
+  "module": "src/patterns/template-method.ts",
+  "meta": {
+    "order": 250,
+    "summary": [
+      "Define the fixed algorithm skeleton once and let subclasses fill in the variable steps."
+    ],
+    "example": ["new CsvExporter().export()"],
+    "keyTypes": [
+      {
+        "name": "DataExporter",
+        "role": "Owns the high-level export flow and the order of each step."
+      },
+      {
+        "name": "CsvExporter",
+        "role": "Implements the CSV-specific step behavior inside the fixed workflow."
+      }
+    ],
+    "runEntry": "runTemplateMethodExample"
+  }
+}

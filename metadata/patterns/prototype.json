@@ -1,0 +1,21 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "prototype",
+  "category": "gof",
+  "label": "Prototype",
+  "module": "src/patterns/prototype.ts",
+  "meta": {
+    "order": 150,
+    "summary": [
+      "Clone an existing object when copying a configured template is simpler than rebuilding it from scratch."
+    ],
+    "example": ["const resumeCopy = baseResume.clone()"],
+    "keyTypes": [
+      {
+        "name": "ResumeTemplate",
+        "role": "Acts as the prototype and knows how to clone its current state."
+      }
+    ],
+    "runEntry": "runPrototypeExample"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "facade",
+  "category": "gof",
+  "label": "Facade",
+  "module": "src/patterns/facade.ts",
+  "meta": {
+    "order": 170,
+    "summary": [
+      "Hide a multi-step subsystem behind one coarse-grained entry point."
+    ],
+    "example": ["new OrderFacade(auth, inventory, payment).placeOrder()"],
+    "keyTypes": [
+      {
+        "name": "OrderFacade",
+        "role": "Coordinates the whole ordering flow through one simple method."
+      },
+      {
+        "name": "AuthService",
+        "role": "Handles the authentication step hidden behind the facade."
+      },
+      {
+        "name": "InventoryService",
+        "role": "Reserves stock before the payment step."
+      },
+      {
+        "name": "PaymentService",
+        "role": "Charges the payment once the earlier steps succeed."
+      }
+    ],
+    "runEntry": "runFacadeExample"
+  }
+}

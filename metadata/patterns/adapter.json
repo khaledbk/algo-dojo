@@ -1,0 +1,29 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "adapter",
+  "category": "gof",
+  "label": "Adapter",
+  "module": "src/patterns/adapter.ts",
+  "meta": {
+    "order": 160,
+    "summary": [
+      "Translate one interface into another so new code keeps a clean contract while reusing legacy behavior."
+    ],
+    "example": ["new PaymentAdapter(legacyService).pay(49.99)"],
+    "keyTypes": [
+      {
+        "name": "PaymentAdapter",
+        "role": "Converts the new dollars-based API into the legacy cents-based call."
+      },
+      {
+        "name": "LegacyPaymentService",
+        "role": "The incompatible dependency that still performs the real payment work."
+      },
+      {
+        "name": "PaymentProcessor",
+        "role": "The target interface the rest of the app depends on."
+      }
+    ],
+    "runEntry": "runAdapterExample"
+  }
+}

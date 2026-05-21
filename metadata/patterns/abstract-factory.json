@@ -1,0 +1,31 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "abstract-factory",
+  "category": "gof",
+  "label": "Abstract Factory",
+  "module": "src/patterns/abstract-factory.ts",
+  "meta": {
+    "order": 130,
+    "summary": [
+      "Create matching categories of related objects without mixing concrete implementations across the category."
+    ],
+    "example": [
+      "const factory = new DarkThemeFactory(); factory.createButton().render()"
+    ],
+    "keyTypes": [
+      {
+        "name": "ThemeFactory",
+        "role": "Defines the category-level contract for creating related widgets."
+      },
+      {
+        "name": "LightThemeFactory",
+        "role": "Builds the light-themed button and checkbox category."
+      },
+      {
+        "name": "DarkThemeFactory",
+        "role": "Builds the dark-themed button and checkbox category."
+      }
+    ],
+    "runEntry": "runAbstractFactoryExample"
+  }
+}

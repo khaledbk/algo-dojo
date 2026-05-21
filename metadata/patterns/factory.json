@@ -1,0 +1,29 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "factory",
+  "category": "gof",
+  "label": "Factory",
+  "module": "src/patterns/factory.ts",
+  "meta": {
+    "order": 120,
+    "summary": [
+      "Create concrete objects through one factory method so callers depend on an abstraction instead of constructors."
+    ],
+    "example": ["VehicleFactory.createVehicle(\"car\").create()"],
+    "keyTypes": [
+      {
+        "name": "VehicleFactory",
+        "role": "Chooses the concrete Vehicle implementation from one creation method."
+      },
+      {
+        "name": "Car",
+        "role": "Concrete product for the car branch."
+      },
+      {
+        "name": "Motorcycle",
+        "role": "Concrete product for the motorcycle branch."
+      }
+    ],
+    "runEntry": "runFactoryExample"
+  }
+}

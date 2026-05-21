@@ -1,0 +1,29 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "strategy",
+  "category": "gof",
+  "label": "Strategy",
+  "module": "src/patterns/strategy.ts",
+  "meta": {
+    "order": 220,
+    "summary": [
+      "Swap algorithms at runtime by delegating work to a pluggable strategy."
+    ],
+    "example": ["checkout.setPaymentStrategy(new PaypalPayment())"],
+    "keyTypes": [
+      {
+        "name": "Checkout",
+        "role": "Context that delegates payment execution to the active strategy."
+      },
+      {
+        "name": "CreditCardPayment",
+        "role": "One concrete payment strategy."
+      },
+      {
+        "name": "PaypalPayment",
+        "role": "Another concrete payment strategy that can be swapped in at runtime."
+      }
+    ],
+    "runEntry": "runStrategyExample"
+  }
+}

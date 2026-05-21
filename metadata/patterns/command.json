@@ -1,0 +1,33 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "command",
+  "category": "gof",
+  "label": "Command",
+  "module": "src/patterns/command.ts",
+  "meta": {
+    "order": 230,
+    "summary": [
+      "Wrap an action in an object so invokers can trigger behavior without knowing the receiver details."
+    ],
+    "example": ["remoteControl.submit(new TurnOnLightCommand(light))"],
+    "keyTypes": [
+      {
+        "name": "RemoteControl",
+        "role": "Invoker that accepts any command object and executes it."
+      },
+      {
+        "name": "TurnOnLightCommand",
+        "role": "Encapsulates the request to turn the light on."
+      },
+      {
+        "name": "TurnOffLightCommand",
+        "role": "Encapsulates the request to turn the light off."
+      },
+      {
+        "name": "Light",
+        "role": "Receiver that performs the real action."
+      }
+    ],
+    "runEntry": "runCommandExample"
+  }
+}

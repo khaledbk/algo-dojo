@@ -1,0 +1,21 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "singleton",
+  "category": "gof",
+  "label": "Singleton",
+  "module": "src/patterns/singleton.ts",
+  "meta": {
+    "order": 110,
+    "summary": [
+      "Ensure one shared instance coordinates a concern such as app-wide configuration or caching."
+    ],
+    "example": ["const settings = Singleton.getInstance()"],
+    "keyTypes": [
+      {
+        "name": "Singleton",
+        "role": "Stores the single instance and exposes getInstance() as the only access path."
+      }
+    ],
+    "runEntry": "runSingletonExample"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "iterator",
+  "category": "gof",
+  "label": "Iterator",
+  "module": "src/patterns/iterator.ts",
+  "meta": {
+    "order": 240,
+    "summary": [
+      "Expose a consistent way to walk through a collection without leaking the collection internals."
+    ],
+    "example": ["const iterator = playlist.createIterator(); iterator.next()"],
+    "keyTypes": [
+      {
+        "name": "Playlist",
+        "role": "Aggregate that owns the songs collection and creates iterators for it."
+      },
+      {
+        "name": "PlaylistIterator",
+        "role": "Tracks traversal state and returns one song at a time."
+      }
+    ],
+    "runEntry": "runIteratorExample"
+  }
+}

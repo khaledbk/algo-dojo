@@ -1,0 +1,35 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "decorator",
+  "category": "gof",
+  "label": "Decorator",
+  "module": "src/patterns/decorator.ts",
+  "meta": {
+    "order": 180,
+    "summary": [
+      "Add behavior incrementally by wrapping an object instead of growing a large subclass tree."
+    ],
+    "example": [
+      "new SugarDecorator(new MilkDecorator(new SimpleCoffee())).cost()"
+    ],
+    "keyTypes": [
+      {
+        "name": "SimpleCoffee",
+        "role": "The base component with the default description and cost."
+      },
+      {
+        "name": "CoffeeDecorator",
+        "role": "Shared wrapper base that delegates to another Coffee instance."
+      },
+      {
+        "name": "MilkDecorator",
+        "role": "Adds milk-specific behavior on top of the wrapped coffee."
+      },
+      {
+        "name": "SugarDecorator",
+        "role": "Adds sugar-specific behavior on top of the wrapped coffee."
+      }
+    ],
+    "runEntry": "runDecoratorExample"
+  }
+}

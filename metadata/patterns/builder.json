@@ -1,0 +1,27 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "builder",
+  "category": "gof",
+  "label": "Builder",
+  "module": "src/patterns/builder.ts",
+  "meta": {
+    "order": 140,
+    "summary": [
+      "Assemble a complex object step by step so callers can choose only the parts they need."
+    ],
+    "example": [
+      "new ComputerBuilder().setCpu(\"Apple M3 Pro\").setRam(\"36GB\").build()"
+    ],
+    "keyTypes": [
+      {
+        "name": "ComputerBuilder",
+        "role": "Collects optional parts and returns the finished Computer at the end."
+      },
+      {
+        "name": "Computer",
+        "role": "The assembled product built from the collected configuration."
+      }
+    ],
+    "runEntry": "runBuilderExample"
+  }
+}

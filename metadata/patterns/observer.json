@@ -1,0 +1,31 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "observer",
+  "category": "gof",
+  "label": "Observer",
+  "module": "src/patterns/observer.ts",
+  "meta": {
+    "order": 210,
+    "summary": [
+      "Publish state changes once and let subscribed listeners react without tight coupling."
+    ],
+    "example": [
+      "weatherStation.addObserver(display); weatherStation.setWeather(25, 70)"
+    ],
+    "keyTypes": [
+      {
+        "name": "WeatherStation",
+        "role": "Tracks observers and broadcasts weather updates to each subscriber."
+      },
+      {
+        "name": "Display",
+        "role": "Receives updates and renders the latest weather state."
+      },
+      {
+        "name": "Observer",
+        "role": "The listener contract implemented by every subscriber."
+      }
+    ],
+    "runEntry": "runObserverExample"
+  }
+}

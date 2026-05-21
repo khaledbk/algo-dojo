@@ -1,0 +1,29 @@
+{
+  "$schema": "../_schemas/pattern.schema.json",
+  "key": "proxy",
+  "category": "gof",
+  "label": "Proxy",
+  "module": "src/patterns/proxy.ts",
+  "meta": {
+    "order": 190,
+    "summary": [
+      "Stand in for the real object to enforce access, laziness, or extra checks before delegating."
+    ],
+    "example": ["new FileProxy(new RealFile(\"secret.pdf\"), false).open()"],
+    "keyTypes": [
+      {
+        "name": "FileProxy",
+        "role": "Checks whether access is allowed before delegating to the real file."
+      },
+      {
+        "name": "RealFile",
+        "role": "Owns the real file-open behavior once access is approved."
+      },
+      {
+        "name": "FileAccess",
+        "role": "The shared contract used by both the proxy and the real subject."
+      }
+    ],
+    "runEntry": "runProxyExample"
+  }
+}
