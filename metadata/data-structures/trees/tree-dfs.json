@@ -1,0 +1,37 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "tree-dfs",
+  "category": "trees",
+  "label": "Binary Tree Depth First Traversal",
+  "module": "src/data-structures/trees/tree-dfs.ts",
+  "entry": "default",
+  "prepare": "prepareTreeDfs",
+  "meta": {
+    "order": 150,
+    "description": "This demo traverses a balanced binary tree in preorder depth-first order.",
+    "learningNotes": [
+      "Depth-first traversal naturally maps to recursion or an explicit stack.",
+      "Preorder is useful when you want to process a node before its children."
+    ],
+    "technique": "Traversal",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(log n)",
+      "bestCase": "O(n)",
+      "averageCase": "O(n)",
+      "worstCase": "O(n)",
+      "auxiliarySpace": "O(log n)",
+      "graphOrder": "O(n)"
+    },
+    "defaults": {
+      "minInputSize": 7,
+      "defaultMaxInputSize": 255,
+      "maxInputSize": 4095,
+      "benchmarkRepetitions": {
+        "floor": 10,
+        "scale": 16000
+      }
+    },
+    "inputSizeLabel": "number of tree nodes"
+  }
+}

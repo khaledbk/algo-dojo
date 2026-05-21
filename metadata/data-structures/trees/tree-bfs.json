@@ -1,0 +1,37 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "tree-bfs",
+  "category": "trees",
+  "label": "Binary Tree Level Order Traversal",
+  "module": "src/data-structures/trees/tree-bfs.ts",
+  "entry": "default",
+  "prepare": "prepareTreeBfs",
+  "meta": {
+    "order": 140,
+    "description": "This demo traverses a balanced binary tree level by level using breadth-first search.",
+    "learningNotes": [
+      "Level order traversal uses a queue and visits every node exactly once.",
+      "Tree traversal problems often focus on order of visitation rather than sorting."
+    ],
+    "technique": "Traversal",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n)",
+      "bestCase": "O(n)",
+      "averageCase": "O(n)",
+      "worstCase": "O(n)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(n)"
+    },
+    "defaults": {
+      "minInputSize": 7,
+      "defaultMaxInputSize": 255,
+      "maxInputSize": 4095,
+      "benchmarkRepetitions": {
+        "floor": 10,
+        "scale": 16000
+      }
+    },
+    "inputSizeLabel": "number of tree nodes"
+  }
+}

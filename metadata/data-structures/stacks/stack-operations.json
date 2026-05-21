@@ -1,0 +1,37 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "stack-operations",
+  "category": "stacks",
+  "label": "Stack Push and Pop",
+  "module": "src/data-structures/stacks/stack-operations.ts",
+  "entry": "default",
+  "prepare": "prepareStackOperations",
+  "meta": {
+    "order": 110,
+    "description": "This demo uses a stack to show last-in, first-out behavior and the cost of a full push-pop workload.",
+    "learningNotes": [
+      "Each push and pop is O(1), but a benchmark with n pushes and n pops grows linearly overall.",
+      "Stack questions often appear in balancing symbols, undo flows, and depth-first traversal problems."
+    ],
+    "technique": "Data Structure Operations",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n)",
+      "bestCase": "O(n)",
+      "averageCase": "O(n)",
+      "worstCase": "O(n)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 400,
+      "maxInputSize": 5000,
+      "benchmarkRepetitions": {
+        "floor": 20,
+        "scale": 30000
+      }
+    },
+    "inputSizeLabel": "number of stack operations"
+  }
+}

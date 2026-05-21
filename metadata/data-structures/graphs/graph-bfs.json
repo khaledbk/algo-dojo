@@ -1,0 +1,37 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "graph-bfs",
+  "category": "graphs",
+  "label": "Graph Breadth First Search",
+  "module": "src/data-structures/graphs/graph-bfs.ts",
+  "entry": "default",
+  "prepare": "prepareGraphBfs",
+  "meta": {
+    "order": 160,
+    "description": "This demo traverses an undirected graph with breadth-first search from node 1.",
+    "learningNotes": [
+      "Graph BFS visits neighbors layer by layer and is a standard shortest-path tool on unweighted graphs.",
+      "The runtime is O(V + E) because every vertex and edge is processed a bounded number of times."
+    ],
+    "technique": "Traversal",
+    "complexity": {
+      "time": "O(V + E)",
+      "space": "O(V)",
+      "bestCase": "O(V + E)",
+      "averageCase": "O(V + E)",
+      "worstCase": "O(V + E)",
+      "auxiliarySpace": "O(V)",
+      "graphOrder": "O(V + E)"
+    },
+    "defaults": {
+      "minInputSize": 8,
+      "defaultMaxInputSize": 200,
+      "maxInputSize": 2000,
+      "benchmarkRepetitions": {
+        "floor": 8,
+        "scale": 12000
+      }
+    },
+    "inputSizeLabel": "number of graph nodes"
+  }
+}

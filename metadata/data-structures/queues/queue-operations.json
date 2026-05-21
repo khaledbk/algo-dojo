@@ -1,0 +1,37 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "queue-operations",
+  "category": "queues",
+  "label": "Queue Enqueue and Dequeue",
+  "module": "src/data-structures/queues/queue-operations.ts",
+  "entry": "default",
+  "prepare": "prepareQueueOperations",
+  "meta": {
+    "order": 120,
+    "description": "This demo uses a queue to show first-in, first-out behavior and the cost of a full enqueue-dequeue workload.",
+    "learningNotes": [
+      "Each enqueue and dequeue is O(1) in this implementation because it avoids repeated array shifting.",
+      "Queue questions show up in breadth-first search, task scheduling, and rate-limited pipelines."
+    ],
+    "technique": "Data Structure Operations",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n)",
+      "bestCase": "O(n)",
+      "averageCase": "O(n)",
+      "worstCase": "O(n)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 400,
+      "maxInputSize": 5000,
+      "benchmarkRepetitions": {
+        "floor": 20,
+        "scale": 30000
+      }
+    },
+    "inputSizeLabel": "number of queue operations"
+  }
+}

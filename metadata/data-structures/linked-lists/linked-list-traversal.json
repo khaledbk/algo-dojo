@@ -1,0 +1,37 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "linked-list-traversal",
+  "category": "linked-lists",
+  "label": "Linked List Traversal",
+  "module": "src/data-structures/linked-lists/linked-list-traversal.ts",
+  "entry": "default",
+  "prepare": "prepareLinkedListTraversal",
+  "meta": {
+    "order": 130,
+    "description": "This demo walks a singly linked list from head to tail to show why random access is expensive but sequential access is natural.",
+    "learningNotes": [
+      "A linked list traversal is linear because each node points to the next node only.",
+      "Practice sets often combine linked list traversal with fast-slow pointers or in-place reversal."
+    ],
+    "technique": "Traversal",
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(1)",
+      "bestCase": "O(n)",
+      "averageCase": "O(n)",
+      "worstCase": "O(n)",
+      "auxiliarySpace": "O(1)",
+      "graphOrder": "O(n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 400,
+      "maxInputSize": 5000,
+      "benchmarkRepetitions": {
+        "floor": 20,
+        "scale": 24000
+      }
+    },
+    "inputSizeLabel": "number of linked-list nodes"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "bst-part-1",
+  "category": "trees",
+  "label": "Binary Search Tree Part I",
+  "module": "src/data-structures/trees/bst-part-1.ts",
+  "entry": "default",
+  "prepare": "prepareBstPart1",
+  "meta": {
+    "order": 110,
+    "description": "Demonstrates the construction of a Binary Search Tree (BST) from randomly shuffled elements.",
+    "learningNotes": [
+      "A BST maintains the invariant that left children are smaller and right children are larger.",
+      "Inserting shuffled data usually keeps the tree relatively balanced, leading to O(log n) average height.",
+      "If sorted data is inserted without shuffling, the tree degrades into a linked list with O(n) height."
+    ],
+    "technique": "Dynamic Structure",
+    "complexity": {
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "bestCase": "O(n log n)",
+      "averageCase": "O(n log n)",
+      "worstCase": "O(n²)",
+      "auxiliarySpace": "O(n)",
+      "graphOrder": "O(n log n)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 100,
+      "maxInputSize": 1000,
+      "benchmarkRepetitions": {
+        "floor": 10,
+        "scale": 10000
+      }
+    },
+    "inputSizeLabel": "number of elements"
+  }
+}

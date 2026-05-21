@@ -1,0 +1,37 @@
+{
+  "$schema": "../../_schemas/data-structure.schema.json",
+  "key": "graph-basics",
+  "category": "graphs",
+  "label": "Graph Basics",
+  "module": "src/data-structures/graphs/graph-basics.ts",
+  "entry": "default",
+  "prepare": "prepareGraphBasics",
+  "meta": {
+    "order": 110,
+    "description": "Constructs a directed unweighted graph represented as an adjacency list.",
+    "learningNotes": [
+      "Adjacency lists are typically O(V + E) space, which is far better than O(V²) matrices for sparse graphs.",
+      "Building the graph takes linear time relative to the number of edges."
+    ],
+    "technique": "Adjacency List",
+    "complexity": {
+      "time": "O(V + E)",
+      "space": "O(V + E)",
+      "bestCase": "O(V + E)",
+      "averageCase": "O(V + E)",
+      "worstCase": "O(V + E)",
+      "auxiliarySpace": "O(V + E)",
+      "graphOrder": "O(V + E)"
+    },
+    "defaults": {
+      "minInputSize": 10,
+      "defaultMaxInputSize": 100,
+      "maxInputSize": 1000,
+      "benchmarkRepetitions": {
+        "floor": 10,
+        "scale": 10000
+      }
+    },
+    "inputSizeLabel": "number of nodes"
+  }
+}
