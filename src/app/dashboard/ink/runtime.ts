@@ -1,6 +1,10 @@
 import chalk from "chalk";
 import { render } from "ink";
 import { createElement } from "react";
+import {
+  appendActivityLogLine,
+  replaceActivitySpinnerLine,
+} from "@/app/dashboard/ink/activityLogBuffer";
 import { prepareLessonLines } from "@/app/dashboard/shared/lessonRendering";
 import { formatDashboardLine } from "@/app/dashboard/shared/formatting";
 import { installDashboardConsoleBridge } from "@/app/dashboard/controllers/consoleBridge";
@@ -53,27 +57,33 @@ export const createInkDashboard = (options: {
   let activitySpinnerIndex = -1;
   let activityLogSectionColor: ActivityLogSectionColor | undefined;
 
+  const applyLogBuffer = (nextLines: string[], spinnerIndex: number): void => {
+    activitySpinnerIndex = spinnerIndex;
+    store.replaceLogLines(nextLines);
+  };
+
   const appendLogLine = (line: string): void => {
-    store.appendLogLine(line);
+    const nextBuffer = appendActivityLogLine(
+      {
+        lines: [...store.getState().logLines],
+        spinnerIndex: activitySpinnerIndex,
+      },
+      line,
+      DASHBOARD_ACTIVITY_LOG_HISTORY_LIMIT,
+    );
+    applyLogBuffer(nextBuffer.lines, nextBuffer.spinnerIndex);
   };
 
   const replaceSpinnerLine = (line: string | null): void => {
-    const nextLines = [...store.getState().logLines];
-    if (activitySpinnerIndex >= 0 && activitySpinnerIndex < nextLines.length) {
-      if (line === null) {
-        nextLines.splice(activitySpinnerIndex, 1);
-        activitySpinnerIndex = -1;
-      } else {
-        nextLines[activitySpinnerIndex] = line;
-      }
-    } else if (line !== null) {
-      nextLines.push(line);
-      activitySpinnerIndex = nextLines.length - 1;
-    }
-
-    store.replaceLogLines(
-      nextLines.slice(-DASHBOARD_ACTIVITY_LOG_HISTORY_LIMIT),
+    const nextBuffer = replaceActivitySpinnerLine(
+      {
+        lines: [...store.getState().logLines],
+        spinnerIndex: activitySpinnerIndex,
+      },
+      line,
+      DASHBOARD_ACTIVITY_LOG_HISTORY_LIMIT,
     );
+    applyLogBuffer(nextBuffer.lines, nextBuffer.spinnerIndex);
   };
 
   const stopActiveSpinner = (): void => {
