@@ -78,48 +78,59 @@ The helper bar at the bottom of the dashboard now reflects only the actions that
 
 ## Screenshots
 
+### Catalog
+
+Top-level catalog with grouped study areas, measure/practice split, and the live system footer.
+
+![Catalog overview](screenshots/playground-catalog-overview.png)
+
 ### Practice
 
-Runnable practice algorithm with source, examples, and live input/output.
+Runnable practice algorithm with source, worked examples, typed input, and live input/output.
 
-![Practice algorithm run](screenshots/practice-run-is-palindrome.png)
+![Practice algorithm run](screenshots/practice-is-palindrome-run.png)
 
 ### Benchmark
 
-Source-backed benchmark with chart, bars, timing table, and an inline AI assistant prompt when the benchmark assistant is enabled.
+Source-backed benchmark with code, chart, bars, and timing samples in one dashboard.
 
-![Algorithm benchmark dashboard](screenshots/benchmark-quick-sort.png)
+![Binary search benchmark dashboard](screenshots/benchmark-binary-search-dashboard.png)
+
+### Benchmark + AI Follow-up
+
+Ask the assistant about the measured benchmark without leaving the benchmark screen.
+
+![Binary search benchmark AI follow-up](screenshots/benchmark-binary-search-ai-followup.png)
 
 ### Pattern
 
-Merged read-plus-run design-pattern screen with worked example output and a follow-up AI assistant prompt for the run snapshot.
+Merged read-plus-run design-pattern screen with the source on the left, details on the right, and the example output below.
 
-![Design pattern run](screenshots/pattern-composite-run.png)
+![Design pattern run](screenshots/pattern-composite-run-dashboard.png)
 
 ### Quiz
 
-Multiple-choice knowledge session with progress, scoring, and activity log.
+Multiple-choice knowledge session with progress, scoring, and the activity log during the run.
 
-![Quiz dashboard](screenshots/knowledge-quiz-react.png)
+![Quiz dashboard](screenshots/quiz-react-question.png)
 
-### Assessment
+### Score Review
 
-Open-answer assessment session with rubric-aware dashboard.
+Saved quiz run with per-question results, score breakdown, and review context.
 
-![Assessment dashboard](screenshots/knowledge-assessment-nestjs.png)
+![Quiz score review](screenshots/quiz-react-score-review.png)
+
+### Review With AI
+
+Immediate post-quiz follow-up where the assistant explains a missed answer so you can learn from the mistake right after the run.
+
+![Quiz AI review](screenshots/quiz-react-review-ai.png)
 
 ## Scripts
 
 - `npm run play` — start the interactive playground.
-- `npm run build` — compile the CLI and generate SEA config.
-- `npm run build:sea` — build the Node SEA executable from the generated config.
 - `npm run discover` — rebuild the generated catalog from `metadata/**`.
-- `npm run smoke` — run the smoke test entrypoint.
-- `npm run smoke:build` — verify the compiled build output.
-- `npm run smoke:sea` — verify the generated SEA executable.
 - `npm run test` — run the test suite.
-- `npm run check` — type-check, lint, and formatting check.
-- `npm run format` — format the project.
 
 ## Plug-and-Play Model
 
@@ -127,25 +138,8 @@ The extension flow is intentionally simple:
 
 1. Put metadata in the right `metadata/**` folder.
 2. Keep executable source beside the owning runtime area only when the topic needs code.
-3. Run `npm run discover` or any command that triggers discovery (`npm run play`, `npm run test`, `npm run check`).
+3. Run `npm run discover`.
 4. The generated catalog updates the menu automatically.
-
-Current source-of-truth folders:
-
-- `metadata/algorithms/**/*.json` for measured and practice algorithm topics.
-- `metadata/data-structures/**/*.json` for data-structure topics.
-- `metadata/patterns/*.json` for pattern topics.
-- `metadata/knowledge/quiz/*.json` and `metadata/knowledge/assessment/*.json` for knowledge modules.
-- `metadata/challenges/**/*.json` for challenge manifests, with problem/reference code under `src/challenges/**`.
-- `metadata/exams/*.json` for exam presets.
-
-## Playground Docs
-
-Playground authoring and menu rules live under `playground`:
-
-- `playground/README.md` — index for the playground docs.
-- `playground/01-menu-taxonomy.md` — top-level menu groups and allowed modes.
-- `playground/02-authoring-guide.md` — how to add algorithms, data structures, patterns, knowledge modules, and exams.
 
 ## Add Your Own Content
 
@@ -257,15 +251,6 @@ OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OPENROUTER_MODEL=openai/gpt-5.2
 OPENROUTER_API_KEY=replace-me
 ```
-
-```bash
-AI_REVIEW_PROVIDER=openai-compatible
-OPENAI_COMPATIBLE_BASE_URL=http://127.0.0.1:11434/v1
-OPENAI_COMPATIBLE_MODEL=qwen3.5:0.8b
-OPENAI_COMPATIBLE_API_KEY=ollama
-```
-
-Today this remains environment-driven by default.This means that the gateway still exposes a runtime override path for a future settings screen, but I did not yet added an in-app configuration UI. Soon may be !
 
 ## Why This Repo Exists
 
