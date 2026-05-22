@@ -31,6 +31,14 @@ export default [
     },
     rules: {
       "import/no-unresolved": "error",
+      "max-lines": [
+        "warn",
+        {
+          max: 400,
+          skipBlankLines: true,
+          skipComments: true,
+        },
+      ],
       "no-restricted-imports": [
         "error",
         {
