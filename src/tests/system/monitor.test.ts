@@ -3,6 +3,7 @@ import test from "node:test";
 import { clearAiReviewIssue, createAiReviewGateway } from "@/ai";
 import {
   calculateCpuUsage,
+  createSystemMonitor,
   parseOllamaProcessStatus,
   probeAiServiceStatus,
   type CpuTimesSample,
@@ -232,5 +233,52 @@ test("probeAiServiceStatus overlays the last AI review issue on an otherwise hea
     assert.match(status.detail, /glm-5/i);
   } finally {
     clearAiReviewIssue();
+  }
+});
+
+test("createSystemMonitor refreshes snapshots through the public monitor API", async () => {
+  const updates: number[] = [];
+  let resolveRefreshedSnapshot:
+    | ((
+        snapshot: ReturnType<
+          ReturnType<typeof createSystemMonitor>["getSnapshot"]
+        >,
+      ) => void)
+    | undefined;
+  const refreshedSnapshotPromise = new Promise<
+    ReturnType<ReturnType<typeof createSystemMonitor>["getSnapshot"]>
+  >((resolve) => {
+    resolveRefreshedSnapshot = resolve;
+  });
+  let tick = 0;
+  const monitor = createSystemMonitor({
+    env: { AI_REVIEW_ENABLED: "false" },
+    intervalMs: 60_000,
+    platform: "linux",
+    now: () => {
+      tick += 25;
+      return tick;
+    },
+    onUpdate: (snapshot) => {
+      updates.push(snapshot.updatedAt);
+      if (updates.length >= 2) {
+        resolveRefreshedSnapshot?.(snapshot);
+      }
+    },
+  });
+
+  try {
+    const initialSnapshot = monitor.getSnapshot();
+    assert.equal(initialSnapshot.ai.enabled, false);
+    assert.match(initialSnapshot.ai.detail, /disabled/i);
+
+    const refreshedSnapshot = await refreshedSnapshotPromise;
+    assert.equal(refreshedSnapshot.ai.enabled, false);
+    assert.match(refreshedSnapshot.ai.detail, /disabled/i);
+    assert.ok(refreshedSnapshot.updatedAt >= initialSnapshot.updatedAt);
+    assert.ok(updates.length >= 2);
+    assert.notEqual(updates[0], updates[1]);
+  } finally {
+    monitor.dispose();
   }
 });
