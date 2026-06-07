@@ -19,8 +19,8 @@ export const seaConfigPath = resolve(seaRoot, "sea-config.json");
 export const seaOutputPath = resolve(
   seaRoot,
   process.platform === "win32"
-    ? "algorythims-playground.exe"
-    : "algorythims-playground",
+    ? "algo-dojo.exe"
+    : "algo-dojo",
 );
 
 export const ensureDirectory = async (path) => {

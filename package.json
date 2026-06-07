@@ -1,9 +1,9 @@
 {
-  "name": "algorythims-playground",
+  "name": "algo-dojo",
   "version": "1.0.1",
   "type": "module",
   "bin": {
-    "algorythims-playground": "./build/index.js"
+    "algo-dojo": "./build/index.js"
   },
   "scripts": {
     "build:clean": "node scripts/build/clean.mjs",
@@ -17,8 +17,8 @@
     "discover:list": "tsx scripts/discover.ts --list",
     "play": "tsx src/index.ts",
     "presmoke": "npm run discover --silent",
-    "smoke": "ALGORYTHMICS_SMOKE_MODE=1 tsx src/index.ts",
-    "smoke:build": "ALGORYTHMICS_SMOKE_MODE=1 node build/index.js",
+    "smoke": "ALGO_DOJO_SMOKE_MODE=1 tsx src/index.ts",
+    "smoke:build": "ALGO_DOJO_SMOKE_MODE=1 node build/index.js",
     "smoke:sea": "node scripts/smoke/sea.mjs",
     "check": "npm run discover --silent -- --strict && npm run check:ul && tsc --noEmit && npm run lint && npm run format:check",
     "check:ul": "bash scripts/check-ul.sh",
@@ -34,10 +34,10 @@
     "scaffold:pattern": "tsx scripts/scaffold-pattern.ts"
   },
   "keywords": [
-    "algorithms-playground",
-    "algorithms-playground-cli",
-    "algorithms-playground-terminal",
-    "algorithms-playground-ts",
+    "algo-dojo",
+    "algo-dojo-cli",
+    "algo-dojo-terminal",
+    "algo-dojo-ts",
     "interview",
     "playground",
     "algorithms",

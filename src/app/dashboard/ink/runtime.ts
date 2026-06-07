@@ -39,7 +39,7 @@ export const createInkDashboard = (options: {
 }): AppDashboard => {
   if (!supportsRawTerminal()) {
     throw new Error(
-      "Interactive Interview Playground requires an interactive terminal.",
+      "Interactive Algo Dojo requires an interactive terminal.",
     );
   }
 

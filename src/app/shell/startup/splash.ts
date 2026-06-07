@@ -58,7 +58,7 @@ function shouldSkip(
 ): boolean {
   if (disable) return true;
   if (force) return false;
-  if (process.env["ALGORYTHMICS_NO_SPLASH"] === "1") return true;
+  if (process.env["ALGO_DOJO_NO_SPLASH"] === "1") return true;
   if (!stream.isTTY) return true;
   return false;
 }

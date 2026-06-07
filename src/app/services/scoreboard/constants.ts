@@ -7,7 +7,7 @@ export const SCOREBOARD_ALGORITHM = "aes-256-gcm";
 export const SCOREBOARD_KEY_BYTES = 32;
 export const SCOREBOARD_DEFAULT_DIRECTORY = resolve(
   homedir(),
-  ".algorythmics-playground",
+  ".algo-dojo",
 );
 export const SCOREBOARD_DEFAULT_PAYLOAD = "scoreboard.v1.enc.json";
 export const SCOREBOARD_DEFAULT_KEY = "scoreboard.v1.key.json";

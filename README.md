@@ -46,7 +46,7 @@ That emits:
 
 - `build/index.js` — compiled CLI entrypoint for npm/global installs.
 - `build/sea/sea-config.json` — generated Node SEA config for executable builds.
-- `build/sea/algorythims-playground` — SEA executable once `npm run build:sea` succeeds.
+- `build/sea/algo-dojo` — SEA executable once `npm run build:sea` succeeds.
 
 To generate the SEA executable once Node `25.5.0+` is active:
 

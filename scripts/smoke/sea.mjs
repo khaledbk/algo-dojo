@@ -8,14 +8,14 @@ const executablePath = resolve(
   "build",
   "sea",
   process.platform === "win32"
-    ? "algorythims-playground.exe"
-    : "algorythims-playground",
+    ? "algo-dojo.exe"
+    : "algo-dojo",
 );
 
 const { stdout, stderr } = await execFileAsync(executablePath, [], {
   env: {
     ...process.env,
-    ALGORYTHMICS_SMOKE_MODE: "1",
+    ALGO_DOJO_SMOKE_MODE: "1",
   },
   maxBuffer: 1024 * 1024 * 16,
 });

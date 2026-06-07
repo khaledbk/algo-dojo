@@ -29,6 +29,9 @@ build/
 
 documents/
 
+#local audit notes
+audit-algo.md
+
 docs/
  
 dist/

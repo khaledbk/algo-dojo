@@ -4,7 +4,7 @@
  * bottom 25% holds a progress bar and a per-section status log.
  *
  * Never walks the filesystem; reads the in-memory Catalog only. Honors
- * `ALGORYTHMICS_NO_SPLASH=1` and non-TTY environments by no-oping.
+ * `ALGO_DOJO_NO_SPLASH=1` and non-TTY environments by no-oping.
  *
  */
 
@@ -74,7 +74,7 @@ function shouldSkip(
 ): boolean {
   if (disable) return true;
   if (force) return false;
-  if (process.env["ALGORYTHMICS_NO_SPLASH"] === "1") return true;
+  if (process.env["ALGO_DOJO_NO_SPLASH"] === "1") return true;
   if (!stream.isTTY) return true;
   return false;
 }

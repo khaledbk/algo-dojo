@@ -18,7 +18,7 @@ const readVersion = () => {
 const extractBuildTree = () => {
   const extractRoot = resolve(
     tmpdir(),
-    "algorythims-playground-sea",
+    "algo-dojo-sea",
     `${readVersion()}-${process.platform}-${process.arch}`,
   );
   const entryPath = resolve(extractRoot, "build", "index.js");
