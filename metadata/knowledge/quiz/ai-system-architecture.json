@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "ai-system-architecture",
+  "topic": "AI",
+  "moduleLabel": "AI System Architecture",
+  "description": "Retrieval pipelines, model gateways, agents and tools, tenant isolation and portability for enterprise AI systems.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "ai-system-architecture-retrieval-first-check",
+      "prompt": "A document assistant gives wrong answers. The right document exists in the index. What do you check first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "If the passage never reached the prompt, no model can use it. Separating retrieval errors from generation errors avoids expensive guesses.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Whether a larger model would give a more confident answer.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Whether the interface shows the answers in the best format.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Whether retrieval returned the right passage for the question.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Whether the documents could be used to fine-tune the model.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-gateway-role",
+      "prompt": "Twelve teams call three model vendors directly, each with its own keys. What does a shared model gateway mainly bring?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A gateway centralises control and visibility. It does not improve the quality of answers, which stays the responsibility of each product team.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "More accurate answers, as the gateway corrects the models.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "One place for access, quotas, logging, cost and routing.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "No more need to evaluate the features that use the models.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A guarantee that no vendor will ever have an interruption.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-tool-permission",
+      "prompt": "An assistant can call internal tools for an employee. Whose permissions should apply?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The model is not a security boundary. A shared administrator account lets any user reach any data by asking.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Those of the employee, checked by each tool on every call.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Those of an administrator, so that no request will ever fail.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Those that the model considers suitable for the given question.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Those of the developer who wrote the integration of the tool.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-vector-only",
+      "prompt": "True or false: semantic vector search alone is always the best choice for finding exact references such as contract number \"FR-2024-00871\".",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Embeddings capture meaning, not exact strings. Keyword or hybrid search finds identifiers, codes and rare names more reliably.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-chunking-tables",
+      "prompt": "A pipeline splits documents every 500 tokens. Questions on pricing tables fail, because rows are separated from their headers. What is the best correction?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The unit of meaning is the row with its header. Returning more chunks costs more, adds noise, and still leaves the link to chance.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Reduce chunks to 100 tokens, so that each row is more precise.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Raise the temperature, so the model can infer the missing headers.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Split by document structure, and keep the headers with their rows.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Return 50 chunks per question, so the headers are often included.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-access-control-retrieval",
+      "prompt": "An HR assistant indexes documents with different access rights. A developer proposes to tell the model to \"ignore documents the user may not see\". What do you require?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "What is not in the context cannot leak. Prompt rules and output filters reduce the probability but do not enforce access rights.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A stricter prompt, with examples of what must never be disclosed.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Filter by user rights in the search, before anything reaches the model.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A second model, that removes confidential sentences from the answers.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A warning to users, that the answers can include restricted content.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-workflow-or-agent",
+      "prompt": "A process always follows the same five steps: read an email, classify it, look up the contract, draft a reply, ask for approval. Agent or workflow?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Known steps are cheaper, testable and easier to audit in code. Agents pay off when the path cannot be known in advance.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A fixed workflow, with model calls in the steps that need language.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A free agent, as it can find a better order of steps by itself.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Several agents that negotiate which one will handle each step.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One large prompt that performs the five steps in a single call.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-model-portability",
+      "prompt": "Management wants to be able to change model vendor in one quarter. Which preparation matters the most?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Calling another API is easy; proving equal quality is the hard part. A common interface helps but says nothing about behaviour.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A contract with two vendors, both called for every request.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A library that gives all vendors the same method signatures.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A copy of every prompt, translated to the format of each vendor.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An evaluation set per use case, to prove that quality is kept.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-tenant-embedding",
+      "prompt": "True or false: in a multi-tenant assistant, embeddings of customer documents need the same tenant isolation and deletion rules as the documents themselves.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Embeddings can reveal information on the source text, and search results return the text itself. They are derived customer data, not anonymous numbers.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-agent-side-effects",
+      "prompt": "An agent reads supplier emails and can issue refunds. A test email contains hidden text that triggers a refund. Which control is the most effective?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Assume injection will sometimes succeed, and limit what it can do. Prompts, newer models and filters reduce frequency but do not bound the damage.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Add to the prompt that instructions in the emails must be ignored.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Require approval outside the model for refunds, with strict limits.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Use a more recent model, as it resists such manipulations better.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Scan the emails for suspicious phrases before the model reads them.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-index-freshness",
+      "prompt": "A legal assistant must stop using a document within 10 minutes of its withdrawal. The index is rebuilt every night. What do you design?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Events make removal fast, and the check at query time covers a lost event. Constant full rebuilds are costly and fail silently when they overrun.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Event-driven index removal, plus a validity check at query time.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A rebuild of the complete index every 10 minutes, day and night.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A note under each answer that says documents may be out of date.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A smaller index, so that the nightly rebuild completes more quickly.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-system-architecture-long-context-vs-retrieval",
+      "prompt": "A colleague wants to drop retrieval and send all 3,000 procedures to a long-context model for each question. Volume is 40,000 questions per day. What is your strongest objection?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Paying for the full corpus 40,000 times a day is the main problem, and access control disappears. Long context remains valid for a few large documents.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Long-context models are not able to read more than one document.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Retrieval always gives better answers than a long context does.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Procedures cannot be sent to a model, whatever the hosting mode.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Cost and latency per question, and no per-user filter or citations.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

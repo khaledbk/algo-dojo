@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "eu-regulated-architecture",
+  "topic": "Enterprise Architecture",
+  "moduleLabel": "EU-Regulated Architecture",
+  "description": "Architectural consequences of GDPR, the AI Act, NIS2, DORA, health data hosting and sovereign cloud. Not legal advice: check the current texts.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "eu-regulated-architecture-minimisation",
+      "prompt": "A form for a newsletter collects birth date, address and phone number \"in case we need them\". Which GDPR principle is at stake?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Only the email is needed for the purpose. Fields that are not collected need no protection, retention rule or erasure process.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Data portability: provide the data in a reusable file format.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Data minimisation: collect only what the purpose requires.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Right to object: let the person refuse a specific processing.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Accuracy: make sure that all the collected values are correct.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-ai-act-approach",
+      "prompt": "How does the EU AI Act set most obligations for an AI system?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The same model can be minimal risk in a game and high risk in recruitment. General-purpose models have a separate set of rules.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "By the risk of its use, from prohibited to minimal risk.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "By the number of parameters, whatever the use may be.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "By the country in which the model was first trained.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "By the licence of the model, either open or commercial.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-dora-scope",
+      "prompt": "Which organisation is directly in the scope of DORA?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "DORA covers digital operational resilience in the financial sector, including insurers. Hospitals and public bodies fall under other rules, such as NIS2.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A hospital that stores patient records in its own data centre.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A city council that publishes open data on public transport.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A retailer that sells furniture in shops, and also on its website.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An insurance company that operates in the European Union.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-eu-region-enough",
+      "prompt": "True or false: hosting personal data in an EU region of a cloud provider is, on its own, enough to be GDPR compliant.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Location is one factor. You also need a legal basis, processor contracts, security, retention and rights handling, and must assess remote access from outside the EU.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-erasure-derived",
+      "prompt": "A customer requests erasure. The CRM is cleaned, but the data also sits in a data lake, a search index and a vector index. What should the architecture provide?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Erasure concerns every copy, including derived ones, unless a legal reason to retain applies. Without lineage nobody can show it was done.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A yearly rebuild of all the stores, which removes the old customers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A map of copies, and an erasure event that each store processes.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Encryption of the CRM, so that the other copies become unreadable.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A note in the CRM that the customer must no longer be contacted.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-ai-act-role",
+      "prompt": "Your company buys an AI recruitment tool and uses it under the name of the vendor, as supplied. What is its usual role under the AI Act?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A deployer uses the system under its authority and keeps duties. Putting your name on a high-risk system or modifying it substantially can make you a provider.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Deployer, with its own duties such as human oversight.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Provider, since any company that uses AI is a provider.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Importer, since the tool was purchased from a third party.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "None, since all of the obligations stay with the vendor.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-dora-third-party",
+      "prompt": "A bank runs a critical payment function on one cloud provider. What does DORA push the architect to prepare?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "DORA demands control of third-party risk, including exit plans and registers. It does not forbid cloud, and responsibility stays with the bank.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A ban on public cloud, for any function that is considered critical.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A second provider running in active-active for each application.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A transfer of the responsibility for resilience to the provider.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A tested exit strategy, and a record of the provider dependency.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-nis2-incident",
+      "prompt": "An entity covered by NIS2 detects a significant incident on Friday evening. What must the operating model allow?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "NIS2 sets a staged notification: early warning within 24 hours, notification within 72 hours, final report within a month. On-call and logs must support it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One complete report, after the root cause has been fully confirmed.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A public statement within one hour, before any internal analysis.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An early warning in 24 hours, then an update and a final report.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A notification at the next working day, once managers are present.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-health-hosting",
+      "prompt": "True or false: in France, hosting patient health data on behalf of a hospital generally requires a certified host, even when the data is encrypted.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. The HDS certification applies to hosting health data on behalf of a care provider. Encryption is necessary but does not replace the certification.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-sovereign-cloud",
+      "prompt": "A French public body handles very sensitive data. A US-owned provider offers a Paris region with customer-managed keys. The security officer still objects. What is the strongest reason?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Location does not remove legal exposure through the parent company. SecNumCloud qualification includes requirements that address this risk.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The provider can remain subject to non-EU laws, whatever the region.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The Paris region has a higher latency than an on-premises data centre.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Customer-managed keys are not permitted for public bodies in France.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "US-owned providers are not permitted to operate data centres in France.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-credit-scoring",
+      "prompt": "A bank uses a model to score consumer loans. The model decides alone, and applicants receive \"refused\". What is the most complete architectural correction?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Consumer credit scoring is a high-risk use under the AI Act, and GDPR restricts solely automated decisions. One-click approval is not meaningful oversight.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A sentence in the general conditions that says an algorithm is used.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A more accurate model, which makes a human intervention unnecessary.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An employee who confirms all of the refusals in one click, each evening.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Real human review, stored reasons, full logs, and a way to contest.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "eu-regulated-architecture-regulation-changes",
+      "prompt": "AI Act dates and national laws keep moving during your two-year programme. How do you protect the architecture from this uncertainty?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Inventory, logging, documentation, oversight and data control are useful under any timeline. Dates belong in a reviewed assumption list with an owner.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Stop the programme, until all of the texts and dates are final.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ignore the texts, and plan a compliance project after the launch.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Build the lasting controls now, and track dates as assumptions.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Freeze the design on the current dates, and refuse later changes.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

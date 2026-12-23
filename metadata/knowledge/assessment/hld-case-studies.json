@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "hld-case-studies",
+  "topic": "System Design",
+  "moduleLabel": "High-Level Design Case Studies",
+  "description": "Realistic whole-system designs: state assumptions, estimate, propose the main blocks, and defend the trade-offs.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "hld-case-studies-clarify-booking",
+      "prompt": "A hotel group asks you to \"design a booking platform\". Before drawing anything, list the questions you would ask and explain how the answers could change the design.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "I would ask who the users are (guests, hotel staff, partners) and which journeys are in scope. I would ask for scale: number of hotels, searches and bookings per second, and seasonal peak. I would ask for quality targets: latency, availability, and whether double booking is ever acceptable. I would ask about constraints: existing systems, budget, deadline, personal data and payment rules. The answers matter: a high search-to-booking ratio leads to a separate search index, strict consistency on rooms leads to transactional reservation, and an existing property system leads to integration instead of replacement.",
+      "gradingRubric": [
+        "Asks about users and the journeys that are in scope.",
+        "Asks about scale, such as searches or bookings per second and seasonal peak.",
+        "Asks about quality targets, such as latency, availability or consistency of rooms.",
+        "Asks about constraints such as existing systems, budget, deadline or payment rules, and links answers to design."
+      ]
+    },
+    {
+      "id": "hld-case-studies-payment-notifications",
+      "prompt": "A retail bank must notify customers within 5 seconds of an instant payment, by push, with SMS as a fallback. There are 8 million customers and a peak of 1,500 payments per second. Describe the main components, the flow, and how you handle duplicates and an SMS provider outage.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "The payment system publishes an event after commit, using an outbox. A durable stream partitioned by account absorbs the peak. A notification service consumes events, reads customer preferences from a cache backed by its store, and sends push. If no delivery receipt arrives within a short delay, it sends the SMS. Duplicates: at-least-once delivery means each notification has a deterministic ID, stored before sending, so a replay is ignored. Provider outage: timeouts, a circuit breaker, a second provider, and a retry queue with an expiry, since an old notification has no value. Monitor the delay from payment to delivery at the 99th percentile.",
+      "gradingRubric": [
+        "Uses a durable stream or queue between payment and notification to absorb the peak.",
+        "Describes the push flow, and SMS as fallback after a missing receipt or timeout.",
+        "Handles duplicates with a stable identifier or idempotent processing.",
+        "Handles the provider outage with a second provider, retries with expiry, or a circuit breaker."
+      ]
+    },
+    {
+      "id": "hld-case-studies-document-ingestion",
+      "prompt": "A public agency receives 200,000 PDF files per day, mostly between 9 and 11 in the morning. Each needs virus scanning, text extraction and indexing, about 12 seconds of work in total. Results are expected within one hour. Estimate the capacity and describe the architecture.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "If 70% arrives in two hours, that is 140,000 files in 7,200 seconds, about 20 files per second. At 12 seconds each, keeping up in real time needs about 240 parallel workers. As one hour of delay is allowed, the same work can spread over about three hours, near 13 per second, so about 160 workers. Upload goes directly to object storage; an event puts a message in a queue; workers scale on queue age, not on CPU. Scanning, extraction and indexing are separate steps so that each can be retried alone, with a dead-letter queue for corrupt files. Status is stored per document so users can follow progress. The key metric is the age of the oldest message.",
+      "gradingRubric": [
+        "Estimates the arrival rate during the morning peak, near 20 files per second.",
+        "Derives a number of parallel workers from 12 seconds of work per file.",
+        "Uses object storage and a queue to decouple upload from processing.",
+        "Handles failures with retries per step and a dead-letter queue, or tracks the age of messages."
+      ]
+    },
+    {
+      "id": "hld-case-studies-multi-region-commerce",
+      "prompt": "A French retailer runs in one Paris region and wants to open in Canada and Singapore within nine months. Product pages must be fast everywhere, stock is managed centrally, and personal data of EU customers must stay in the EU. Propose a target architecture, a first step that can ship in three months, and the trade-offs you would present to the board.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Separate data by nature. Catalogue and images are public and read-heavy, so replicate them and serve them by CDN and regional read stores. Customer accounts and orders have a home region chosen by customer residence, so EU data stays in the EU. Stock has one owner in Paris; regions get a small allocated quota so that most checkouts are local, and quotas are rebalanced. Step one, within three months: CDN, edge caching and localised pages, with checkout still in Paris; it gives most of the speed gain with little risk. Step two: regional stacks for accounts and orders. Trade-offs: quotas can leave stock unsold in one region, regional stacks raise run cost and operational load, and reports become slightly delayed. I would not go active-active on stock because conflicts would cost more than the latency.",
+      "gradingRubric": [
+        "Separates replicated public catalogue data from personal data with a home region.",
+        "Keeps EU customer data in the EU by design, not only by encryption.",
+        "Gives stock a single owner, or allocates quotas by region.",
+        "Proposes a small first step, such as a CDN or edge caching, deliverable in three months.",
+        "States trade-offs in cost, delay, complexity or unsold stock for the board."
+      ]
+    },
+    {
+      "id": "hld-case-studies-monitoring-platform",
+      "prompt": "An energy company has 2 million smart meters that each send a reading every 10 minutes. It needs a near real-time view of outages, billing data that can be audited for 10 years, and hourly analytics. Estimate the load and design the platform. Explain how you avoid one store serving all three needs.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Two million readings per 600 seconds is about 3,300 writes per second on average, 288 million per day. At about 100 bytes that is near 29 GB per day raw. Meters synchronise and reconnect after an outage, so I plan for bursts of ten times and ask meters to add random delay. Readings enter through a gateway with device authentication into a partitioned durable log. Three consumers build three stores: a stream processor detects missing or abnormal readings by area for outages; an append-only immutable archive in object storage holds the audited billing source, with validated billing aggregates in a relational database; a columnar store serves analytics. Late and duplicate readings are handled with meter ID and reading time as key. One store would force a compromise between low-latency writes, long retention with proof, and large scans, and an analytics query could disturb outage detection.",
+      "gradingRubric": [
+        "Estimates about 3,300 readings per second and mentions bursts or reconnection peaks.",
+        "Uses a durable partitioned log or stream as the entry point.",
+        "Separates outage detection, billing archive and analytics into different stores.",
+        "Makes the billing history immutable and auditable for 10 years.",
+        "Handles late or duplicate readings with a key based on meter and time."
+      ]
+    }
+  ]
+}

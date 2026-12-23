@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "lld-domain-modelling",
+  "topic": "System Design",
+  "moduleLabel": "Low-Level Design: Domain and Class Modelling",
+  "description": "Placing responsibilities, protecting invariants, state machines, extensibility and testability at code level.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "lld-domain-modelling-invariant-place",
+      "prompt": "An order must never have a negative total. Where should this rule live?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Enforcing the rule where the state lives makes it impossible to bypass. Repeating it in each service fails the day someone forgets.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In the Order type, so no caller can create an invalid order.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "In the user interface, as the user enters all of the values there.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "In each service that saves orders, right before the database call.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "In the documentation of the API, so that clients respect the rule.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-value-type",
+      "prompt": "A method has the signature transfer(string from, string to, number amount). What is the clearest improvement?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Dedicated types stop swapped or invalid arguments and carry the currency. A comment does not prevent the error.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Rename the method to executeBankTransferOperation.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Add a comment that explains the order of parameters.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Accept one JSON string that contains the three values.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Use AccountId and Money types in place of raw values.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-composition",
+      "prompt": "A Report class needs PDF, Excel and CSV output, and new formats are expected. Which design fits best?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Exporters vary independently from the report content. Subclasses tie two reasons for change together and multiply with each new report type.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A Report subclass for each format, with copied content logic.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A Report with one boolean parameter for each output format.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A Report that uses an exporter chosen for the format.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A Report with a long switch, repeated in each public method.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-anemic-model",
+      "prompt": "True or false: a class with only getters and setters, whose rules all live in services, protects its own invariants.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Anyone can set any value in any order. This can be acceptable for simple CRUD, but the class itself guarantees nothing.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-state-machine",
+      "prompt": "A Claim has eight boolean fields such as isOpen, isApproved and isPaid. Bugs show paid claims that were never approved. What is the best redesign?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Eight booleans allow 256 combinations, most of them meaningless. A state machine makes the invalid ones impossible to represent.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One explicit status, with the allowed transitions defined in one place.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A nightly job that detects and corrects the impossible combinations.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Two more flags, in order to record that the approval was verified.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A database trigger that resets all the flags when one is changed.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-time-dependency",
+      "prompt": "A discount rule calls the system clock directly. Its tests fail on 29 February and around midnight. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Time is an input. Making it explicit gives deterministic tests and lets you check boundary dates on purpose.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Run the tests at noon only, and skip them on the unusual dates.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Retry the failed tests three times before reporting an error.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Move the rule to the database, where the server clock is used.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Pass the current time, or a clock, into the rule as a dependency.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-strategy-or-if",
+      "prompt": "A tax module supports two countries through one \"if\". A colleague wants a plugin framework \"for future countries\". None is planned. What do you advise?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Two cases do not show what will vary. A framework built on a guess is paid for now and usually has the wrong extension points.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Build the framework now, because refactoring later is always worse.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Copy the module for each country, so that each one stays independent.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Keep it simple now, and extract a strategy when a third case arrives.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Move the rules to configuration, so developers are never needed again.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-dependency-boundary",
+      "prompt": "Domain classes import the SDK types of a payment vendor. The company may change vendor next year. What is the most useful step?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "An interface in your own terms isolates the change to one adapter. A one-to-one wrapper keeps the vendor's concepts, so the dependency remains.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Wrap each SDK class in a class with the same methods and the same names.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Define your own payment interface, and map the vendor in an adapter.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Wait until the vendor changes, then search and replace all the imports.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Store the raw vendor payloads, and let each caller parse what it needs.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-exceptions-business",
+      "prompt": "True or false: an expected business outcome, such as \"credit refused\", is better modelled as an explicit result than as an unexpected technical exception.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. A refusal is a normal result callers must handle. Mixing it with technical failures leads to wrong retries and noisy alerts.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-aggregate-size",
+      "prompt": "A Customer aggregate contains all orders, invoices and messages. Two agents working on one customer often get conflict errors. What is the right correction?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The aggregate is larger than any real invariant, so it creates false conflicts. Disabling the check hides real lost updates too.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Disable the version check, because the two agents edit different parts.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Lock the customer as soon as an agent opens the page, until it closes.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Retry the save automatically, and let the last writer win the conflict.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Split it by the rules that must hold together, linked by identifiers.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-ai-output-domain",
+      "prompt": "An LLM extracts invoice fields that feed an accounting model. Sometimes the total does not equal the sum of the lines. Where do you handle it in the design?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Model output is untrusted input, so the domain keeps its rules and the boundary decides. A prompt lowers the error rate but guarantees nothing.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In the prompt: tell the model that totals must always be correct.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In the domain: relax the rule, so that such invoices can be saved.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "At the boundary: validate, then accept, or send to human review.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "In the report: show a warning to accountants at the end of the month.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-domain-modelling-pricing-traceability",
+      "prompt": "A pricing engine applies 40 rules in sequence. Customers dispute prices, and nobody can explain them. Which design change helps the most?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Making the reasoning part of the result gives an answer per price, including which version applied. Debug logs are incomplete and expire.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Rewrite the 40 rules as one formula, which is easier to read and test.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Return the price with an ordered list of applied rules and versions.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Log all of the variables at debug level, and search them when needed.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Train a model on past prices, and use it to explain the disputed ones.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "hld-requirements-capacity",
+  "topic": "System Design",
+  "moduleLabel": "High-Level Design: Requirements and Capacity",
+  "description": "Turning vague needs into measurable qualities, back-of-envelope estimates, latency budgets and availability targets.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "hld-requirements-capacity-first-step",
+      "prompt": "An interviewer says: \"Design a ticketing platform.\" What should you do first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Without scope and scale, no design can be judged. Starting with services or a database commits you before you know what matters.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Draw the microservices, then ask if any are missing.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Clarify users, main use cases, scale and constraints.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Choose the database, since it limits everything else.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "List the cloud services that you have used the most.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-quality-requirement",
+      "prompt": "Which statement is a usable quality requirement?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "It has a measure, a threshold and a load, so it can be tested. The others are a wish, a solution and a functional requirement.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "95% of searches return in under 300 ms at 500 requests/s.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The search must be very fast, even when there are many users.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The search must use Elasticsearch with three dedicated nodes.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The search must let users filter by date, by price and by city.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-average-rps",
+      "prompt": "A service receives 10 million requests per day. Roughly what is the average rate?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A day has 86,400 seconds, so 10,000,000 / 86,400 is about 116. Design for the peak, which is often several times the average.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "About 12 requests per second.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "About 1,150 requests per second.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "About 7,000 requests per second.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "About 115 requests per second.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-peak-vs-average",
+      "prompt": "True or false: sizing a payroll system for its average daily load is sufficient if the average is measured over a full year.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Payroll load concentrates on a few days per month. A yearly average hides the peak that decides whether the system works when it matters.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-storage-estimate",
+      "prompt": "An archive ingests 50,000 documents per day at 400 KB each, kept for 5 years with 3 copies. What storage order of magnitude do you announce?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "50,000 x 400 KB is 20 GB per day, about 36.5 TB over 5 years, and about 110 TB with 3 copies. Forgetting the copies gives 37 TB.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "About 7 TB, before indexes and growth.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "About 110 TB, before indexes and growth.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "About 37 TB, before indexes and growth.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "About 1.1 PB, before indexes and growth.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-concurrency-estimate",
+      "prompt": "An API handles 200 requests per second, and each one waits 500 ms on a downstream call. About how many requests are in flight, and why does it matter?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Little's law: concurrency = rate x time = 200 x 0.5 = 100. If the downstream slows to 2 s, it becomes 400 and undersized pools are exhausted.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "About 100, which sets the size of thread and connection pools.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "About 400, which sets the number of API replicas that are needed.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "About 10, which means that one connection is enough for the API.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "About 200, because concurrency always equals the arrival rate.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-availability-chain",
+      "prompt": "A checkout calls three services in sequence, each 99.9% available and independent. The business asks for 99.9% for checkout. What do you answer?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Independent serial dependencies multiply: 0.999 cubed is about 0.997. Making one call asynchronous or optional costs less than raising all three.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Met: the availability of a chain is that of its weakest component.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Met: three services at 99.9% give a chain that is above 99.99%.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Not met: the chain gives about 90%, so all three need rewriting.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Not met: the chain gives about 99.7%, so remove a hard dependency.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-latency-budget",
+      "prompt": "A page has a 400 ms budget. Gateway takes 30 ms, authentication 40 ms, and four independent service calls take 120 ms each, in sequence. What is the best first change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The sequence costs 480 ms on top of 70 ms. In parallel it is about 120 ms, for a total near 190 ms. Authentication caching saves 40 ms at most.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Rewrite the gateway, because it is the first element in the chain.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Raise the budget to 550 ms, as the current design cannot do better.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Run the four calls in parallel, since they do not depend on each other.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Cache the authentication, because it is repeated for each request.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-availability-target-cost",
+      "prompt": "True or false: if a sponsor asks for \"100% availability\", the architect should negotiate a target based on the cost of an outage.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. No system reaches 100%, and each extra nine costs more. Knowing what an hour of outage costs leads to a target that the budget supports.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-conflicting-qualities",
+      "prompt": "Marketing wants personalised pages under 200 ms worldwide. Legal wants personal data to stay in the EU. Finance refuses a second platform. What do you propose?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "It keeps personal data in one region and gives fast first content everywhere. Encrypted copies are still personal data stored outside the EU.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Cache generic content at the edge and load personal parts from the EU.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Copy all profiles to each region, with encryption to satisfy the lawyers.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Serve everything from the EU, and drop the latency target for all users.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Ask the three departments to agree on one priority before designing.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-estimate-uncertainty",
+      "prompt": "Volume forecasts for a new product range from 1,000 to 1,000,000 users. The launch is in four months. Which approach is the most defensible?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Explicit thresholds make growth a planned decision. Building for the maximum spends money and time on a scenario that may never happen.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Build for one million users now, because later changes cost far more.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Take the average of the forecasts, and size every component for that.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Delay all sizing decisions until the real usage has been measured.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Build for the low range, and state which limits trigger which change.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-requirements-capacity-slo-driven-choice",
+      "prompt": "Your SLO allows 43 minutes of downtime per month. Active-active multi-region would bring it near 4 minutes, and double the cost. Users never complained. What do you recommend?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The target is met and users are satisfied, so the extra nine has no buyer. Money is better spent proving that recovery works.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Go active-active, because higher availability is always a better design.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Go active-active, but only for the databases, as they hold the state.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Stay in one region with multiple zones, and test the recovery plan.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Lower the SLO to two hours, to obtain more freedom for the releases.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

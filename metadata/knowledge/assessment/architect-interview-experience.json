@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "architect-interview-experience",
+  "topic": "Technical Interviews",
+  "moduleLabel": "Architect Interview: Experience and Influence",
+  "description": "Practice for the experience round: moving from senior developer to architect, influence, and answering executives. Answer with your own facts.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "architect-interview-experience-developer-to-architect",
+      "prompt": "\"You have nine years as a full-stack developer and six months in enterprise architecture. Why should we trust you with an architect role?\" Explain how you would answer honestly and convincingly.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "I state the fact simply: six months in enterprise architecture, and nine years of building and operating systems. Then I give evidence of architecture work inside the developer years: one decision with its context, alternatives and measured result. I explain what the six months added, for example working with capabilities, portfolio and several stakeholders. I name one gap, such as group-level budget or a formal framework, and how I close it. I connect this to the position: a team that delivers AI products needs an architect who can check a design in the code. I avoid presenting the six months as more than they are.",
+      "gradingRubric": [
+        "States the real months and years of experience, without exaggeration.",
+        "Gives a concrete architecture decision with context and result.",
+        "Names a gap and a way to close it.",
+        "Connects the hands-on background to the needs of the position."
+      ]
+    },
+    {
+      "id": "architect-interview-experience-influence-without-authority",
+      "prompt": "Describe how you brought several teams to adopt a common technical direction when you had no authority over them. If you have not done it, explain how you would proceed. Include what you did with the team that disagreed.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A good answer follows situation, action and result. Example of structure: three teams each had their own authentication, and incidents repeated. I collected facts on the cost, met each team alone to understand its constraints, and wrote a short proposal with alternatives. I asked one volunteer team for a pilot and published its results. The team that disagreed had a valid constraint on an old client, so we added an exception with an end date. After some months most services had moved, with a measured decrease in incidents. What I learned: listen before proposing, and let a team present the results. I separate what I did from what the group did.",
+      "gradingRubric": [
+        "Describes a situation with several teams and a shared problem.",
+        "Uses facts, a pilot or a written proposal to convince, not authority.",
+        "Treats the disagreement by listening, adapting or giving an exception.",
+        "Gives a result and a lesson learned."
+      ]
+    },
+    {
+      "id": "architect-interview-experience-explain-to-cio",
+      "prompt": "A CIO has five minutes and asks: \"Should we build our own AI platform or buy one?\" Give the answer you would say aloud, then explain why you structured it this way.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Aloud: \"Buy the common base, and build what makes us different. Access to models, security and monitoring are standard, and several vendors do them well. Our data, our evaluation sets and our business processes are where we must invest. I propose a limited contract of one year, two use cases, and an exit clause, for a decision in six months based on results. The main risk is dependency, so prompts, data and evaluations stay ours. I need your agreement on the budget and on the two use cases.\" Why this structure: the recommendation comes first, then the reasons, the cost and the risk, and finally the decision expected. I avoid technical vocabulary, and I have the details ready if asked. If I lack a number, I say so and give a date.",
+      "gradingRubric": [
+        "Starts with a clear recommendation.",
+        "Justifies it in business terms such as differentiation, cost, time or risk.",
+        "States the main risk, such as dependency, and how to reduce it.",
+        "Ends with the decision or the budget expected from the CIO."
+      ]
+    },
+    {
+      "id": "architect-interview-experience-wrong-decision",
+      "prompt": "Tell us about an architecture decision you made that turned out to be wrong. Explain the reasoning at the time, how you discovered the error, how you corrected it, and what you changed in your way of deciding.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "A strong answer takes a real decision with real consequences, and takes ownership of it. Structure: the context and the information available; the alternatives, and why this option was chosen; the first signal that it was wrong, preferably a measure; the correction and its cost; the change in method. Example of structure: we chose an event-driven integration for a process that needed an immediate answer; support tickets showed users confused by delays; we measured the delay, returned to a synchronous call for this step, and kept events for the others; it cost about three weeks. Since then I write the assumption that would invalidate a decision and the date to check it. I separate a bad decision from a bad result: the reasoning may be right with the information available, but here we had not asked the users. I do not blame others.",
+      "gradingRubric": [
+        "Describes a real decision with context and alternatives at the time.",
+        "Explains the signal or measure that revealed the error.",
+        "Describes the correction and its cost.",
+        "Takes ownership without blaming others.",
+        "Shows a lasting change in method, such as recorded assumptions or a review date."
+      ]
+    },
+    {
+      "id": "architect-interview-experience-first-ninety-days",
+      "prompt": "You are hired as AI software architect in a large company in Paris. There are four AI pilots, none in production, an anxious legal department and tired teams. Present your first 90 days, what you deliver, and what you deliberately do not do.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Days 1 to 30: listen and observe. I meet sponsors, teams, legal, security and operations; for each pilot I write the user, the value, the data, the risk and what blocks production. I look at the real code and at the evaluation, if it exists. Days 31 to 60: choose with the sponsors one pilot to bring to production, and propose to stop or pause at least one. With legal I agree on a one-page process by risk level, so that simple cases move quickly. We build the evaluation set, the access control and the traces for the chosen pilot. Days 61 to 90: a limited release with real users, measured results, and a first set of reusable elements extracted from it: gateway, templates, decision records. I deliver a map of the AI systems, one service in use, a risk process, and a roadmap for six months. I do not write a complete target architecture before the first release, I do not select a large platform in the first month, and I do not promise that all four pilots will go live. Success is a service in use and shorter time to decide for the next one.",
+      "gradingRubric": [
+        "Begins by listening and assessing the pilots with facts.",
+        "Focuses on one pilot for production, and pauses or stops others.",
+        "Works with legal on a process proportionate to risk.",
+        "Delivers a measured limited release and reusable elements.",
+        "States what is not done, such as a full target architecture or an early platform purchase."
+      ]
+    }
+  ]
+}

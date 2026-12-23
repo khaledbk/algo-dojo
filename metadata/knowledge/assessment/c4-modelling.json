@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "c4-modelling",
+  "topic": "C4 Model",
+  "moduleLabel": "C4 Modelling Cases",
+  "description": "Open-answer modelling exercises: choosing the level, describing all four levels in words, and defending modelling decisions.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "c4-modelling-explain-levels",
+      "prompt": "A new project manager asks why you need more than one architecture diagram. Explain the four C4 levels, who each one serves, and which ones you would actually produce for an ordinary business application.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "System Context shows the system as one box with its users and neighbouring systems, for everyone including business stakeholders. Container shows the applications and data stores that run, with technologies and protocols, for developers, operations and security. Component zooms into one container and shows its main building blocks, for the team that works on it. Code shows classes or tables for one component and is optional. For an ordinary application I would produce Context and Container, add Component only for complex containers, and generate Code on demand or skip it.",
+      "gradingRubric": [
+        "Describes System Context as users and neighbouring systems, for a broad audience.",
+        "Describes Container as running applications and data stores with technology choices.",
+        "Describes Component as building blocks inside a single container.",
+        "States that the Code level is optional, generated or usually skipped."
+      ]
+    },
+    {
+      "id": "c4-modelling-claims-platform",
+      "prompt": "Describe in words the System Context and Container levels of an insurance claims platform. Customers file claims on web and mobile, handlers process them, an external expert network gives estimates, and payments go through a bank. State people, external systems, containers, and the label of the three most important relationships.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Context: people are the customer and the claims handler. The claims platform is in the centre. External systems are the expert network, the bank payment system, the policy administration system and an identity provider. Containers: customer web app, mobile app, handler back-office app, claims API, document store for photos and reports, claims database, and a worker that handles asynchronous exchanges. Key relationships: the claims API checks cover in the policy system over HTTPS; the worker requests an estimate from the expert network and receives the result by callback; the worker sends an approved payment order to the bank with an idempotency key. No classes or servers appear at these levels.",
+      "gradingRubric": [
+        "Names customers and claims handlers as people and places the platform in scope.",
+        "Shows the expert network and the bank as external systems.",
+        "Lists separate runtime containers such as web, mobile, backend, database and document storage.",
+        "Labels relationships with intent and protocol, in one direction."
+      ]
+    },
+    {
+      "id": "c4-modelling-broker-modelling",
+      "prompt": "Your Container diagram has one message broker in the middle and every service connected to it. A colleague says it is accurate, so it is fine. Explain what the diagram hides and present two better ways to model asynchronous communication, with the trade-off of each.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "The hub hides who produces and who consumes each message, so real coupling, ownership and impact of a schema change are invisible. First option: model each important topic or queue as its own element, with arrows from producers and to consumers; this is explicit but adds boxes. Second option: draw a direct relationship from producer to consumer, labelled with the event and \"via Kafka\"; this is compact but hides the topic, its retention and the case of many consumers. I would use topics when several consumers share them and direct relationships for simple point-to-point flows.",
+      "gradingRubric": [
+        "Explains that producers and consumers, meaning the real coupling, become invisible.",
+        "Proposes modelling individual topics or queues as elements.",
+        "Proposes direct relationships labelled with the event and the broker technology.",
+        "Gives a trade-off between explicit detail and visual clutter."
+      ]
+    },
+    {
+      "id": "c4-modelling-all-four-levels",
+      "prompt": "Take a loan pre-approval system with an explainable scoring model. Describe what you would show at each of the four C4 levels, name one thing you would deliberately leave out of each level, and say which additional view an auditor would need.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Context: applicant, loan officer and the pre-approval system, with the credit bureau, core banking and identity provider; leave out technologies. Container: applicant portal, officer workspace, decision API, scoring service, feature store, decision log and model registry; leave out classes and server counts. Component, for the decision API: application intake, eligibility rules, scoring client, explanation builder, human review handling and audit writer; leave out trivial utilities. Code: only the types around the decision and its reasons, generated from source; leave out the rest. An auditor also needs a dynamic view of one decision, from application to logged reason and human review, and probably a deployment view with data location.",
+      "gradingRubric": [
+        "Context level covers applicant, officer and external sources such as a credit bureau.",
+        "Container level includes the scoring service and a decision or audit log.",
+        "Component level zooms into one container and names responsibilities.",
+        "States a deliberate omission for the levels, such as technologies, classes or servers.",
+        "Adds a dynamic or sequence view, or a deployment view, for the auditor."
+      ]
+    },
+    {
+      "id": "c4-modelling-legacy-discovery",
+      "prompt": "You join a company where no architecture documentation exists for a 12-year-old platform of about 30 applications. You have three weeks and part-time access to the teams. Explain how you would build a useful C4 model, how you would validate it, and how it stays correct after you leave.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Start from the decision the model must support, so that effort goes to the right area. Week one: build a landscape and Context view from interviews, the application inventory, DNS, API gateway and firewall data. Week two: draw Container diagrams only for the few systems tied to the decision, using deployment manifests, connection strings and traces as evidence. Week three: validate in short sessions where each team corrects its part, and mark unknowns and confidence openly. Record surprises, such as shared databases, as risks. To keep it correct, store the model as code in the repositories, name an owner per system, and check it in pull requests or against runtime data. Component diagrams are left to teams.",
+      "gradingRubric": [
+        "Starts from a purpose or decision and limits the scope instead of documenting everything.",
+        "Combines interviews with runtime evidence such as traces, manifests or network data.",
+        "Validates with the teams and marks unknowns or confidence explicitly.",
+        "Goes from landscape and context to selected containers, not to every component.",
+        "Assigns ownership and keeps the model versioned as code or checked automatically."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "enterprise-architecture",
+  "topic": "Enterprise Architecture",
+  "moduleLabel": "Enterprise Architecture Practice",
+  "description": "TOGAF, ArchiMate, capability maps, portfolio decisions and roadmaps, applied to real company situations.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "enterprise-architecture-capability-meaning",
+      "prompt": "On a business capability map, what does \"Claims Handling\" describe?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Capabilities are stable while applications, processes and departments change. That stability makes them a good base for portfolio decisions.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The application that the claims department uses in its daily work.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The sequence of steps from claim declaration to final payment.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The department that employs claims handlers, and its manager.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "What the company must be able to do, whatever the tools or teams.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-adm-purpose",
+      "prompt": "What is the TOGAF ADM?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The ADM is a cycle of phases adapted to each context. The notation often used with it is ArchiMate, which is a separate standard.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A notation for drawing applications and their relationships.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A certification that each of the applications must obtain.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An iterative method to develop and govern an architecture.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A catalogue of cloud services approved for enterprise use.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-archimate-core",
+      "prompt": "Which three areas has ArchiMate long used to structure the core of an enterprise model?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "ArchiMate 3 calls them layers, and ArchiMate 4 calls them domains. Context, Container and Component are C4 levels, which describe one software system.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Context, Container and Component.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Business, Application and Technology.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Presentation, Service and Database.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Strategic, Tactical and Operational.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-ea-vs-solution",
+      "prompt": "True or false: enterprise architecture is mainly about designing the internal classes and APIs of one application.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. It aligns capabilities, information, applications and technology across the company. Designing one application is solution or software architecture.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-time-model",
+      "prompt": "A payroll application has high business value but poor technical quality: unsupported versions and frequent failures. What does the TIME model suggest?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "High value with poor technical fit points to Migrate. Investing in features would add value on a base that is failing.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Tolerate: leave it unchanged, since the business users need it.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Eliminate: remove it now, since the technical quality is too low.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Invest: add more features now, since the business value is so high.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Migrate: keep the business value, and replace the technical base.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-transition-architecture",
+      "prompt": "The target architecture needs three years. The board wants results each year. What should the roadmap contain?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Transition architectures are stable steps where the company can stop if priorities change. A single final date gives risk without early benefit.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The target alone, with one delivery date at the end of year three.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A list of projects, sorted by the budget that each one requires.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Transition states that each work in production and bring value.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A detailed technical design for each component of the third year.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-archimate-or-c4",
+      "prompt": "You must show the board which business services stop if a data centre fails, across 80 applications. Which approach fits best?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The question crosses business, applications and technology, which is what ArchiMate relates. C4 details the structure of software systems.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A C4 Container diagram for each one of the 80 applications.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An ArchiMate view from business services down to technology.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A UML sequence diagram of the data centre failover procedure.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A C4 Component diagram of the most important application.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-duplicate-crm",
+      "prompt": "After an acquisition, the group runs two CRMs. IT wants to keep \"the most modern one\". What should the decision be based on first?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Technology age is one factor among several. A modern CRM that does not support a key sales process costs more to adapt than it saves.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The capabilities needed, the data, the contracts and the migration cost.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The number of features that are listed in the brochure of each vendor.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The preference of the larger team, since it includes the most users.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The age of each system, since the newest one will last the longest.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-shadow-it",
+      "prompt": "True or false: when a business unit buys its own SaaS tools, this often reveals a need that the official IT offer does not cover.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Forbidding the tool leaves the need in place. Classify by data and risk, regularise what is acceptable, and offer an easy official path.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-ai-capability-portfolio",
+      "prompt": "A group lists 70 AI ideas from its departments. Budget covers about six. How do you help the committee decide?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Capabilities reveal duplicates and strategic gaps, and data readiness removes ideas that cannot start. Equal sharing optimises politics, not value.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Give each department one project, so that the budget is shared fairly.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Choose the six ideas that use the most advanced models on the market.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Link ideas to capabilities, then score value, data and risk.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Start all 70 as small experiments, and stop those that do not succeed.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-standard-exception",
+      "prompt": "The company standard is Java on Kubernetes. A data team asks for Python for a scoring service, with solid reasons. What is the best governance response?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A standard needs an exception path, or teams bypass it. Several similar exceptions are then evidence that the standard should evolve.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Refuse, since any exception would weaken the standard for everyone.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Grant a documented exception, with an owner, conditions and a review.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Accept informally, since the team is competent and the need is urgent.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Change the standard, so that each team can select its own technology.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-architecture-mainframe-roadmap",
+      "prompt": "A mainframe costs 9 million euros per year. The CIO wants to leave it in 18 months. It runs 400 programs, and few people know them. What do you defend?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Steps by capability produce evidence on cost and hidden rules before the large commitments. The fixed date must be tested against the first steps.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Move by business capability, with savings and risks shown per step.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A complete rewrite in 18 months, with one switch at the end of it.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Automatic translation of all the code, and then a review of its value.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "No change, since the knowledge has already been lost for the most part.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

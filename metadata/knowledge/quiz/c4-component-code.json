@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "c4-component-code",
+  "topic": "C4 Model",
+  "moduleLabel": "C4: Component and Code",
+  "description": "C4 levels 3 and 4: mapping components to real modules, deciding when to stop, and when to generate or skip the Code level.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "c4-component-code-component-meaning",
+      "prompt": "Which description matches a component in the C4 model?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Components live inside a container and are not deployed alone. Something with its own pipeline and process is already a container.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A separately deployed service that has its own database and pipeline.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Related functionality behind a clear interface, inside one container.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A reusable button or form that is published in a front-end library.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A single source file, whatever its size or responsibility may be.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-component-zoom",
+      "prompt": "What does one Component diagram zoom into?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Each level zooms into a single element of the level above. One diagram covering all containers loses the focus that makes the level useful.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One container, showing the main building blocks inside it.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "One person, showing each screen that the person can open.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "All containers at once, showing every module of the system.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One class, showing its fields, its methods and its parents.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-code-level-content",
+      "prompt": "Which artefact is a typical C4 Code-level diagram?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Level 4 shows how one component is implemented, usually with classes, interfaces or tables. Network and process views are not C4 levels.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A cloud diagram of the subnets and the load balancers in use.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A process map of the steps that a claims handler must follow.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A list of the repositories, with the owner and language of each.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A UML class diagram of the types that implement one component.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-code-level-mandatory",
+      "prompt": "True or false: a complete C4 description requires a Code-level diagram for every component.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. The Code level is optional and rarely worth maintaining by hand. Most teams stop at Container, adding Component diagrams where they bring value.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-component-vs-container",
+      "prompt": "An order service has \"Pricing\", \"Stock\" and \"Checkout\" modules in one deployable. A colleague draws them as three containers because they have separate packages. What is your correction?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Separate packages do not create separate runtimes. Drawing them as containers suggests network calls and independent releases that do not exist.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "They are software systems, since each covers a business capability.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "They are components: one process, one deployment, in-process calls.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "They are containers, but only if each has more than one interface.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "They are Code-level elements, since packages are a language feature.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-when-to-draw-component",
+      "prompt": "You have two days to document eight containers. Seven are plain CRUD services; one holds complex underwriting rules changed by three developers. Where do you spend Component-level effort?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Diagrams earn their upkeep where they answer real questions. Uniform coverage spends most of the time documenting structure anyone can infer.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Only on the underwriting container, where structure is hard to guess.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "On all eight, because partial coverage makes a C4 model invalid.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "On the seven simple ones, because they are quicker to complete.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "On none, because Component diagrams only suit greenfield systems.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-component-drift",
+      "prompt": "Component diagrams were accurate at launch, but nine months later half the boxes no longer exist. Which measure best prevents it happening again?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Component level changes at code speed, so it needs an automated link to code. An annual review leaves months of drift between corrections.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask each developer to review all of the diagrams once every year.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Lock the diagrams so that only the lead architect can modify them.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Export the diagrams to PDF and store them next to the source code.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Derive or check the component list from code in the build pipeline.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-naming-components",
+      "prompt": "A Component diagram contains \"Manager\", \"Helper\", \"Utils\" and \"Service\". What does this most likely tell you?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "If a component cannot be named by what it does, reviewers cannot judge cohesion. Changing the notation would not fix the missing responsibility.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The diagram is at the wrong level and should be a System Context.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The notation is not UML, so the element names cannot be verified.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Responsibilities are unclear, so the names or the boundaries need work.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The container is too small, and should be merged with its neighbour.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-shared-library",
+      "prompt": "True or false: a validation library used by four services should not be drawn as a separate container that the four services call.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. A library runs inside each service, so it has no runtime of its own. Show it as a component where it matters; a separate box implies a network dependency.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-hexagonal-component",
+      "prompt": "A Component diagram for a payment service shows \"Domain\" with an arrow to \"PostgresRepository\". The team says it follows ports and adapters. What should you challenge first?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "In ports and adapters the adapter depends on a port defined by the domain. The drawing either shows a real violation or is wrong, and both matter.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The arrow direction: the domain should not depend on the adapter.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The database: it must be drawn inside the domain component itself.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The name: adapters are always called gateways in the C4 notation.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The level: ports and adapters can only be shown at the Code level.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-generated-code-level",
+      "prompt": "An auditor asks for class-level documentation of a safety-relevant component. The code changes weekly and the team is small. What do you propose?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Generation gives evidence that matches the audited release at low cost. Optional in C4 does not cancel an external obligation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Draw it by hand once, and note that it might become outdated later.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Refuse, because the Code level is described as optional in the model.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Freeze the component for as long as the auditor needs the diagram.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Generate it from the released code and archive it with each version.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-component-code-component-coupling-decision",
+      "prompt": "The Component diagram of a monolith shows \"Billing\" calling 11 of 14 components. Leadership wants Billing extracted as a service this quarter. What is the soundest advice?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Extraction turns 11 in-process calls into remote calls with latency and partial failure. Decoupling inside the monolith is cheaper and reversible.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Extract it now, because a network boundary will force cleaner coupling.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Extract all 14 components, so that every dependency is treated equally.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Reduce and stabilise its dependencies first, then decide on extraction.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Redraw the diagram at Container level, where the calls are not visible.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}
