@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-tools-mcp",
+  "topic": "Claude Architect",
+  "moduleLabel": "Claude: Tool Design and MCP",
+  "description": "Tool descriptions, structured errors, tool distribution, MCP servers and built-in tools. Covers domain 2 of the Claude Certified Architect exam guide.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-tools-mcp-twin-descriptions",
+      "prompt": "An agent confuses get_contract and get_policy. Both are described as \"Retrieves a document\". What do you correct first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The description is the main information that the model uses to select a tool. It is also the cheapest thing to correct.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Both descriptions: purpose, inputs, and when not to use each tool.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The model, as a more capable one would guess the right tool to call.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The system prompt, with a list of keywords that map to each tool.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The architecture, with a classifier that selects the tool beforehand.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-empty-is-not-error",
+      "prompt": "True or false: a search that works correctly and finds nothing should be returned to the agent as an error.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. No match is a valid answer. Reporting it as an error causes useless retries, and hides the real failures such as a timeout.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-shared-server-file",
+      "prompt": "All developers of a repository need the same MCP server in Claude Code. Where do you declare it?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Project scope is shared through version control. The user file is personal, and CLAUDE.md gives instructions but does not connect servers.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In ~/.claude.json on the workstation of each of the developers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In CLAUDE.md, with the address of the server and instructions.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "In .mcp.json at the root of the project, committed to git.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "In the README, so that each developer can install it if needed.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-find-callers",
+      "prompt": "You need every place that calls calculatePremium in a large repository. Which built-in tool fits?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Grep looks inside files, Glob looks at their names and paths. Reading everything fills the context before the analysis begins.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Glob, because it finds files by the pattern of their name.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Grep, because it searches in the content of the files.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Read, applied to each of the files of the repository.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Write, to produce a list of the calls in a new file.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-refused-refund-retries",
+      "prompt": "A refund is refused because it exceeds the allowed amount. The tool returns \"Operation failed\", and the agent retries six times. What should the tool return?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A business refusal will never succeed on retry, while a timeout may. The agent needs that difference to decide, and to explain it to the customer.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A category, a flag that says not to retry, and a clear reason.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The same text, with a delay that doubles after each new attempt.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An empty result, so that the agent moves on to the next request.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The full stack trace, so that the agent can debug the operation.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-token-in-config",
+      "prompt": "The shared .mcp.json needs an access token for the issue tracker. How do you handle it?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Claude Code expands environment variables in .mcp.json, so the file is shared and the secret is not. Base64 is an encoding, not a protection.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Write the token in the file, as the repository is private.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Encode the token in Base64 before writing it in the file.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Put the token in CLAUDE.md, which is loaded automatically.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Reference a variable such as ${TRACKER_TOKEN} in the file.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-too-many-tools",
+      "prompt": "One agent has 22 tools for sales, billing and support. It often picks a wrong one, although descriptions are good. What do you try first?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Each additional tool makes the choice harder, and tools outside a role get misused. Small, relevant sets are more reliable.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A longer system prompt, that lists the 22 tools a second time.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An extra tool, that explains how to use the other tools properly.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Specialised agents, each with the few tools that its role needs.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A higher temperature, to let the model explore more of the tools.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-resource-catalogue",
+      "prompt": "True or false: an MCP resource is a good way to expose a catalogue of database schemas, so that the agent does not discover them through repeated tool calls.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Resources give visibility on available content, and tools perform actions. Exposing the catalogue saves exploratory calls and tokens.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-constrain-fetch",
+      "prompt": "A document analysis agent has a generic fetch_url tool, and begins to browse unrelated websites. What is the best correction?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A narrower tool makes the misuse impossible instead of discouraged. The limits belong in the tool, where they can be tested.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Replace it with load_document, which only accepts valid documents.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Ask in the prompt to use the tool only when it is really necessary.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Keep it, and delete the unrelated pages from the context afterwards.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Give the agent a second tool, dedicated to browsing other websites.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-forced-choice-400",
+      "prompt": "Your code forces the first call with tool_choice {\"type\":\"tool\"}. After a move to Claude Opus 5.6, every request returns a 400 error. What do you do?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Recent models such as Opus 5.6 and Sonnet 5.6 reject both \"any\" and \"tool\". The exam guide 1.2 still teaches forced selection, which other models accept: know both.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Use \"any\" instead, since only the choice of a named tool was removed.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Retry each request, since a 400 error is generally a temporary fault.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Remove the tool descriptions, which conflict with the forced choice.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Use \"auto\", name the tool in the prompt, and check the order in code.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-build-or-reuse",
+      "prompt": "An agent needs Jira and an internal pricing engine. The team plans to write two MCP servers. What do you recommend?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Standard integrations are maintained by others, so spend effort where the logic is yours. Review the existing server before you trust it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Two custom servers, in order to keep the same code style for both.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Existing servers for both, even if the pricing rules must be adapted.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An existing server for Jira, and a custom one for the pricing engine.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "No server at all, and the two APIs described in the system prompt.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-tools-mcp-partial-failure",
+      "prompt": "One of the four sources of a search subagent times out. What should the subagent do?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Local recovery handles temporary faults. What remains goes up with context: what was tried, what was found, and which gap is left.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Return an empty list, so that the coordinator is not disturbed.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Retry it, then return partial results and say what is missing.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Stop the entire workflow, since the results are not complete.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Send \"search unavailable\", and leave the coordinator to decide.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

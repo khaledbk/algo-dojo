@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "agent-sdk-production",
+  "topic": "Claude Agent SDK",
+  "moduleLabel": "Agent SDK: Production and Isolation",
+  "description": "Hosting agents: process model, session storage, sizing, tenant isolation, credentials and the choice of surface.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "agent-sdk-production-one-session",
+      "prompt": "On your server, what does one Agent SDK session correspond to?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The SDK starts Claude Code as a separate process. That is why hosting it is different from hosting a stateless API.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One subprocess, with its state on the local disk.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "One HTTP request, with no state after the answer.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "One thread, shared with all of the other sessions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One container, created by Anthropic for each user.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-replaced-container",
+      "prompt": "True or false: by default, session transcripts are kept when a container is replaced.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. They are files on the local disk of the container. To resume elsewhere, copy them to durable storage with a session store.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-third-party-key",
+      "prompt": "An agent calls a paid external API. Where do you keep the key?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "An agent that is manipulated can disclose anything that it can read. With a proxy, it uses the service without ever seeing the key.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In the system prompt, with an instruction not to disclose it.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In a file of the working directory, which the agent can read.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "In a proxy outside the agent, which adds it to each request.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "In the environment of the agent, under a name hard to guess.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-no-hosting",
+      "prompt": "A team wants an agent with tools, but does not want to operate the agent loop or its containers. Which option fits?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "With the Agent SDK, you host the process, the state and the isolation. Compare this effort with your data location constraints before choosing.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The Agent SDK, installed on a server that the team administers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Managed Agents, where Anthropic runs the loop and the sandbox.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The client SDK, with a loop that the team writes and maintains.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Claude Code in a terminal, left open on one of the workstations.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-idle-users",
+      "prompt": "Users of a support agent return after several hours. Containers that stay idle are expensive. Which pattern fits?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The session store keeps the history while no container runs. Without it, stopping the container loses the conversation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Short-lived containers that restore the session from a store.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "One permanent container per user, with a smaller memory size.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Short-lived containers that start again without any history.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One container for all the users, restarted during each night.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-host-capacity",
+      "prompt": "A host has 32 GB, of which 4 GB are reserved. A session reaches 2 GB at its peak. How many sessions do you plan at most?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Subtract the reserve, then divide by the measured peak. Sizing on the starting value fails when conversations become long.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "16, because 32 GB are divided by the 2 GB of a session.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "28, because a session uses only 1 GB when it has started.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "32, because sessions never reach their peak all together.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "14, because 28 GB remain and each session needs 2 GB.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-random-loss",
+      "prompt": "Long sessions are served by six containers behind a load balancer. Users lose their session at random. What is missing?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The process that holds the session runs in one container only. Consistent hashing on the session ID solves it, until that container stops.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A seventh container, that takes over when one is busy.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A longer cookie, so that users do not have to sign in.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Routing that sends a session ID to the same container.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A cache of the answers, that is shared by all containers.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-memory-still-loads",
+      "prompt": "True or false: settingSources: [] alone is not enough to isolate customers in a shared container, because automatic memory still loads.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Turn it off as well, and give each customer a separate configuration directory and working directory.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-files-gone",
+      "prompt": "A session store is configured. After a restart the conversation returns, but the files that the agent produced are gone. Why?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The store copies the transcripts only. Put the working files on a volume or in object storage, and restore them together.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The store keeps transcripts; the files need their own storage.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The store was full, so the oldest items have been removed first.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The files are restored only when the user asks for them by name.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The agent deletes its own files at the end of each conversation.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-customer-repository",
+      "prompt": "Your service analyses repositories sent by customers, with the default options of the Agent SDK. What is the first risk to remove?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "By default, project settings load from the working directory. Limit settingSources, and run the analysis in an isolated environment.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Large repositories can slow down the service for other clients.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Comments of the repository can be in a language you do not read.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Files of the repository can use an unknown version of a library.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Hooks and MCP servers of the repository can run on your host.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-confidential-and-external",
+      "prompt": "An agent reads confidential contracts and emails from outside. Which control limits a leak the most, if an email manipulates it?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Assume that the manipulation succeeds one day: the data must have no way out. The other measures reduce the frequency or detect it later.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A prompt that asks the agent never to follow the text of an email.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A daily review of the transcripts, by a member of the security team.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "No direct network: traffic goes through a proxy with an allowed list.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A model that is better at recognising manipulation in the messages.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-production-nightly-tickets",
+      "prompt": "You must sort 200,000 tickets into 12 categories every night. The team proposes the Agent SDK in 50 containers. What do you answer?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "One request gives one label, so an agent only adds cost and failure modes. Reserve agents for tasks whose steps are not known in advance.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The proposal is right, but it needs 100 containers instead.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "API calls in batches: there is no tool and no loop to run.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "One agent for each category, so that each one is a specialist.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Managed Agents, so that the 50 containers are operated for you.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "agent-sdk-building",
+  "topic": "Claude Agent SDK",
+  "moduleLabel": "Agent SDK: Hooks, Permissions and Sessions",
+  "description": "Building with the Claude Agent SDK: permission order, hooks, custom tools, subagents, sessions and results.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "agent-sdk-building-which-library",
+      "prompt": "Your service needs an agent that reads files, runs commands and edits code on your own servers. What gives you most of this ready to use?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The Agent SDK runs Claude Code as a library: built-in tools, permissions, sessions and hooks. An MCP server exposes tools but runs no agent.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The client SDK, where you supply the tools and call the API.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The Message Batches API, with one request per file to edit.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The Claude Agent SDK, with the loop and tools of Claude Code.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "An MCP server, which contains the agent and its complete loop.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-mcp-tool-name",
+      "prompt": "A custom server registered under the key \"billing\" exposes a tool \"refund\". Which name do you use in allowedTools?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The format is mcp__<server>__<tool>, where the server part is the key used in mcpServers. The same name is used in hook matchers.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "mcp__refund__billing",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "mcp__billing__refund",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "tool__billing__refund",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "billing__refund__mcp",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-fork-and-files",
+      "prompt": "True or false: forking a session branches the conversation, but both branches still edit the same files on disk.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. Only the history is copied. To compare two code changes safely, give each branch its own working directory.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-empty-setting-sources",
+      "prompt": "An application passes settingSources: []. What happens to the CLAUDE.md file of the project?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Without the option, user, project and local sources all load. An empty list turns them off, but managed policy still applies.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It is loaded, because CLAUDE.md is not a settings file.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It is loaded, but only its first 200 lines are read.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "It is replaced by an empty file in the project folder.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It is not loaded, and the project settings are not either.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-bypass-and-allowed",
+      "prompt": "An agent has allowedTools: [\"Read\"] and permissionMode: \"bypassPermissions\". It still runs Bash commands. Why?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "An allow list does not remove the other tools, and this mode approves them. Deny rules are checked before the mode, so they still hold.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Read includes Bash, since a command can also read some files.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The list is applied from the second turn of the conversation.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "allowedTools only pre-approves; blocking needs disallowedTools.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The name of the tool is wrong, so the entire list is ignored.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-callback-not-called",
+      "prompt": "Your canUseTool callback must check all file edits, but it is never called for them. The mode is \"acceptEdits\". What do you do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The callback is the last step, for calls that nothing has settled yet. The mode has already approved these edits, and an allow rule would do the same.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Return a stricter answer from the callback for the file edits.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Check them in a PreToolUse hook, which runs before the mode.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Add Edit and Write to allowedTools, to trigger the callback.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Wait for the result, then check the edit in the final message.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-allow-and-deny",
+      "prompt": "Two PreToolUse hooks match the same call. One returns \"allow\", the other returns \"deny\". What happens?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Matching hooks run in parallel, and deny has priority over ask and allow. A security hook therefore cannot be cancelled by another one.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The call is denied, as the most restrictive decision applies.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The call runs, because one of the two hooks has approved it.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The first hook that finishes decides, so the result can vary.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The user is asked, because the two hooks are in contradiction.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-mixed-dates",
+      "prompt": "Three tools return dates in three formats, and the model confuses them. You cannot change the tools. What do you add?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "This hook can replace the output before the model reads it. The conversion is then exact and tested, not left to the model.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A PreToolUse hook that asks each tool for another format.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A paragraph in the prompt that explains the three formats.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A final check that corrects the dates in the finished answer.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A PostToolUse hook that rewrites each output in one format.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-undo-payment",
+      "prompt": "True or false: a PostToolUse hook can cancel a payment that the tool has just sent.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. The tool has already run. The hook can change what the model reads, not what happened. A block belongs in PreToolUse.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-night-agent",
+      "prompt": "A night agent may only read and search files. No one is there to approve anything. Which configuration refuses the rest without waiting?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "\"dontAsk\" turns each request for approval into a refusal. Some calls never need approval, such as read-only commands: add Bash to disallowedTools to remove it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Allow Read, Glob and Grep, with the \"bypassPermissions\" mode.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Allow Read, Glob and Grep, with the \"dontAsk\" permission mode.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Allow all the tools, and state in the prompt that it must read.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Allow nothing, with a callback that waits for the next morning.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-agent-tree",
+      "prompt": "One request created a tree of subagents and cost 80 euros. What bounds this reliably?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The model decides by itself when to delegate, so the limits must be outside the model. The spend of subagents counts in the budget.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Limits on depth, concurrency and budget, set in the options.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A sentence that asks the agent to create very few subagents.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A smaller model for the main agent, which delegates less work.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A shorter request, as long ones always produce more subagents.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-sdk-building-success-with-error",
+      "prompt": "A service accepts each result whose subtype is \"success\". Some users received a rate limit message as their answer. What was missing?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The subtype says how the loop ended, not that the last request worked. Other subtypes report the limits on turns and budget.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A longer timeout, so that the final answer has time to arrive.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A second request to the model, to ask if the answer is good.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A higher number of turns, so that the agent can finish its work.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A check of is_error, which can be true with this subtype.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

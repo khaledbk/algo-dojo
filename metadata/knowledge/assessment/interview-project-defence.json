@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "interview-project-defence",
+  "topic": "Technical Interviews",
+  "moduleLabel": "Interview: Defending Your Past Projects",
+  "description": "Questions that interviewers ask on the projects of a senior developer who has become an architect. Answer with your own facts, without confidential information.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "interview-project-defence-short-tenure",
+      "prompt": "You have been in your current position for less than a year and you are already applying elsewhere, in another country. An interviewer asks why. How do you answer?",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "I answer in three sentences, without criticising anyone. The reason is personal and stable: I am settling in this country, and I am looking for a permanent position here. I then show what I have delivered in this period with two concrete results, and how I organise the handover to my colleagues. I finish with what attracts me in this position, and I give precise dates for my availability, my notice period and any formalities that remain. If they ask more, I remain factual and do not give details of my private life that are not necessary.",
+      "gradingRubric": [
+        "Clear and short reason, without criticism of the employer",
+        "Concrete results delivered in this short period",
+        "Precise facts on availability, notice and remaining formalities",
+        "Links the move to the position and to a lasting commitment"
+      ]
+    },
+    {
+      "id": "interview-project-defence-double-payment",
+      "prompt": "You say that you made payments reliable, so that a request sent twice is processed only once. The interviewer asks you to explain it on a whiteboard, with the failure cases.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "The client creates a key for the intention to pay and sends it with each attempt. The server inserts this key in a table with a unique constraint, together with the state of the payment. If the key already exists, it returns the stored result, or says that the processing continues. The same key goes to the payment provider, so that a repeated call does not charge twice. The difficult case is a timeout: we do not know if the provider has charged, so the state remains pending, and we ask the provider or wait for its notification. Notifications can arrive twice or out of order, so they are also deduplicated. A daily reconciliation compares our payments with those of the provider and raises an alert on differences.",
+      "gradingRubric": [
+        "Key created by the client, with a unique constraint on the server",
+        "The same protection applies to the payment provider",
+        "Timeout handled with a pending state, without assuming success or failure",
+        "Duplicate notifications and reconciliation with the provider"
+      ]
+    },
+    {
+      "id": "interview-project-defence-leading-developers",
+      "prompt": "You led a small team, with senior and junior developers. Tell me about a technical disagreement in this team, how it was decided, and what you would do differently.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "I choose a real case and describe the context in one minute: what we had to decide, by when, and why opinions differed. I present the other option fairly, with its best argument. Then I explain the method: criteria agreed before the discussion, a short trial of one or two days, and a decision written with its reasons. I say who decided, and how the person who disagreed was involved in the execution. I give the measurable result, including what did not work as expected. With junior developers, I explain that I ask for their opinion first, so that they are not influenced. I finish with one thing that I would change, for example deciding earlier or writing down the decision.",
+      "gradingRubric": [
+        "Real and precise case, with the context and the constraint",
+        "The opposite opinion is presented fairly",
+        "Decision method: criteria, trial or written decision",
+        "Measured result, and an honest lesson on what to change"
+      ]
+    },
+    {
+      "id": "interview-project-defence-million-viewers",
+      "prompt": "Your CV mentions a streaming application with a very large audience, and peaks during live matches. The interviewer asks: what exactly was your part, what broke first, and how would you design it today?",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I begin by separating my personal contribution from that of the team, with precise examples of what I wrote and decided. Then I describe the load: a peak in a few minutes before kick-off, mostly the same requests for the home page and access rights. The first limits are often the origin servers and the database connections, not the video, which a delivery network distributes. The measures are a cache with grouped refresh, so that thousands of requests do not reach the origin together, capacity prepared before the match, and optional features turned off under load. I give the figures that I know, and say clearly which ones I do not have. Today I would add load tests that reproduce the real arrival of users, service objectives, and a rehearsal of failures before each large event.",
+      "gradingRubric": [
+        "Separates the personal contribution from the work of the team",
+        "Describes the shape of the load, with a peak before the match",
+        "Identifies the first limit: origin, database or access rights",
+        "Measures: cache, capacity prepared, optional features turned off",
+        "Honest on unknown figures, and an improvement such as load tests"
+      ]
+    },
+    {
+      "id": "interview-project-defence-audit-credibility",
+      "prompt": "You present an audit system with dozens of agents and double judging. A sceptical chief technology officer says: \"This is expensive theatre. A static analyser does the same.\" Defend it, or concede.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I concede what is true: for known vulnerabilities, secrets and style, a static analyser is better, faster and reproducible, and we use it first. Agents are justified only where judgement is needed, for example an instruction that contradicts another, or a test that verifies nothing. The proof is a comparison on the same repositories: findings confirmed by the teams that the analyser had missed, false alerts, and cost per confirmed finding. Double judging has a precise purpose: it measures instability, and cases where the verdicts differ go to a person. The number of agents is not a quality, and I would reduce it if the results stay the same. If the comparison shows no additional value, I stop the system. I propose a trial on three of their repositories, with a success criterion agreed beforehand.",
+      "gradingRubric": [
+        "Concedes that a static analyser is better for exact checks",
+        "Gives cases where judgement brings additional value",
+        "Proof by comparison: confirmed findings, false alerts and cost",
+        "Explains the purpose of double judging and its limits",
+        "Accepts to stop or reduce, and proposes a trial with a criterion"
+      ]
+    }
+  ]
+}

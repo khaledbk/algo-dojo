@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "llm-application-security",
+  "topic": "AI Platform",
+  "moduleLabel": "LLM Application Security",
+  "description": "Prompt injection, excessive permissions, output handling, supply chain, data poisoning and threat modelling, along the lines of the OWASP guidance.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "llm-application-security-indirect-injection",
+      "prompt": "What is an indirect prompt injection?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The attacker does not talk to the model: a web page, an email or a document does. The user may see nothing at all.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Instructions hidden in content that the model reads.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A question that is too long for the context window.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A user who tries many passwords through the chatbot.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A database query built from the answer of the model.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-model-html",
+      "prompt": "A page displays HTML that a model has generated from user content. What do you require?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The output can contain a script that came from the input. The rules for user input apply also to what a model produces.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Trust it, because the model comes from a serious vendor.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Trust it, if the prompt asks for clean and simple HTML.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Check it by hand in the first week, then display it as is.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Treat it as untrusted input: sanitise it before display.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-key-in-prompt",
+      "prompt": "True or false: the system prompt is a safe place for an API key, since users cannot see it.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. The system prompt can be extracted, and it is also present in logs and traces. Never put in it anything that must remain secret.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-committed-key",
+      "prompt": "A production key was committed to git, then removed in the next commit. What do you do first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The key remains in the history and in every copy. Cleaning the history is useful later, but only revocation ends the risk.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Rewrite the history of the repository.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Revoke the key, and issue a new one.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Check that the last commit is clean.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Ask the team not to use the old commit.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-mail-summary-rights",
+      "prompt": "An assistant summarises emails. Its access also lets it send and delete them. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Excessive permissions turn a wrong or manipulated answer into damage. Rights that do not exist cannot be misused.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Remove the send and delete rights, which it does not need.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Ask in the prompt never to send or delete any of the emails.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Record each email that is sent or deleted in a separate log.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Ask users to check their mailbox at the end of each day.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-popular-server",
+      "prompt": "A developer wants to install a popular public MCP server on a machine with production access. What do you require?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The server runs code with the rights of the machine, and a later version can change its behaviour. Popularity is not a control.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A high number of stars, and a commit in the last few days.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An installation of the latest version at each new start.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A declaration by the developer that the server is reliable.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A code review, a pinned version and minimal access rights.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-tool-description-attack",
+      "prompt": "True or false: the description of a third-party tool is read by the model, so a malicious description can influence its behaviour.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. A description is part of the input of the model. Review it on installation, and again on each update.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-night-of-prompts",
+      "prompt": "A public chatbot receives very long prompts all night from a few accounts. The bill explodes. What is missing?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Uncontrolled consumption is a denial of service that is paid by you. Limits act at once, while a monthly report comes too late.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A cheaper model, so that the attack becomes acceptable.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Limits per user on size, on rate and on daily spend.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A longer system prompt, that forbids such long questions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A monthly report, that shows the most active accounts.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-edited-wiki",
+      "prompt": "An HR assistant indexes a wiki that anyone can edit. An employee adds a false leave rule, and the assistant repeats it. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The answers are as reliable as the weakest source. A visible source also lets the reader notice that something is wrong.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Index approved sources only, and show the source of answers.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Index the wiki more often, so that false rules disappear sooner.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Ask the model to judge if each one of the rules is plausible.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Add more documents, so that the false rule has less influence.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-three-capabilities",
+      "prompt": "An agent reads private data, reads public web pages and can send requests to any address. What reduces the risk of a leak the most?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The leak needs all three: something to steal, someone who gives instructions and a way out. Break the chain by design.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Record all the requests, and study them after an incident.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Tell the agent which of the data are the most sensitive.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Use two agents, which both have the same three capabilities.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Remove one of these three capabilities from the session.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-threat-model-start",
+      "prompt": "You lead the threat analysis of an agent. Which question gives the most useful starting point?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "It leads directly to tools, rights, data and exits, which you control. A list of phrases is easy to go around.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Which model has the best score in the public safety ranking?",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "How many attacks did similar companies suffer in the past year?",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "What is the worst it can do if an attacker controls its input?",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Which phrases should be forbidden in the messages of the users?",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application-security-forty-approvals",
+      "prompt": "An agent asks for approval 40 times a day. Users now accept without reading. What do you change?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "An approval that nobody reads protects nothing. Reserve it for irreversible or sensitive actions, and bound the others with rights and limits.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask for a second click, so that users take the time to read the text.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Approve low-risk actions automatically, and ask for the critical ones.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Remove all approvals, since users accept each of them in any case.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Replace users with a team that approves the 40 actions of everyone.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

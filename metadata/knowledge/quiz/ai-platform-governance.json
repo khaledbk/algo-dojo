@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "ai-platform-governance",
+  "topic": "AI Platform",
+  "moduleLabel": "AI Platform: Governing Coding Assistants",
+  "description": "Moving from individual use of coding assistants to a shared, controlled platform: rules, plugins, adoption, cost and audits.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "ai-platform-governance-rule-on-every-machine",
+      "prompt": "A security rule on Claude Code must apply on every workstation, even if a project disagrees. Where do you put it?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Managed settings have the highest priority. The other places can be changed by the person or the project that the rule must limit.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In the settings of each repository, copied by a nightly script.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In the CLAUDE.md of each user, with an explanation of the risk.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "In managed settings, which projects and users cannot override.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "In the onboarding guide, with a signature of each new employee.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-training-result",
+      "prompt": "You have trained several teams on AI-assisted development. What shows best that it worked?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Satisfaction measures the session, not the change in practice. Take a measure before the training, or the comparison is impossible.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The satisfaction score at the end of the last session.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Actual use and delivery results, compared with before.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The number of people who received their certificate.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The number of slides and exercises that were produced.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-single-catalogue",
+      "prompt": "Why restrict plugins to one internal, approved catalogue?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A plugin can contain hooks and servers that run with the rights of the user. A single source allows review, versions and withdrawal.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Plugins can run code, so their origin must be controlled.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Plugins are slow, so their number has to be kept very low.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Plugins are paid, so the purchases need to be centralised.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Plugins are optional, so most teams do not need any of them.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-plugin-review",
+      "prompt": "True or false: a plugin change should be reviewed like a code change, since it can add hooks that run on every workstation.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. The effect of a bad plugin is multiplied by the number of workstations. A second reviewer is a proportionate control.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-generated-lines",
+      "prompt": "A director wants to measure the success of AI by the percentage of lines that it generates. What do you propose?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A percentage of lines rewards volume, and people adapt to the target. Measure what the business wants: faster delivery without more defects.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The same measure, with a target that increases each quarter.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The number of requests sent by each developer in the month.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Lead time, defects and rework, with usage only as context.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "No measure, since the value of AI can not be measured at all.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-doubled-bill",
+      "prompt": "The AI bill has doubled in one month, and nobody knows why. What is your first step?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "One workflow often explains most of an increase. Cutting blindly can stop useful work and leave the real cause in place.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Move all the teams to the cheapest model immediately.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Break the cost down by team, by use case and by model.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Set the same monthly limit for each of the developers.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Negotiate a better price with the vendor of the model.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-blocked-names",
+      "prompt": "True or false: blocking a list of dangerous commands by name is enough to make a coding agent safe on a workstation.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. The same effect can be obtained with a script or another path. Combine deny rules with least privilege, a sandbox and network limits.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-unstable-verdict",
+      "prompt": "An audit agent gives two different verdicts on the same file in two runs. How do you make the audit usable?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The disagreement is useful: it shows an unclear rule or a difficult case. Hiding it only makes the audit look stable.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Keep the first verdict, so that the result remains the same.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Keep the more severe verdict, so that no problem is missed.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Remove the file from the audit, since it can not be judged.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Judge twice separately, and send disagreements to a person.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-team-exception",
+      "prompt": "A team needs a tool that the rules forbid, and has found a way around them. What does the governance lack?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "People go around rules that offer no legitimate path. An exception that is recorded and expires is safer than a hidden one.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A stronger technical control, so that no way around is possible.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A list of the persons who have not respected the current rules.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An exception process, with an owner, a reason and an end date.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A new rule for each of the tools that the teams could request.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-blocking-rules-rollout",
+      "prompt": "New blocking rules are ready for 800 developers. One wrong rule could stop everyone. How do you deploy them?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Observation shows what would have been blocked, before anyone is affected. Prepare a quick way to withdraw a rule for all.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Everywhere at once, so that all the teams have the same rules.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Observe without blocking, then a pilot group, then in waves.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "On new workstations only, until the old ones are all replaced.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "On request, so that each team chooses the date that suits it.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-expensive-audit",
+      "prompt": "A repository audit starts 40 agents. The findings are good, but it is too expensive to run on each commit. What do you decide?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Match the depth to the risk and the frequency. The light check gives quick feedback, and the full audit finds what spans several files.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A light check on changed files, and the full audit each week.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The full audit on each commit, with a cheaper model for all.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The full audit once a year, just before the external review.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A random choice of ten agents among the 40 for each commit.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-platform-governance-assistant-reversibility",
+      "prompt": "The platform depends on one assistant vendor, and management asks for reversibility. What is the most useful preparation?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "What is hard to rebuild is your own knowledge and the proof of quality. With these, changing assistant is a project, not a new start.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Licences for a second assistant, bought for all the developers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "An internal assistant, that is developed as a replacement product.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A clause in the contract, that freezes the price for five years.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Rules, knowledge and evaluations in open formats that you own.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

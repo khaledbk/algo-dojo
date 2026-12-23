@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-context-reliability",
+  "topic": "Claude Architect",
+  "moduleLabel": "Claude: Context and Reliability",
+  "description": "Long conversations, escalation, error propagation, human review and provenance. Covers domain 5 of the Claude Certified Architect exam guide.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-context-reliability-exact-commitment",
+      "prompt": "An agent summarises old messages. \"We will call you before 14 March\" has become \"the customer expects a quick call\". What prevents this?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Summaries drop dates, amounts and commitments first. Extract them into a structured block that is included in every request.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A larger context window, so that the summary happens later.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A summary written by a more capable model than the agent.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A block of exact facts, kept outside the summarised history.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A request to the customer to repeat all the important details later.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-asks-for-person",
+      "prompt": "A customer writes: \"I want to speak to a person.\" The problem looks simple to solve. What should the agent do?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "An explicit request for a person is honoured at once. Offering a solution first is for a customer who is frustrated but has not asked.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Solve the problem first, then offer to transfer the case.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Transfer now, with a summary of the case for the adviser.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Ask why, since most of the customers change their mind.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Measure the anger in the message, then decide on the basis of it.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-four-customers",
+      "prompt": "A search for \"Marie Martin\" returns four customers. What should the agent do?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A guess can expose or change the wrong account, and reading out addresses discloses personal data. One question resolves the doubt.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask for another identifier, such as the contract number.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Choose the customer who had the most recent activity.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Choose the first result, and correct the account later if necessary.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Read out the four addresses, and let the caller choose.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-angry-tone",
+      "prompt": "True or false: an angry tone is a reliable sign that a case is too complex for the agent.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. A furious customer can have a simple problem, and a polite one a complex case. Use explicit criteria: a request, a policy gap, no progress.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-sixty-fields",
+      "prompt": "Each order lookup returns 60 fields, of which five are useful. After ten lookups, the answers become worse. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Tool results accumulate and dilute what matters. Trimming them in code is cheap and sure, while ignored fields are still paid and read.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask the model to ignore the fields that it does not find useful.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Start a new conversation with the customer after five lookups.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Keep only the useful fields before the result enters the context.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Move to a model that has a context window five times as large.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-ninety-seven-percent",
+      "prompt": "An extraction is 97% correct overall. Management wants to remove the human review. What do you check first?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "An average can hide 60% on a rare but important document. Reduce the review segment by segment, where the evidence supports it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The accuracy on the same documents, with a second run.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The accuracy for each document type and for each field.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The opinion of the people who perform the review today.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The average confidence that the model gives to its results.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-two-figures",
+      "prompt": "Two credible sources give 12% and 18% for the same market. What should the synthesis agent do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The reader needs to know that the figure is disputed. The dates matter too: two years apart, both figures may be correct.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Report both, with source and date, and point out the conflict.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Report 15%, which is the average of the two credible sources.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Report the most recent figure, and not mention the other one.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Remove the subject from the report, since no figure for it is certain.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-notes-in-file",
+      "prompt": "True or false: during a long exploration, key findings written to a file remain available to an agent after its context has been compacted.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. The file is outside the context, so the agent can read it again. It also helps a new session or another agent to continue the work.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-middle-reports",
+      "prompt": "An analysis of 25 reports given in one request misses findings from reports 10 to 15. What is the best first correction?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Models use the beginning and the end of long inputs better than the middle. Structure and position reduce this effect.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The same request, with an instruction to read everything well.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The same 25 reports, in alphabetical order and without titles.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Key findings at the top, then each report under a clear heading.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A higher output limit, so that the analysis can be much longer.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-three-hour-run",
+      "prompt": "A multi-agent run stops after 2 hours 30 minutes, and everything begins again from zero. How do you design the recovery?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Durable state outside the context makes a restart cheap. The coordinator reads the manifest and passes the finished work to the agents.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The run is started twice in parallel, so that one of them completes.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Agents save their state to files, and a manifest lists what to resume.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The coordinator keeps all the results in its context until the end.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The run is divided into three, with a person who starts each part.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-threshold-choice",
+      "prompt": "The model gives a confidence score for each field. The team wants to skip the review above 0.9. What do you require?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A raw score is not a probability of being right until it has been compared with known answers. Samples then detect new kinds of error.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A threshold set on labelled data, and regular samples above it.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A threshold of 0.95, which is stricter and therefore sufficient.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A second score by the same model, and an average of the two scores.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A threshold that lets 80% of the documents pass without a review.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-context-reliability-silent-gap",
+      "prompt": "A source was unavailable during a research run. The report was published without a word about it. What do you change?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The reader must be able to judge the coverage. Failing the entire run wastes the valid work, and logs do not reach the reader.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The run fails completely, as soon as one of the sources is missing.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The writer replaces the missing source with its general knowledge.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The logs record the failure, for the team that operates the system.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The report states which subjects lack sources, and for what reason.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}
