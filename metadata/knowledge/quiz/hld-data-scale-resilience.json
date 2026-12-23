@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "hld-data-scale-resilience",
+  "topic": "System Design",
+  "moduleLabel": "High-Level Design: Data, Scale and Resilience",
+  "description": "Storage choice, replication, partitioning, multi-region, recovery objectives and failure domains in realistic systems.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "hld-data-scale-resilience-rpo-meaning",
+      "prompt": "A system has an RPO of 15 minutes. What does that mean?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "RPO is about data loss; RTO is about time to restore service. They are set separately and lead to different designs.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The service must be running again 15 minutes after an incident.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "At most 15 minutes of data may be lost after an incident.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A backup must complete in less than 15 minutes each time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An alert must reach the on-call engineer within 15 minutes.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-read-replica-use",
+      "prompt": "A catalogue has 95% reads, and its database CPU is saturated by queries. Which step is the most natural?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Replicas scale reads with little change. Sharding solves write or size limits, and more application servers would add load to the bottleneck.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Send reads that tolerate slight delay to read replicas.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Shard the database by product, to spread all of the writes.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Move the catalogue to a message queue, to absorb the peaks.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Add more application servers in front of the same database.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-object-storage",
+      "prompt": "Where should a platform normally store 20 million scanned contracts of 2 MB each?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Object storage is cheap and durable for large immutable files. Binary columns inflate backups and replication for no benefit.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In a relational table, as binary columns next to the metadata.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In a distributed cache, to guarantee the fastest downloads.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "On the local disk of the application server that received them.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "In object storage, with metadata in a database.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-backup-tested",
+      "prompt": "True or false: a backup that completes every night without error is enough proof that the system can be recovered.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Only a restore test proves recovery and measures the real RTO. Many teams discover missing data or keys during their first real restore.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-replication-lag",
+      "prompt": "Users update their profile, reload the page, and sometimes see the old value. Reads go to asynchronous replicas. What is the smallest suitable correction?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "This is read-your-own-writes consistency, needed only for the author. Fully synchronous replicas would slow every write and reduce availability.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Make all of the replicas synchronous, for each table and each user.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Read from the primary for a short time after a user writes.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Remove the replicas and serve every read from the primary server.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Ask users to wait for some seconds before they reload the page.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-shard-key-tenant",
+      "prompt": "A B2B platform shards by tenant ID. One customer now produces 40% of the traffic and overloads its shard. What do you do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The imbalance comes from one tenant, so rehashing whole tenants only moves the hot spot. A date key would send all new writes to one shard.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Give the large tenant its own shard, or split it by a second key.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Rehash all tenants on the same key, so the load becomes even.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Switch the shard key to the creation date, for all of the tenants.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Add a read replica to each shard, including the ones that are idle.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-storage-choice",
+      "prompt": "An insurer needs exact balances, joins across policies, and about 300 writes per second. A developer proposes a wide-column store \"for scale\". What is your position?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Three hundred writes per second is comfortable for a relational server. The proposal gives up joins and transactions to solve a problem that is absent.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Use the wide-column store, since migration later is not possible.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Use both and write to each one, to compare them in production.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Use a document store, because policies are documents by nature.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Use a relational database; the load is modest and integrity matters.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-failure-domain",
+      "prompt": "A service runs six replicas, all in one availability zone. Its database is replicated across three zones. What happens when the zone fails?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Redundancy only helps across independent failure domains. Six copies in one zone protect against a server failure, not a zone failure.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Nothing: six replicas are enough to absorb the loss of a zone.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The data is lost, because the service replicas are in one zone.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The service stops, although its data remains available elsewhere.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The service slows down, but it continues on half of the replicas.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-cache-as-source",
+      "prompt": "True or false: a cache that holds the only copy of user sessions is in fact a primary store, and must be designed as one.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. A cache can be rebuilt only if another source exists. As the only copy, it needs persistence, replication or an explicitly accepted loss.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-multi-region-writes",
+      "prompt": "A booking system goes active-active in Paris and Frankfurt. The same room can be booked in both regions at once. Which design is the safest?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "One owner per hotel makes conflicts impossible and keeps most traffic local. Last-write-wins silently cancels a confirmed booking.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Assign each hotel a home region that decides all its bookings.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Accept both writes, and keep the one with the latest server timestamp.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Take a lock in the local region, before each booking is confirmed.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Replicate more often, so that conflicts become unlikely in practice.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-ransomware-recovery",
+      "prompt": "Your platform replicates in real time to a second region. The CISO asks how you would recover from ransomware that encrypts the database. What is missing?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Replication copies corruption as faithfully as valid data. Only an isolated history from before the attack allows recovery.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A third region with the same replication, so that one copy stays clean.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Synchronous replication, so the second region never lags behind at all.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A faster failover, so that the users do not notice the encrypted data.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Immutable, isolated backups, with restores to a chosen point in time.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "hld-data-scale-resilience-migration-zero-downtime",
+      "prompt": "You must move a 4 TB orders database to a new engine. The business accepts five minutes of interruption. Which plan is the most credible?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Change streaming shrinks the final cutover to minutes, and comparison gives evidence. A 4 TB export and import does not fit in the window.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Stop writes, export everything, import it, and reopen when it is done.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Write to both from the application, then remove the old one next month.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Bulk copy, stream changes, compare both, then switch with a way back.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Migrate table by table, with joins across both engines in the meantime.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

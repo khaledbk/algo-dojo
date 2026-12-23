@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "ai-production-tradeoffs",
+  "topic": "AI",
+  "moduleLabel": "AI Production Trade-offs",
+  "description": "Open-answer decisions on cost, quality, latency, hosting and incidents once an AI feature is live.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "ai-production-tradeoffs-demo-to-production",
+      "prompt": "A demo of a document assistant impressed management, and they want it live in two weeks. Explain what separates a demo from a production service, and what you would propose for those two weeks.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "A demo works on chosen questions. Production needs an evaluation set with real questions, access control, monitoring and traces, cost limits, handling of vendor errors, a way to report wrong answers, and an owner. In two weeks I would propose a pilot with about 20 volunteers on one non-sensitive document set, with visible citations and a feedback button, clearly labelled as a pilot. I collect real questions to build the evaluation set, and agree now on the quality threshold that decides a wider release.",
+      "gradingRubric": [
+        "Mentions evaluation on real questions, not chosen examples.",
+        "Mentions access control, monitoring, cost limits or error handling.",
+        "Proposes a limited pilot with few users or a restricted document set.",
+        "Defines a quality threshold or feedback to decide the wider release."
+      ]
+    },
+    {
+      "id": "ai-production-tradeoffs-halve-cost",
+      "prompt": "An AI feature costs 40,000 euros per month. You must cut this by half without failing the evaluation gate. Describe your approach in order, and how you prove that quality is unchanged.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "First I measure: cost by use case, model, input and output, to find where the money goes. Then I act from the safest to the riskiest. One: remove waste, such as repeated calls, retries, unused context and too many retrieved passages. Two: place stable content first to benefit from prompt caching, and use batch processing for work that is not urgent. Three: route simple requests to a smaller model. Four: shorten outputs. After each change I run the evaluation set, with results per category, and compare with the current version; then I expose a small part of the traffic and watch user signals. I change one thing at a time so that each saving and each regression has a cause. I stop when the target is met and report the remaining options with their risk.",
+      "gradingRubric": [
+        "Measures cost by use case, model or tokens before acting.",
+        "Reduces waste with caching, batch or shorter context.",
+        "Routes simple requests to a smaller model.",
+        "Proves quality with the evaluation set per category and a progressive rollout."
+      ]
+    },
+    {
+      "id": "ai-production-tradeoffs-hosted-vs-self",
+      "prompt": "A hospital group hesitates between a hosted model API in the EU and an open model on its own servers, for summarising medical letters. Compare the options on data, quality, cost and skills, and give a recommendation with the condition that would change it.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Hosted in the EU: best quality quickly, no GPU operation, cost follows usage; but it needs a processing agreement, a certified health data hosting chain where the law requires it, no training on the data, and trust in the vendor. Self-hosted: full control of data and versions, stable behaviour, predictable cost at high volume; but it needs GPU capacity, on-call skills, security updates, and own evaluation. I would test both on the same de-identified and labelled letters with doctors as judges. Recommendation: hosted, if the certified hosting and contract conditions are met, because the group has no GPU operations team and volume is moderate. The condition that changes it: the legal or security review refuses the vendor, or volume keeps GPUs busy most of the day. In both cases I keep an own interface and evaluation set, so the decision stays reversible.",
+      "gradingRubric": [
+        "Compares data control and contractual or certified hosting requirements.",
+        "Compares operational skills and GPU capacity needed.",
+        "Compares cost relative to volume or usage.",
+        "Gives a recommendation with a condition that would change it."
+      ]
+    },
+    {
+      "id": "ai-production-tradeoffs-silent-regression",
+      "prompt": "Three weeks after launch, user satisfaction with an assistant drops by 15%. No release was made. Explain how you investigate, the possible causes in order of likelihood, and which controls you add afterwards.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I first confirm the signal: same user population, same measure, which segments and from which date. Then I replay the evaluation set and compare with launch results. Possible causes: the documents or the index changed, for example a failed ingestion or many new documents that disturb retrieval; users or questions changed, with new departments or topics; the vendor updated a model behind an alias; a dependency is slower, so users leave; or the metric itself changed. Traces with model version, prompt version and retrieved passages let me compare good and bad periods. I separate retrieval quality from answer quality. Afterwards I add: pinned model versions, evaluation every night on production configuration, alerts on retrieval scores, refusal rate, latency and index freshness, sampling of real conversations for human review, and new failed questions added to the evaluation set.",
+      "gradingRubric": [
+        "Confirms the signal by date, segment or population before searching for causes.",
+        "Considers changes in documents or index, questions, and model version.",
+        "Uses traces and separates retrieval from generation quality.",
+        "Replays the evaluation set and compares with launch results.",
+        "Adds controls such as pinned versions, scheduled evaluation and alerts."
+      ]
+    },
+    {
+      "id": "ai-production-tradeoffs-incident-wrong-advice",
+      "prompt": "Your customer assistant told several clients that a fee would be refunded, which is false. The press may hear of it. Describe your actions in the first hours, the architectural weaknesses to look for, and the changes you would defend to the executive committee.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "First hours: limit the harm by disabling the topic or switching to a person, keep the service for safe topics, preserve traces, and find all affected conversations by searching for the promise. Inform legal, customer service and communication, and prepare a correct message; the decision to honour the promise is for the business. Weaknesses to look for: answers on fees generated from memory and not from an approved source, outdated tariff documents, no abstention, no test for commitments, and no monitoring of sensitive topics. Changes: for fees and rights, show approved text or a value from the system of record and do not generate it; block sentences that commit the company; add high-risk cases to the evaluation gate; review a daily sample; keep an emergency switch by topic. I present the residual risk honestly: errors cannot be brought to zero, so the design limits which topics can have consequences. I avoid blaming the model or a person, and give dates and owners.",
+      "gradingRubric": [
+        "Contains the incident by disabling the topic or handing over to a person.",
+        "Identifies affected customers using traces and involves legal or communication.",
+        "Finds weaknesses such as answers on fees without an approved source.",
+        "Proposes deterministic or approved content for sensitive topics.",
+        "States the residual risk to the executive committee, with owners or dates."
+      ]
+    }
+  ]
+}

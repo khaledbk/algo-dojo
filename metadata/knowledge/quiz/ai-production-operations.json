@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "ai-production-operations",
+  "topic": "AI",
+  "moduleLabel": "AI in Production: Cost, Latency and Control",
+  "description": "Running AI features: token cost, latency, caching, fallbacks, tracing, release gates, and hosted versus self-hosted models.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "ai-production-operations-token-cost-driver",
+      "prompt": "A chat feature resends the full conversation at each turn. What happens to its input cost as the conversation grows?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Without caching or summarising, the whole history is input at every turn. Long conversations often dominate the bill.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Each turn costs more, since earlier messages are paid again.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Each turn costs the same, since only the new message is paid.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Each turn costs less, since the model remembers the exchange.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Cost depends on the number of users, and not on the length.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-streaming",
+      "prompt": "A report takes 12 seconds to generate, and users believe that the application is blocked. What is the cheapest improvement?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Streaming does not reduce total time but shows progress within a second. Start there before paying for speed.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Fine-tune a model on past reports.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Buy dedicated capacity for this page.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Generate every possible report at night.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Stream the text as it is generated.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-trace-content",
+      "prompt": "A user reports a wrong answer from yesterday. Which trace is the most useful to investigate?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "You need to replay what the model saw. Such traces can hold personal data, so apply access control and a retention period.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The CPU and memory consumption of the server at that same time.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The total number of tokens that were consumed during that day.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Input, retrieved passages, prompt and model version, and output.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The HTTP status and the duration of the request, and no content.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-prompt-as-code",
+      "prompt": "True or false: a prompt change can go directly to production without tests because no application code is modified.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. A prompt changes behaviour as much as code does. Version it, run the evaluation set, and keep a way to roll back.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-model-routing",
+      "prompt": "80% of support requests are simple, and all go to the most expensive model. Quality is good but cost must fall by half. What do you try first?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Routing targets the volume where the large model adds no value, and evaluation shows whether that is true. Self-hosting is a larger, slower decision.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Send simple requests to a smaller model, and check both by evaluation.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Reduce the maximum output to 50 tokens for all of the requests.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Host an open model on your own servers before the next invoice.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Ask the users to write shorter questions, in order to save tokens.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-prompt-cache-order",
+      "prompt": "Your prompt holds the user question first, then 6,000 tokens of fixed instructions. Vendor prompt caching gives no saving. Why?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Prompt caching generally reuses an identical prefix. Put stable content first and variable content last.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Fixed instructions are too long to be stored in a prompt cache.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Caching only applies to the output tokens, never to the input.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The cache must be trained first, on several thousand questions.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The variable part comes first, so the prefix is never the same.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-semantic-cache-risk",
+      "prompt": "A team caches answers for similar questions. \"Can I cancel within 14 days?\" and \"Can I cancel after 14 days?\" get the same answer. What do you conclude?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The sentences are close in meaning space but opposite in effect. For legal or personal answers, exact-match caching or none is safer.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The embedding model is broken, and must be trained on contracts.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The cache is too small, and must keep more of the past questions.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Similarity is not equivalence; restrict it to safe, tested cases.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The answers are too long, and must be shortened before caching.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-fallback-model",
+      "prompt": "Your main model vendor is down. The fallback model produces a different JSON structure, and the application fails. What was missing?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A fallback that is never exercised is a hope. Run it regularly against the same contract, with adapted prompts.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A longer timeout, in order to wait for the main vendor to come back.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Regular tests of the fallback, with the same schema and evaluation.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A third vendor, because two are never enough for high availability.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A message to users, asking them to repeat the request after the outage.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-p95-output-length",
+      "prompt": "True or false: for most LLM calls, limiting the length of the output also reduces the response time.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Output is produced token by token, so shorter answers finish sooner. Ask for concise formats instead of only cutting text at a hard limit.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-self-host-decision",
+      "prompt": "A bank asks whether to host an open model to \"save money\". Traffic is 2,000 requests per day in office hours. What is your advice?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "At low, uneven traffic, reserved GPUs and staff cost more than usage pricing. Confidentiality, control or offline needs can still justify hosting.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Yes: open models have no licence price, so the savings are immediate.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Yes: at any volume, hosting costs less than paying for each token.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "No: a bank has no right to run a language model on its own servers.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Not for cost: the GPUs would be idle; decide on data or control needs.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-eval-gate-tradeoff",
+      "prompt": "A new prompt raises average quality from 82% to 88%, but accuracy on \"contract termination\" falls from 95% to 71%. Release is tomorrow. What do you decide?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Averages hide a regression in a high-risk segment. Gates need thresholds per critical category, not only one overall score.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Release it, because the average is the metric that was agreed on.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Release it, and collect complaints to measure the real effect.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Block it, or keep the old prompt for terminations, then fix it.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Block it, and remove terminations from the set, as they are rare.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-production-operations-token-budget-abuse",
+      "prompt": "A public assistant costs ten times more this week. A few accounts send very long texts, and an agent loops on tool errors. Which set of measures is right?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Both causes are unbounded consumption, so set bounds per user, per request and per run. A cheaper model lowers the price of the same defect.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A cheaper model for all users, until the consumption is normal again.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Quotas per user, input limits, a maximum of steps, and cost alerts.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A higher monthly budget, so the service stays open until the review.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A captcha on each message, so that only real people can ask questions.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

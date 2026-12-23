@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "c4-review-and-practice",
+  "topic": "C4 Model",
+  "moduleLabel": "C4: Review and Practice",
+  "description": "Reviewing real diagrams, dynamic and deployment views, messaging, diagrams as code, and keeping models trustworthy.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "c4-review-and-practice-missing-legend",
+      "prompt": "A diagram uses blue, grey and dashed boxes, and two readers interpret them differently. What is the simplest fix?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "C4 does not prescribe a notation, so every diagram needs its own key. UML is allowed but is not required.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Remove the text, so that the readers focus on the shapes.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Print it larger, so that the styles are easier to compare.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Add a key that explains each colour, shape and line style.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Switch to UML, because it is the notation C4 recommends.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-deployment-view",
+      "prompt": "Which view shows that the API runs as three replicas across two availability zones?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Instances, nodes and zones are deployment facts. The API remains one container on the Container diagram, however many replicas run.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A System Context diagram with an additional boundary.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A deployment diagram for the production environment.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A Component diagram of the API with three instances.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A System Landscape diagram of the whole organisation.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-dynamic-view",
+      "prompt": "You must explain the order of calls when a customer files a claim across four containers. Which view helps most?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Static diagrams show that a relationship exists, not when it is used. A dynamic diagram covers one scenario and its order.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A dynamic diagram with numbered interactions for that scenario.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A static Container diagram with longer and clearer names on each arrow.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A deployment diagram showing where each container is hosted.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A Code diagram listing each class involved in the operation.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-landscape-view",
+      "prompt": "True or false: a System Landscape diagram shows several software systems and their users without focusing on one system.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. It is a Context-style view without a single system in scope, useful to enterprise architects who need the portfolio picture.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-queue-modelling",
+      "prompt": "Nine services exchange events through Kafka. The Container diagram shows one \"Kafka\" box with 18 arrows, and nobody can tell who consumes what. What is the best improvement?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "One broker box hides the real coupling between producers and consumers. Modelling topics makes each data flow, and its owner, visible.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Hide Kafka and connect every service directly to all of the others.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Make the Kafka box larger and move it to the diagram centre.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Show the individual topics, with their producers and consumers.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Replace the 18 arrows with one arrow marked \"async events\".",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-diagrams-as-code",
+      "prompt": "Three teams keep separate drawings of the same system, and the names no longer match. Why would a model-based tool such as Structurizr help?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A single model with many views removes naming conflicts by construction. It does not check whether the model matches reality.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It discovers the architecture from network traffic, with no input.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Elements are defined once, and several views reuse the same definition.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It guarantees that the design is correct before any of the code is written.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It stops teams from creating more than four diagrams per system.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-current-vs-target",
+      "prompt": "A steering committee approved a budget from a diagram that mixed existing systems with planned ones. How should you prevent this mistake?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Decision-makers read diagrams without the author present. Titles and dates remove the ambiguity; spoken explanations are lost.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Separate current and target views, each with a title and a date.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Show the target only, because the current state is known to all.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Show the current only, because the target could change at any time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Keep one view, and explain the difference verbally in each meeting.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-review-first-question",
+      "prompt": "You review a Container diagram for a customer portal. Every box is named, but none has a description or technology. What do you ask for first?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A name alone cannot be reviewed. Responsibility exposes overlaps, and technology exposes operational and skill risks.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The number of lines of code that each container includes.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The names of the developers who created each container.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The colour palette that corporate communication approved.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The responsibility and the technology of each container.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-too-many-boxes",
+      "prompt": "True or false: if a Container diagram has 40 elements, making the font smaller is a reasonable way to keep everything on one page.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. Forty elements signal several concerns in one view. Split by business area, team or scenario so that each diagram answers one question.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-arc42-c4",
+      "prompt": "A client requires arc42 documentation and your team already maintains C4 diagrams. The deadline is close. What is the most efficient approach?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "C4 fits the context, building block, runtime and deployment sections. arc42 also asks for goals, decisions, quality and risks, which diagrams do not provide.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Replace C4 with arc42, because the two approaches exclude each other.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Embed the C4 views in the matching arc42 sections, then fill the gaps.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Deliver the C4 diagrams alone, because they cover all arc42 sections.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Rewrite each C4 diagram in UML, because arc42 accepts nothing else.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-trust-boundary-review",
+      "prompt": "A security officer must review an AI assistant that sends customer text to an external model. The Container diagram is correct but does not help. What do you add?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The review question is which data crosses which boundary. An overlay on the existing view answers it without inventing a new notation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Trust boundaries and data classes on the flows leaving the system.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The class structure of the client that calls the external model.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The training parameters published by the vendor of the model.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The exact number of replicas for each of the internal containers.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-review-and-practice-model-governance",
+      "prompt": "An organisation of 60 teams wants C4 everywhere. Central architects propose approving each diagram. What is a better operating model?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Central approval becomes a queue, and a drawing team lacks context. Conventions plus checks keep models comparable while ownership stays local.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Central approval of each diagram, with a two-week service level.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "No rules at all, since every team knows its own system the best.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "One central team that draws all of the diagrams for the 60 teams.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Shared conventions and automated checks, with teams owning their models.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

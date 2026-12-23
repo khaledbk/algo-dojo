@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "architecture-decisions",
+  "topic": "Enterprise Architecture",
+  "moduleLabel": "Architecture Decisions and Governance",
+  "description": "Decision records, quality scenarios, trade-off reviews, fitness functions, build versus buy, and governance that scales.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "architecture-decisions-adr-content",
+      "prompt": "What must an architecture decision record contain to be useful two years later?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The reasons let a future team judge if the context has changed. A bare choice is followed blindly or reversed blindly.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The complete source code that was written after the decision.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The minutes of each meeting, with the names of participants.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The context, the decision, the alternatives and the consequences.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The final choice alone, since the reasons are no longer useful.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-adr-change",
+      "prompt": "An accepted decision record is no longer valid, as the context has changed. What do you do?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Keeping both preserves the history of the reasoning. Editing the old record hides that a different decision was ever valid.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Edit the old record, so that it shows the new decision.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Write a new record that replaces it, and link the two.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Delete the old record, so that nobody will follow it.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Keep the old record, and tell the team during a meeting.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-fitness-function",
+      "prompt": "Which of these is an architecture fitness function?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A fitness function checks an architectural property objectively and repeatedly. Intentions and surveys do not stop a violation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "An automated test that fails if the domain imports the database layer.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A yearly questionnaire on how satisfied developers are with the design.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A slide that presents the target architecture to all of the new hires.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A backlog item asking the team to reduce coupling in the next quarter.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-decision-every",
+      "prompt": "True or false: every technical choice, including the name of a variable, deserves an architecture decision record.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Record decisions that are costly to change, that affect several teams, or that people will question. Too many records hide the important ones.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-quality-scenario",
+      "prompt": "A sponsor demands a \"scalable and secure\" system. In a trade-off review, what do you turn these words into?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "\"Load triples in 10 minutes, and 95% of orders stay under one second\" can be tested and ranked. The bare words support any design.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A list of products that are known for their scalability and security.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A score from 1 to 5 for each word, given by the architects present.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Scenarios with a stimulus, a context and a measurable response.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A clause in the contract that repeats the two words for the supplier.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-build-vs-buy",
+      "prompt": "A retailer wants to build its own identity platform, because \"no product fits exactly\". It is not a differentiator. What is your recommendation?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Identity is critical, standardised and not a source of advantage. Building it means owning its security and evolution for years.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Build it, because the exact fit justifies the cost over the long term.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Buy or adopt a standard product, and adapt the process where needed.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Build it, but with a junior team, in order to reduce the initial budget.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Buy one product per department, so that each need is matched perfectly.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-decision-rights",
+      "prompt": "Every API change waits for a monthly architecture board. Teams lose weeks, and the board rejects almost nothing. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A board that rejects nothing adds delay without control. Rules plus automated checks cover ordinary cases, and experts focus on risk.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Let teams decide within clear rules, and review only risky cases.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Hold the board every week, with the same scope and the same rules.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Require longer documents, so that the board can decide more quickly.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Remove the board, along with all of the rules that apply to the APIs.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-sunk-cost",
+      "prompt": "A programme spent 4 million euros on a platform that fails its load tests. The sponsor wants to continue \"because of what we have invested\". What do you present?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Money already spent is the same in every option, so it cannot separate them. A failed test may be fixable, which is why options are compared.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The history of the errors, and the people who are responsible for them.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A plan to continue, because stopping would waste the four million euros.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A new platform by default, as a failed load test cannot be corrected.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Remaining cost, value and risk of each option from today onwards.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-reversible-speed",
+      "prompt": "True or false: a decision that is cheap to reverse deserves less analysis than one that is very expensive to reverse.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Match the effort to the cost of being wrong. Decide reversible matters quickly, and keep the deep analysis for commitments that are hard to undo.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-tradeoff-conflict",
+      "prompt": "Security wants every call between services encrypted and authorised. The trading team shows this adds 3 ms to a path limited to 5 ms. Both have valid evidence. What do you do?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The conflict concerns one path, not a principle. Isolation can meet both needs, and a named risk owner accepts what remains.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Apply the security rule everywhere, since security always has priority.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Study that path alone: co-locate or isolate it, and record the risk.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Exempt the trading platform, since it produces most of the revenue.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Escalate to the CIO at once, without any proposal, to remain neutral.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-vendor-lock-in",
+      "prompt": "A cloud vendor offers a proprietary workflow service that saves six months. The CTO fears lock-in and wants everything portable. How do you frame the decision?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Lock-in is a cost to estimate, not a taboo. A universal abstraction is paid for now, and often loses the features that gave the saving.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Compare the exit cost with the cost of delay and of portability.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Refuse it, because proprietary services must never be used in a design.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Accept it, because in practice companies never change cloud vendor.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Build an abstraction over all cloud services, before using any of them.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "architecture-decisions-architecture-metrics",
+      "prompt": "The executive committee asks what the architecture team contributes. Which evidence is the most convincing?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Outcomes link decisions to results the committee cares about. Documents, certificates and refusals measure activity.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The number of diagrams, standards and review meetings of the year.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The percentage of architects who hold a recognised certification.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The number of projects that the architecture board has refused.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Shorter lead times, fewer incidents and lower costs after decisions.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

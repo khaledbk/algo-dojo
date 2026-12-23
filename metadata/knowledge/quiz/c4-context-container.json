@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "c4-context-container",
+  "topic": "C4 Model",
+  "moduleLabel": "C4: System Context and Container",
+  "description": "C4 levels 1 and 2: people, scope, system boundaries, deployable units, and what each audience needs to see.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "c4-context-container-context-audience",
+      "prompt": "You have one slide to show a bank's business sponsors who uses a new lending platform and which systems it touches. Which C4 diagram fits?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "System Context hides technology and shows scope, people and dependencies. A Container diagram answers how the system is built, which sponsors did not ask.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "System Context: the platform as one box, with its users and neighbouring systems.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Container: the web app, API and database, with the protocols between them.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Component: the modules inside the lending API and their responsibilities.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Deployment: the cloud regions, clusters and nodes that host the platform.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-container-meaning",
+      "prompt": "In the C4 model, what is a container?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A C4 container is a runtime unit such as a web app, API, mobile app, database or bucket. It may run in Docker, but the term is unrelated to Docker.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A Docker image that is published to the registry of the organisation.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A folder of related classes that share one namespace in the codebase.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A group of business capabilities owned by one department or team.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An application or data store that must be running for the system to work.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-spa-is-container",
+      "prompt": "A React single-page app runs in the browser and calls a Java API. How do they appear on a Container diagram?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The browser code and the server code execute in different processes and talk over the network, so they are two containers. Team ownership does not merge them.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "As one container, because the same team builds and releases them.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "As two components, because both belong to one software system.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "As two containers, because they run in separate processes.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "As one person and one container, because the browser is the user.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-external-system-detail",
+      "prompt": "True or false: if your platform calls an external payment provider, the provider's internal services belong on your Container diagram.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. The provider stays a single external software system. You neither own nor control its internals, and drawing them adds noise that will silently become wrong.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-managed-database",
+      "prompt": "Your system stores orders in a managed cloud PostgreSQL. Your team owns the schema; the cloud vendor runs the servers. Where does the database go on the Container diagram?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Ownership of the schema and data makes it part of your system. Who patches the servers is a hosting fact and belongs on a deployment diagram.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Inside your system boundary, as a container your team is responsible for.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Outside the boundary, as an external system run by the cloud vendor.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Nowhere: managed services appear only on the deployment diagram.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Inside the API container, as a component that provides persistence.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-microservice-ownership",
+      "prompt": "Twelve microservices, each with its own database, are now owned by five independent teams. The single Container diagram has become unreadable. What is the best restructuring?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "When separate teams own services, treating them as software systems matches reality and splits the diagrams. Deleting databases hides the coupling reviewers need to see.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Keep one Container diagram and remove all databases to save space.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Move every service to a Component diagram of one platform container.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Keep one diagram and replace the labels with numbered references.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Promote each team's services to software systems, each with its own diagrams.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-relationship-label",
+      "prompt": "A reviewer says the arrow \"uses\" between the Claims API and the Policy Service is not useful. Which label is the best replacement?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A good label states intent, in one direction, plus the protocol. The method signature is code-level detail and the other two could describe any arrow.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Bidirectional synchronous communication channel between services",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Sends and receives data as required by the business process",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Checks policy cover before accepting a claim [JSON/HTTPS]",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "PolicyClient.getPolicyById(policyId, asOfDate, includeHistory)",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-scope-boundary",
+      "prompt": "Your team replaces the pricing engine inside a 15-year-old ERP that another team runs. What should the System Context diagram put in the centre?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The centre is the system in scope: what you are changing and accountable for. Centring the ERP hides the interface that carries most of the project risk.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The ERP, with the pricing engine described only in its caption text.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The new pricing engine, with the ERP shown as a neighbouring system.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The whole company, with every application that exchanges any data.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The team, with arrows to each system that the team has worked on.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-context-technology",
+      "prompt": "True or false: a System Context diagram should leave out frameworks and databases, even when the readers want to judge the technical quality.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Technology choices start at the Container level. Give technical evaluators a separate Container diagram, and keep the Context view about scope and dependencies.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-mixed-levels",
+      "prompt": "A Container diagram shows an API, a PostgreSQL database, a \"PricingRules\" class and a Kubernetes node. It will onboard a new delivery team. What is the most important correction?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The class is Code level and the node is deployment. Mixing levels forces readers to guess what a box means, which is the main failure C4 tries to prevent.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Remove the database; data stores belong on the Component diagram.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Add the remaining classes, so the level of detail is consistent.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Rename the API to its Docker image, since containers are images.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Remove the class and the node; they belong to other views.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-shared-database-visible",
+      "prompt": "While drawing the Container level you find two software systems, owned by different teams, writing to the same tables. The project lead asks you to draw one database per system \"to keep it clean\". What do you do?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A current-state diagram must show real coupling, because it drives migration cost and release risk. The target state deserves its own, clearly labelled diagram.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Draw two databases, since that is the target state everyone agreed on.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Remove the database from both diagrams until the ownership is settled.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Draw one shared database with both writers, and record it as a risk.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Draw one database per system and mention the sharing in a code comment.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "c4-context-container-ai-platform-boundary",
+      "prompt": "A claims assistant uses a hosted LLM API, a vector index your team fills, and a prompt library packaged in the backend. Which Container view is correct?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The hosted model is another organisation's system. The index is a data store you own. A library has no runtime of its own, so it is at most a component of the backend.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "All three as containers, because each one is essential to the assistant.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "LLM external; index a container; prompt library inside the backend.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "LLM and index external, because neither one contains your own code.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Only the backend, because AI parts belong on the Component diagram.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

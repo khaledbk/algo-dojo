@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "enterprise-architecture-cases",
+  "topic": "Enterprise Architecture",
+  "moduleLabel": "Enterprise Architecture Cases",
+  "description": "Portfolio, roadmap and governance problems at company scale, as discussed with a CIO or an architecture board.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "enterprise-architecture-cases-capability-map-value",
+      "prompt": "Your CIO asks why the architecture team wants to spend three weeks on a business capability map. Explain what it is, two decisions it helps with, and how you would keep the effort small.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "A capability map shows what the company must be able to do, independent of departments and applications. It helps decide where to invest, by comparing the importance and the maturity of each capability, and where to remove duplicates, by linking applications to capabilities. To keep it small, I start from an industry reference model, limit it to two levels and about 50 capabilities, validate it with business managers in short workshops, and detail only the area linked to a current decision.",
+      "gradingRubric": [
+        "Defines capabilities as what the company does, independent of applications or departments.",
+        "Links it to where the company should invest first.",
+        "Links it to finding duplicate applications or gaps.",
+        "Limits the effort with a reference model, few levels or a restricted area."
+      ]
+    },
+    {
+      "id": "enterprise-architecture-cases-rationalise-portfolio",
+      "prompt": "After a merger, a group has 300 applications, with many duplicates. The board expects 20% savings on run costs in two years. Explain your method, the first 100 days, and the risks you would announce.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Method: build a minimal inventory with owner, capability, cost, users, technical condition and contract end date. Group by capability to see duplicates. Score business value and technical quality, and give each application a direction: tolerate, invest, migrate or eliminate. First 100 days: inventory of the 80 most expensive applications, which usually hold most of the cost; stop unused ones and extra licences for quick savings; decide principles for the target, and freeze new purchases in the areas with duplicates. Then plan migrations around contract renewals. Risks: savings appear only when the old system is really switched off, migration costs come first, data quality and hidden interfaces cause delays, and teams may defend their tool. I report confirmed savings, not planned ones.",
+      "gradingRubric": [
+        "Builds an inventory with owner, cost and capability.",
+        "Finds duplicates by capability, and scores value and technical quality.",
+        "Gives quick savings in the first 100 days, such as unused applications or licences.",
+        "Announces risks such as migration cost, hidden interfaces, resistance or late decommissioning."
+      ]
+    },
+    {
+      "id": "enterprise-architecture-cases-principles-that-work",
+      "prompt": "The company has 45 architecture principles that nobody applies. Explain why this happens, and how you would replace them with something that changes decisions.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "There are too many, they are generic, they have no owner and no consequence: \"systems must be flexible\" excludes nothing. I would keep between 8 and 10, each with a statement, a reason, an implication and an example of what it forbids. A good principle settles a real trade-off, for example \"buy for common capabilities, build only where we differentiate\". I would write them with teams from recent disputed decisions, check them automatically when possible, give an exception process with an expiry date, and use them explicitly in decision records. Each year I remove the ones that influenced no decision.",
+      "gradingRubric": [
+        "Explains that generic principles without consequence do not guide a choice.",
+        "Keeps a small set, for example between 8 and 10.",
+        "Gives each principle a reason, implications or what it forbids.",
+        "Connects principles to decisions, with automated checks or an exception process."
+      ]
+    },
+    {
+      "id": "enterprise-architecture-cases-target-roadmap",
+      "prompt": "A regional bank has a 25-year-old core system, nightly batches and 60 point-to-point interfaces. Management wants real-time services and AI use cases in three years. Present the target, the transition states, and what you would refuse to promise.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Drivers: real-time balance, faster products, data usable by AI, and operational resilience. Target: core reduced to accounting, business capabilities exposed as APIs, events for changes, a governed data platform, and a common platform for identity, observability and models. Transition one, year one: an integration layer in front of the core, change data capture to publish balances and movements, and replacement of the 15 most fragile interfaces; the first AI use case is internal and works on documents, so it does not depend on the core. Transition two, year two: move one capability, such as customer data or payments notifications, out of the core, and retire the related batches. Transition three: product configuration and more capabilities, depending on lessons. Each state runs in production and can last. I would refuse to promise a complete core replacement in three years, a fixed saving before the first migration, and customer-facing AI decisions before data quality and controls exist. Governance: quarterly review of the roadmap with cost, risk and interfaces removed.",
+      "gradingRubric": [
+        "Describes a target linked to business drivers.",
+        "Defines transition states that each run in production and bring value.",
+        "Decouples the core with an integration layer, APIs, events or change data capture.",
+        "Places AI use cases according to data quality and risk.",
+        "Says clearly what cannot be promised, such as full core replacement in three years."
+      ]
+    },
+    {
+      "id": "enterprise-architecture-cases-federated-governance",
+      "prompt": "You are the first enterprise architect in a group with 40 autonomous product teams. They see architecture as an obstacle. Design the governance for the first year: decision rights, forums, tools, and how you measure success.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I start by listening: meet teams, list their real pains and the recent incidents, and choose two problems to solve with them, for credibility. Decision rights: teams decide on what affects only them; decisions that affect several teams need an advice process with a written record; a small list stays central, such as identity, personal data, critical vendors and shared contracts. Forums: a community with one representative per domain, a short open review every two weeks to advise, and no approval queue. Tools: decision record template, a technology radar, reference implementations, and automated checks in the pipelines. Exceptions have an owner and an expiry. Measures: lead time of decisions, reuse of paved paths, incidents linked to integration, duplicate spending avoided, and team satisfaction. I review after six months and remove what is not used. The risk is to add process before trust, so each rule must answer a problem that teams recognise.",
+      "gradingRubric": [
+        "Starts by listening to teams and solving real problems to gain credibility.",
+        "Defines which decisions are local, shared by advice, or central.",
+        "Uses a community or an open review as an advice forum instead of an approval queue.",
+        "Supports teams with templates, reference implementations or automated checks.",
+        "Measures outcomes such as decision lead time, incidents, reuse or satisfaction."
+      ]
+    }
+  ]
+}

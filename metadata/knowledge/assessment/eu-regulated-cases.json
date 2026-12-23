@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "eu-regulated-cases",
+  "topic": "Enterprise Architecture",
+  "moduleLabel": "EU-Regulated Architecture Cases",
+  "description": "Designing with GDPR, the AI Act, DORA, NIS2 and data residency as constraints. Not legal advice: check the current texts.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "eu-regulated-cases-privacy-by-design",
+      "prompt": "A product team wants to send full customer conversations to an external LLM to produce summaries. Explain the questions you ask, and the measures you would build in before the first call to production.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "I ask for the purpose and legal basis, which personal data is included, whether any is sensitive, who the vendor and its subprocessors are, where data is processed, how long it is kept, and whether it is used for training. Measures: remove or mask identifiers that the summary does not need, sign a processing agreement, use an EU region, disable retention where possible, send through the gateway with logs limited to what is necessary, define a retention period for summaries, and inform customers. With the data protection officer I check whether an impact assessment is needed.",
+      "gradingRubric": [
+        "Asks about the purpose, legal basis or type of personal data.",
+        "Asks about the vendor: location, retention, subprocessors or training use.",
+        "Minimises the data or masks identifiers before sending it.",
+        "Involves the data protection officer or an impact assessment, and defines retention."
+      ]
+    },
+    {
+      "id": "eu-regulated-cases-chatbot-classification",
+      "prompt": "An energy supplier plans three AI features: a customer chatbot, a tool that ranks job applicants, and a forecast of electricity demand for purchasing. Explain how you would classify each one under the AI Act and what this changes in the architecture.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Classification depends on the use, and legal confirms it. The chatbot has transparency duties: people must know they are talking to an AI, with a clear route to a person. The ranking of applicants belongs to employment uses listed as high risk: it needs risk management, data governance, technical documentation, automatic logs, human oversight, accuracy and robustness checks, and informed workers and candidates. The purchasing forecast is normally minimal risk, but if a system becomes a safety component in the operation of critical energy infrastructure, the classification changes. In the architecture: an inventory with owner, role as provider or deployer, and class; a common base of logs and version tracking for all; stronger controls for recruitment only, such as review screens, bias tests and retained logs. Changing the purpose of a system triggers a new classification.",
+      "gradingRubric": [
+        "Classifies by use or purpose, not by model technology.",
+        "Gives the chatbot transparency duties toward users.",
+        "Identifies recruitment ranking as high risk, with oversight, logs and documentation.",
+        "Applies proportionate controls, with an inventory or a new review when the purpose changes."
+      ]
+    },
+    {
+      "id": "eu-regulated-cases-processor-chain",
+      "prompt": "Your SaaS product, used by European hospitals, adds an AI feature through a model vendor hosted by a cloud provider. Map the chain of responsibilities and explain what the architecture must make possible for the hospital.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "The hospital is normally the controller, our company is the processor, and the model vendor and cloud provider are subprocessors. Each link needs a contract with the same protection, and the hospital must be informed of new subprocessors and able to object. In France, hosting health data on behalf of the hospital requires a certified host, so the certified scope must cover the services that we really use. The architecture must make possible: a switch to disable the AI feature per hospital, proof of the processing location, access logs, export and deletion including derived data such as indexes, no training on patient data, incident information without delay, and separation between hospitals. I keep a data flow diagram as part of the contract file, because it shows each transfer.",
+      "gradingRubric": [
+        "Identifies the hospital as controller, and the company as processor with subprocessors.",
+        "Mentions certified health data hosting or its equivalent.",
+        "Allows each hospital to disable or refuse the feature or a new subprocessor.",
+        "Provides logs, export and deletion, including derived data."
+      ]
+    },
+    {
+      "id": "eu-regulated-cases-credit-model",
+      "prompt": "A bank wants to deploy a consumer credit-scoring model hosted on a public cloud. Design the solution under the AI Act, GDPR and DORA. Show which component answers which obligation, and where the three texts overlap.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Containers: application portal, decision service, scoring service, feature store, explanation service, review workspace, decision log, model registry and monitoring. AI Act, as credit scoring of individuals is a high-risk use: the registry holds documentation and versions, the decision log records events, the review workspace provides human oversight, and monitoring follows accuracy and bias. GDPR: legal basis, minimised features, information to applicants, protection against solely automated decisions, a route to contest and obtain human review, retention limits and an impact assessment. The explanation service gives the main reasons for a decision in clear language. DORA: the cloud provider and the model vendor are recorded as ICT third parties, the function is assessed for criticality, contracts include audit rights, incidents are classified and reported, resilience is tested, and an exit plan is exercised. Overlaps: logs serve all three but with different retention, so I separate evidence from personal data; incidents can trigger several notifications, so one process routes them; vendor assessment is done once with a combined questionnaire. Fallback: if the model is unavailable, applications go to a simpler approved scorecard or to manual review.",
+      "gradingRubric": [
+        "Treats credit scoring as high risk, with documentation, logs and human oversight.",
+        "Covers GDPR: automated decisions, explanation, right to contest or impact assessment.",
+        "Covers DORA: third-party register, contracts, resilience tests or exit plan.",
+        "Maps obligations to named components such as decision log, registry or review workspace.",
+        "Identifies overlaps such as shared logs, incidents or vendor assessment."
+      ]
+    },
+    {
+      "id": "eu-regulated-cases-sovereignty-choice",
+      "prompt": "A French public operator considered essential wants to modernise a platform with sensitive data, and use generative AI. Options: a global hyperscaler with an EU region, a SecNumCloud-qualified provider, or on-premises. Compare them and propose a decision that is not all or nothing.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I classify data and functions first, because one answer for everything is either too expensive or too weak. Hyperscaler: richest services and models, elastic, but exposure to non-EU law remains even with an EU region and own keys. SecNumCloud-qualified provider: strong guarantees on security and legal protection, but fewer managed services, a smaller choice of models and often a higher price; the qualified scope must be checked service by service. On-premises: maximum control, but investment, skills and slower scaling, and security depends on our own level. Proposal: sensitive data and critical functions on the qualified provider, with an open model hosted there; public or low-sensitivity workloads on the hyperscaler; a minimum on-premises only for what cannot move. Common identity, logs and an interface for models keep the options open. As an essential entity the operator also needs risk management, supply chain control, incident notification and involvement of its management under NIS2, wherever the hosting is. Decision criteria are written down, with a yearly review because offers and qualifications change.",
+      "gradingRubric": [
+        "Classifies data and functions by sensitivity before choosing.",
+        "Explains that an EU region does not remove exposure to non-EU law.",
+        "Presents limits of a qualified provider, such as services, models or price.",
+        "Proposes a mixed solution by sensitivity with portable interfaces.",
+        "Mentions security obligations that remain, such as NIS2 incident notification or supply chain."
+      ]
+    }
+  ]
+}

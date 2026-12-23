@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "lld-case-studies",
+  "topic": "System Design",
+  "moduleLabel": "Low-Level Design Case Studies",
+  "description": "Class, schema and concurrency design on concrete problems, with invariants and failure cases made explicit.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "lld-case-studies-parking-model",
+      "prompt": "Design the main types for a car park with several floors, three vehicle sizes and hourly pricing. State which class owns which rule, and one change your design makes easy.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "ParkingLot owns floors and finds a free spot. ParkingSpot has a size and knows whether a vehicle fits and whether it is occupied. Vehicle has a plate and a size. Ticket records the spot, the entry time and the exit time. PricingPolicy is an interface that computes a price from a ticket, with an hourly implementation. Rule ownership: a spot refuses a vehicle that is too large or a second vehicle; the ticket refuses to close twice; the policy owns the price. A new weekend price or subscription is a new PricingPolicy, without a change to the other types.",
+      "gradingRubric": [
+        "Identifies types such as spot, vehicle, ticket and parking or floor.",
+        "Makes the spot responsible for size and occupied checks.",
+        "Separates the pricing policy from the ticket or the parking.",
+        "Names a change that becomes easy, such as a new price or subscription."
+      ]
+    },
+    {
+      "id": "lld-case-studies-seat-allocation",
+      "prompt": "Design the tables and the booking operation for a theatre where the same seat must never be sold twice. Users hold a seat for 10 minutes while paying. Explain how your design behaves with two simultaneous requests, and when a payment arrives after the hold has expired.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Tables: performance, seat, and seat_allocation with performance_id, seat_id, status, held_until, booking_id and a unique constraint on (performance_id, seat_id). To hold, one atomic statement inserts the row, or updates it only if the status is held and held_until is past. With two simultaneous requests the constraint lets one succeed; the other gets a conflict and picks a new seat. Confirmation is a conditional update that requires the same booking_id and the held status. If payment arrives late, I try to confirm if the seat is still free for that booking; otherwise I refund automatically and inform the user. The payment call is made outside the database transaction. Expiry is evaluated on read, so correctness does not depend on a cleanup job.",
+      "gradingRubric": [
+        "Uses a unique constraint or an atomic conditional update on performance and seat.",
+        "Models the hold with an expiry time and a status.",
+        "Explains that one of two simultaneous requests fails with a conflict.",
+        "Handles late payment by confirming only if still valid, otherwise with a refund."
+      ]
+    },
+    {
+      "id": "lld-case-studies-rate-limiter",
+      "prompt": "Design a rate limiter library for an internal API platform: 100 requests per minute per client, running on 12 instances. Describe the interface, the algorithm, the shared state, and the behaviour when the shared store is unavailable.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Interface: check(clientId, cost) returns allowed, remaining and retryAfter. Algorithm: token bucket, with capacity 100 and refill 100 per minute, which allows short bursts. State per client is the token count and last refill time, kept in Redis and updated by one atomic script so that 12 instances cannot race. Keys expire when idle. Clock comes from the store to avoid drift. If the store is unavailable, the choice depends on the purpose: for fairness between internal clients I fail open with a local limit of about 100/12 per instance and raise an alert; for security-sensitive endpoints such as login I fail closed. The algorithm sits behind an interface and receives a clock, so tests are deterministic.",
+      "gradingRubric": [
+        "Defines an interface that returns a decision and remaining quota or retry delay.",
+        "Chooses an algorithm such as token bucket or sliding window, and justifies it.",
+        "Updates shared state atomically across the instances.",
+        "Defines behaviour when the store is unavailable, such as fail open, fail closed or a local limit."
+      ]
+    },
+    {
+      "id": "lld-case-studies-approval-workflow",
+      "prompt": "Design the model for an expense approval workflow. Rules depend on amount, country and department, change several times a year, and an auditor must be able to explain any past decision. Describe the types, how rules evolve, and how you prevent an invalid transition.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "ExpenseReport is the aggregate, with a status: draft, submitted, in approval, approved, rejected, paid. A transition table defines which event is allowed from which status and who may trigger it; methods such as submit() and approve() use it and return a typed refusal otherwise. ApprovalPolicy takes the amount, country and department and returns an ordered list of required steps. Policies are versioned data with an effective date, tested like code. At submission the report stores the policy version and the computed steps, so a later rule change does not alter ongoing reports. Each decision appends an immutable record with actor, time, step, policy version, decision and reason. Optimistic locking prevents two approvers from completing the same step. An approver cannot approve their own expense; that rule lives in the aggregate. Audit reads the records and does not need to replay current code.",
+      "gradingRubric": [
+        "Uses an explicit status with allowed transitions enforced in one place.",
+        "Separates approval policy or rules from the report itself.",
+        "Versions the rules with an effective date and stores the version used.",
+        "Records each decision in an immutable history with actor, time and reason.",
+        "Handles concurrent approvals or forbids self-approval."
+      ]
+    },
+    {
+      "id": "lld-case-studies-llm-extraction-module",
+      "prompt": "Design the module that turns supplier invoices (PDF) into validated accounting entries with an LLM. Describe the interfaces, validation, retries, human review, and how you can change model vendor without changing business code. State what you would test without calling a model.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "A port InvoiceExtractor takes a document and returns a typed draft with fields, confidence and source position; adapters implement it per vendor. The adapter requests a structured schema and converts vendor errors to a small set of own errors. InvoiceValidator is pure code: schema, line sum equals total, VAT rate valid, supplier known, no duplicate invoice number for that supplier. The outcome is a type: accepted, needs review with reasons, or rejected. Retries: technical errors are retried with backoff; an invalid structure gets one corrected attempt; a business inconsistency goes to human review, not to endless retries. The reviewer sees the source next to the fields, and corrections are stored as future evaluation cases. Each result keeps model, prompt version and document hash. Without a model I test the validator, the routing, the retry logic and the mapping with a fake extractor and recorded responses; model quality is measured separately on a labelled set.",
+      "gradingRubric": [
+        "Defines an own interface or port, with one adapter per model vendor.",
+        "Validates output with deterministic rules such as schema, totals or duplicate invoices.",
+        "Distinguishes technical retries from business errors sent to human review.",
+        "Records model and prompt version with each result for traceability.",
+        "Tests validation and routing with a fake or recorded responses, separate from model evaluation."
+      ]
+    }
+  ]
+}

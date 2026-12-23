@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "architect-interview-case-study",
+  "topic": "Technical Interviews",
+  "moduleLabel": "Architect Interview: Case Study",
+  "description": "Practice for the long case-study round: clarify, estimate, structure, defend, and react when the interviewer changes a constraint.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "architect-interview-case-study-structure-two-hours",
+      "prompt": "You have two hours for an architecture case study in front of three interviewers: a CTO, a lead developer and a business manager. Explain how you divide the time and what you show to each of them.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "First 15 minutes: restate the problem, ask questions and write the assumptions. Next 15 minutes: main quality targets and rough estimates. Next 35 minutes: a System Context view for the business manager, then a Container view. Next 25 minutes: go deeper into the riskiest part, for example data consistency or access rights, for the lead developer. Next 15 minutes: trade-offs, alternatives, cost and roadmap, for the CTO. The last 15 minutes: questions and what I would check next. I keep the time visible, ask which part they want to explore, and say aloud what I leave out.",
+      "gradingRubric": [
+        "Reserves time at the start for questions and assumptions.",
+        "Moves from a context view to a container view, then one deep topic.",
+        "Adapts content to the CTO, the lead developer and the business manager.",
+        "Keeps time for trade-offs, alternatives or questions at the end."
+      ]
+    },
+    {
+      "id": "architect-interview-case-study-constraint-change",
+      "prompt": "In the middle of your case study you have presented a cloud-based AI assistant. The interviewer says: \"The client has just told us that no data may leave its own data centre.\" Explain how you react and how you change the design.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "I first clarify what the constraint covers: all data or only personal data, prompts, logs, and whether a private dedicated hosting is accepted. Then I show what does not change: the context, the retrieval path, permission filtering, the evaluation set and the model interface. What changes: the model endpoint becomes an open model on local GPUs, the embedding model and the index also move, and monitoring stays local. Consequences: capacity must be estimated from concurrent users, model quality has to be evaluated again, purchase of hardware affects the date, and the operations team needs new skills. I offer a smaller first scope, and state which assumption I want to confirm with the client. I do not defend the old design.",
+      "gradingRubric": [
+        "Clarifies the exact scope of the constraint before redesigning.",
+        "Separates what stays unchanged from what changes.",
+        "Moves the model, embeddings, index and logs to local hosting.",
+        "Explains consequences for quality, GPU capacity, cost, skills or schedule."
+      ]
+    },
+    {
+      "id": "architect-interview-case-study-defend-choice",
+      "prompt": "An interviewer challenges you: \"Why not microservices and Kafka? Everyone does it.\" Your design is a modular application with a job queue, for a team of six people and 50 requests per second. Defend your choice, and say what would make you change it.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "I connect the choice to the facts: six people, 50 requests per second, and one domain that is still changing. A modular application gives simple transactions, one deployment and easy refactoring of boundaries. A job queue covers slow work and retries. Microservices would add network failures, distributed data, more pipelines and more on-call work, without solving a present problem. Kafka is valuable for many independent consumers, replay and high throughput, which we do not have. What would change my mind: several teams blocked by a common release, one module with very different scaling or security needs, or several consumers of the same events. The module boundaries and the events defined now make this later step possible. I acknowledge the cost: one deployment is shared, so a defect can affect everything.",
+      "gradingRubric": [
+        "Links the choice to the team size, load and maturity of the domain.",
+        "Names costs of microservices or Kafka, such as distributed data or operations.",
+        "Gives concrete triggers that would change the decision.",
+        "Acknowledges a weakness, such as a defect that affects the whole application."
+      ]
+    },
+    {
+      "id": "architect-interview-case-study-full-case-mobility",
+      "prompt": "Case: a Paris public transport operator wants an AI assistant for 4 million travellers, answering in 5 languages on traffic, tickets and complaints. It must be ready for a major event in 8 months. Present your clarifications, main architecture, key risks, and the roadmap.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Clarifications: channels, share of each topic, peak during incidents, existing systems, accessibility duties, languages, and who owns content. Estimate: if 1% of travellers ask during one hour of disruption, that is 40,000 conversations in one hour, about 11 new ones per second, with several turns each; so the peak follows incidents and not the average day. Architecture: channels go to an assistant API; a router separates topics; real-time traffic comes from the operational system through a tool and never from the memory of the model; ticket rules come from approved content through retrieval; complaints create a case in the CRM; a model gateway handles quotas and fallback; traces feed evaluation. During a large disruption, identical questions get a precomputed answer by line, which protects cost and latency. Risks: wrong safety or fare information, overload during an incident, uneven quality between languages, personal data in complaints, and abuse. Measures: approved text for safety messages, degraded mode with static information, evaluation by language, data minimisation, limits per user, disclosure that it is an AI and handover to a person. Roadmap: months 1 and 2, traffic questions in two languages with internal staff; months 3 to 5, public pilot, tickets and other languages; month 6, complaints and load test on an incident scenario; month 7, freeze and rehearsal; month 8, event with reinforced monitoring. If late, complaints leave the scope first.",
+      "gradingRubric": [
+        "Clarifies scope and estimates the peak linked to disruptions, not the average.",
+        "Uses real-time or approved sources for traffic, fares and safety, not the memory of the model.",
+        "Provides a degraded mode, precomputed answers or limits for overload.",
+        "Covers quality by language, personal data and handover to a person.",
+        "Presents a roadmap with a pilot, a load test and a scope that can be reduced before the event."
+      ]
+    },
+    {
+      "id": "architect-interview-case-study-review-bad-design",
+      "prompt": "An interviewer shows you a design: 14 microservices sharing one database, an AI agent with administrator rights on the CRM, no evaluation, and a single region without tested backups. You have ten minutes. Explain in which order you address the problems, what you recommend, and how you say it to the team that built it.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I begin with questions on what works, the constraints they had, and past incidents. Order by the possible harm and the ease of correction. First: the agent with administrator rights, because one manipulated text can change or expose customer data; reduce it today to read-only with the rights of the user, and require approval for writes. Second: backups; run a restore test this week, as an untested backup is an unknown. Third: evaluation; build a first set of about 100 real cases before the next change of the agent. Fourth: the shared database; no emergency, but it cancels the independence of the 14 services. I would name an owner per table, stop new cross-access, and merge services that always change together, instead of splitting the database at once. A second region is not a priority until recovery targets are known. To the team I speak about risks and effects, not about errors, I recognise the delivery, and agree on owners and dates. I tell the interviewer what I would verify, since a diagram does not show everything.",
+      "gradingRubric": [
+        "Orders problems by possible harm and ease of correction, not by architectural elegance.",
+        "Treats excessive rights of the agent as the first risk, with reduced permissions or approval.",
+        "Requires a restore test and an evaluation set.",
+        "Proposes a gradual correction of the shared database, with ownership or merged services.",
+        "Communicates with respect, with questions about context, owners and dates."
+      ]
+    }
+  ]
+}

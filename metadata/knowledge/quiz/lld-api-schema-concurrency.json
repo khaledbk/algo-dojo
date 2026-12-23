@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "lld-api-schema-concurrency",
+  "topic": "System Design",
+  "moduleLabel": "Low-Level Design: APIs, Schemas and Concurrency",
+  "description": "Contract evolution, pagination, indexing, locking and transaction boundaries, from everyday choices to conflicts under load.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "lld-api-schema-concurrency-additive-change",
+      "prompt": "Which change to a public JSON API is normally safe for existing clients?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Tolerant clients ignore fields they do not know. The other three break clients that already read or send those fields.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Renaming a response field to a clearer name.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Making an optional request field mandatory.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Adding a new optional field to a response.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Changing an amount from a number to a string.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-status-code",
+      "prompt": "A client sends a well-formed request to book a seat that was just taken. Which response is the most suitable?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The request is valid but conflicts with current state. A 500 would trigger alerts and retries for a normal business situation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "500 Internal Server Error, as the booking did not succeed.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "409 Conflict, with a code that the client can act upon.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "200 OK, with an error message in the body of the response.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "401 Unauthorized, because this seat is no longer permitted.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-composite-index",
+      "prompt": "A query filters on customer_id and sorts by created_at. Which index usually serves it best?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Equality first, then the sort column, lets the database read rows already filtered and ordered. The reverse order scans dates for all customers.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One index on (customer_id, created_at).",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "One index on (created_at, customer_id).",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "One index on each column of the table.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One index on the primary key, and no other.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-transaction-remote-call",
+      "prompt": "True or false: calling a slow external API inside an open database transaction is harmless as long as the API usually answers.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. The transaction holds locks and a connection during the call. When the API slows down, unrelated requests block and the pool empties.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-cursor-pagination",
+      "prompt": "An export reads 5 million rows using page numbers. Late pages are slow, and rows are skipped or repeated when data changes. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A cursor continues after the last seen key, so cost is constant and inserts do not shift pages. Larger pages keep both defects.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Increase the page size to 100,000 rows, to have fewer requests.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Cache each page for one hour, so the numbering remains stable.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Use a cursor based on a stable, unique and indexed sort key.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Add a total count to each response, so clients detect the gaps.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-optimistic-locking",
+      "prompt": "Two back-office users edit the same contract for ten minutes. The second save silently erases the first. Conflicts are rare. What do you add?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Optimistic control costs nothing when conflicts are rare and makes loss visible. A ten-minute lock blocks others and survives closed laptops badly.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A database lock held from opening the form until it is saved.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A version check on save, with a clear conflict message.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A rule that only one person may use the application at a time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A longer session timeout, so that both of the edits are kept.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-api-deprecation",
+      "prompt": "You must remove a field used by partners you cannot all identify. What is the most responsible sequence?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Measurement turns unknown consumers into a list. Returning null changes the behaviour without warning and produces silent errors.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Announce a date, measure usage, contact the callers, then remove it.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Remove it at night, and restore it if a partner opens a complaint.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Return null for this field from now on, and leave it in the schema.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Create version 2 without it, and stop version 1 on that same day.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-unique-constraint",
+      "prompt": "Code checks that an email does not exist, then inserts the user. Duplicates still appear under load. What is the reliable correction?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Two requests can both pass the check before either inserts. Only the database sees both writes, so the rule must be enforced there.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A second check just before the insertion, to shorten the time window.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A single application server, so that requests are handled one by one.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A nightly task that merges the duplicated accounts of the same person.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A unique constraint in the database, with the error handled in code.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-idempotent-consumer",
+      "prompt": "True or false: if a message broker guarantees at-least-once delivery, consumers must be able to receive the same message twice without a wrong result.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Duplicates are part of the contract. Record processed message IDs in the same transaction, or make the operation naturally repeatable.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-stock-hot-row",
+      "prompt": "A flash sale sells 10,000 units of one product. All purchases update one stock row, and lock waits cause timeouts. Overselling is forbidden. What do you propose?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Buckets divide contention, and the condition \"remaining >= quantity\" keeps each one correct. A replica lags, so it would oversell by design.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Read the stock from a replica, and correct any oversell after the sale.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Split the stock into buckets, and decrement one with a conditional update.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Raise the timeout to 60 seconds, so that all of the purchases succeed.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Use the lowest isolation level, so that purchases do not wait for locks.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-schema-expand-contract",
+      "prompt": "You must split \"full_name\" into two columns while two application versions run during rolling releases. Which order is safe?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Each step works with both versions, so every release can be rolled back. The other orders break either the old or the new version.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Add columns, write both, backfill, switch reads, then drop the old one.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Rename the column, deploy the new version, then fill the second column.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Drop the column, add the two new ones, then deploy the new version.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Deploy the new version first, then add the columns that it needs to read.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "lld-api-schema-concurrency-long-running-ai-call",
+      "prompt": "An endpoint calls an LLM for 20 to 90 seconds. Gateways cut requests at 30 seconds, and clients retry, which doubles the cost. What contract do you design?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "An asynchronous job decouples work from connection time, and an idempotency key makes retries free. Longer timeouts keep the duplicate cost.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Raise each timeout to 120 seconds, and ask the clients to be patient.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Return the partial text at 29 seconds, and mark it as a full success.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Reject requests that could be slow, based on the length of the prompt.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Accept with 202 and a job ID, deduplicate retries, and expose the status.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

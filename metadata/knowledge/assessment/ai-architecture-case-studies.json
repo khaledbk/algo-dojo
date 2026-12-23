@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "ai-architecture-case-studies",
+  "topic": "AI",
+  "moduleLabel": "AI Architecture Case Studies",
+  "description": "Design cases for enterprise AI: document assistants, agents, multi-tenant platforms and integration with existing systems.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "ai-architecture-case-studies-is-ai-needed",
+      "prompt": "A department asks for \"an AI agent\" to route incoming emails to one of six teams. Today a person does it for 300 emails per day. Explain how you would decide whether AI is needed, and what the simplest valuable version would be.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "I would look at a sample of a few hundred past emails with the team that handled them. If sender or subject rules already route most of them, rules are enough. Otherwise a single classification call, or a small classifier, is suitable; an agent is not needed because there is only one decision. I would measure accuracy against the human routing, define the cost of a wrong route, and send low-confidence emails to a person. The first version suggests a team and a person confirms, which gives data and trust. At 300 emails per day, the gain in minutes must justify the build and maintenance.",
+      "gradingRubric": [
+        "Uses past emails as a labelled sample to measure the need.",
+        "Compares with a simple alternative such as rules or a classifier, not an agent.",
+        "Defines a measure such as accuracy and the cost of a wrong route.",
+        "Keeps a person for confirmation or low confidence cases."
+      ]
+    },
+    {
+      "id": "ai-architecture-case-studies-support-assistant",
+      "prompt": "Design an assistant that helps telecom support agents during calls. It must find the right procedure and show customer data within 3 seconds. Describe the containers, the request path, the latency budget, and what the assistant must not do.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Containers: agent desktop, assistant API, retrieval service with a hybrid index, ingestion worker, model gateway, and connectors to the CRM and billing with the identity of the agent. Request path: the API authenticates, then in parallel fetches the customer summary and searches procedures; a reranker keeps the best passages; the gateway calls a fast model and streams the answer with citations. Budget: about 200 ms for authentication and routing, 500 ms for parallel retrieval and CRM, 300 ms for reranking, first tokens near 1 s, which leaves margin for the 95th percentile. If the model is slow, the procedures are shown without the summary. The assistant must not change a contract, promise a credit, or show data that the agent may not see.",
+      "gradingRubric": [
+        "Names containers such as assistant backend, retrieval index, model gateway and CRM connector.",
+        "Gives a latency budget by step, with parallel calls or streaming.",
+        "Uses citations or a degraded mode that shows procedures without generation.",
+        "States limits, such as no contract change or respect of the permissions of the agent."
+      ]
+    },
+    {
+      "id": "ai-architecture-case-studies-contract-analysis",
+      "prompt": "A law firm wants to extract 30 clauses from 100,000 existing contracts, then process 200 new ones per day. Errors are expensive. Propose an architecture, explain how you choose which results a lawyer must review, and how you estimate cost before starting.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Two modes share the same pipeline: a batch mode for the stock, using cheaper asynchronous processing, and an event mode for new contracts. Steps: text extraction with layout, clause location, extraction to a fixed schema with a quote from the source, then deterministic checks. The quote must exist in the document; otherwise the result is rejected. Review: always for clauses with high financial risk, for failed checks, and for disagreement between two passes, plus a random sample to measure the true error rate. Cost: run 200 representative contracts, measure tokens per contract and review minutes, then multiply by 100,000 with a margin; review time by lawyers usually costs more than the model. Start with the five most valuable clauses and expand when the measured precision is accepted.",
+      "gradingRubric": [
+        "Separates the batch of existing contracts from the daily flow.",
+        "Requires a source quote or citation, verified against the document.",
+        "Defines review rules by risk, failed checks and random sample.",
+        "Estimates cost with a pilot sample, including tokens and lawyer review time."
+      ]
+    },
+    {
+      "id": "ai-architecture-case-studies-insurer-documents",
+      "prompt": "A European insurer wants an assistant that answers from 2 million internal documents. Access rights differ per user and change daily. Personal data must stay in the EU. Propose the containers, the retrieval path, and the main risk you would raise first.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Containers: web client, assistant API, ingestion workers, permission sync, hybrid search index, model gateway, evaluation service and audit log, all hosted in EU regions, with a model endpoint and subprocessors contractually limited to the EU. Ingestion extracts text, splits by structure, and stores source, version and access groups with each passage. Permission changes arrive as events and must reach the index within a stated delay, for example 15 minutes, with a nightly reconciliation. Retrieval path: authenticate, resolve groups, search with the permission filter applied inside the query, rerank, and check rights again at the source for the final passages before they enter the prompt. Retrieved text is untrusted, so the assistant has no tool with side effects. Answers cite passages, and abstain if evidence is weak. The first risk I raise is over-permissive source folders: the assistant makes existing access errors easy to discover, so a rights review precedes the rollout. Release depends on an evaluation set per department, including access tests.",
+      "gradingRubric": [
+        "Applies permission filtering during retrieval, before generation.",
+        "Propagates access changes to the index within a stated delay, by events or reconciliation.",
+        "Controls the hosting region and subprocessors so that personal data stays in the EU.",
+        "Treats retrieved text as untrusted, or raises leakage through wrong access rights as the main risk.",
+        "Requires citations and evaluation before the rollout."
+      ]
+    },
+    {
+      "id": "ai-architecture-case-studies-agent-platform",
+      "prompt": "A group of 15 subsidiaries wants a common platform to build AI agents that act on internal systems. Some subsidiaries are regulated. Design the platform and its governance: what is shared, what stays local, how tools are exposed safely, and how you prevent the platform from becoming a bottleneck.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Shared: model gateway with routing, quotas and cost by subsidiary; identity; tool registry; tracing; evaluation tools; reference templates. Local: business prompts, agents, data, evaluation sets and accountability for the use case. Each tool is published by the team that owns the system, with a typed contract, an owner, a risk class and the scopes required. An agent acts with a delegated user identity or a restricted service identity; read tools are open after review, while tools with side effects need approval steps, limits and idempotency. Isolation: separate tenants for data, keys and logs, and regulated subsidiaries can choose a dedicated deployment with approved models only. Governance is based on risk: low-risk agents pass automated checks and self-service; high-risk ones get a review. To avoid a bottleneck, the platform offers paved paths, a service level, and contributions from subsidiaries, and measures time from idea to production. I would start with two subsidiaries and three use cases, and extract the platform from what they really share.",
+      "gradingRubric": [
+        "Separates shared services such as gateway, identity and tracing from local agents and data.",
+        "Exposes tools with contracts, owners, permissions and a risk class.",
+        "Requires approval or limits for tools with side effects.",
+        "Isolates subsidiaries as tenants, with stricter options for regulated ones.",
+        "Avoids a bottleneck with self-service, automated checks or a small start."
+      ]
+    }
+  ]
+}
