@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-code-configuration",
+  "topic": "Claude Architect",
+  "moduleLabel": "Claude Code: Configuration and Workflows",
+  "description": "CLAUDE.md, rules, skills, plan mode, enforcement and CI/CD. Covers domain 3 of the Claude Certified Architect exam guide, version 1.2.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-code-configuration-missing-conventions",
+      "prompt": "Claude Code follows the test conventions for everyone except a new colleague. Where are the conventions probably written?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "User-level instructions stay on one workstation. If the others have them, each one copied them by hand. Move them to the project file.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In the project CLAUDE.md, which only loads for administrators.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In a personal ~/.claude/CLAUDE.md, which git does not share.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "In .claude/rules, which is read only once for each repository.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "In a managed file, which new colleagues are allowed to ignore.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-plan-mode-task",
+      "prompt": "Which task justifies plan mode the most?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Plan mode pays off when there are several approaches and rework would be costly. For a small, clear change it only adds a step.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Dividing a module into two services, with several possible designs.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Adding a check on the date of birth in one function that is known.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Correcting an error on one line, from a very clear stack trace.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Renaming a local variable in a file that has fifty lines of code.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-pipeline-hangs",
+      "prompt": "A pipeline step that starts Claude Code never ends, because it waits for input. What is missing?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "With -p, or --print, Claude Code processes the prompt, prints the result and exits. Add an output format when a script reads the result.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The /compact command, which reduces the context.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A larger machine, so that the answer comes faster.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A CLAUDE.md file, which replaces the interaction.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The -p flag, which runs it without interaction.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-files-combine",
+      "prompt": "True or false: user, project and local CLAUDE.md files are combined in the context: a closer file does not erase the others.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. The files are concatenated. If two instructions contradict each other, Claude may follow either one, so contradictions must be removed.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-forbidden-push",
+      "prompt": "Claude Code must never push to the production branch. The rule is in CLAUDE.md, but it was ignored once. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "CLAUDE.md is guidance. Use it for preferences, deny rules for prohibitions, and hooks for actions that must run every time.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Move the rule to the first line of CLAUDE.md, in capital letters.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Enforce it with a permission deny rule or a hook that blocks it.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Create a skill that explains how to push code to other branches.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Ask Claude to confirm at each session that it has read the rule.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-scattered-tests",
+      "prompt": "Conventions for *.test.tsx files must apply in 40 directories, and only when such files are edited. What do you use?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A path rule follows the type of file wherever it is, and loads only when needed. Forty copies would soon be different from each other.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A file in .claude/rules, with a paths pattern for test files.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A CLAUDE.md file in each one of the 40 directories concerned.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A section in the root CLAUDE.md, which is loaded every time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A skill that developers must call before they write any test.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-review-own-code",
+      "prompt": "The session that wrote a feature also reviews it, and finds no problem. A colleague then finds two bugs. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The author session keeps the reasoning that led to the bug, so it tends to confirm it. A fresh reviewer has only the code to judge.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask the same session to be more critical, and to review it again.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Raise the effort level of the session, both for code and review.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Give the session a list of the most frequent bugs of the project.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Run the review in a separate session, without the author's context.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-runaway-pipeline",
+      "prompt": "A nightly Claude Code job went round in circles and spent 300 euros. Which measure bounds this directly?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The limits are applied by Claude Code itself, whatever the model does. The report only informs you when the money is already spent.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A line in the prompt that asks to be economical with tokens.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A smaller repository, so that there are fewer files to read.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The --max-turns and --max-budget-usd flags on the command.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A daily email with the amount spent during the day before.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-allowed-tools-field",
+      "prompt": "True or false: in current Claude Code, the allowed-tools field of a skill prevents Claude from using a tool that is not listed.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. It pre-approves the listed tools, and the others follow your permission settings. Beware: the exam guide 1.2 describes this field as a restriction.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-noisy-review",
+      "prompt": "Automated code review posts 60 remarks per pull request, mostly on style. Developers now ignore all of them. What is the best correction?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Precise categories work better than a general request for caution. REVIEW.md is dedicated to review, so it does not affect other tasks.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "State in REVIEW.md what to report and what to skip, by category.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Ask the reviewer to be careful, and to report only what is certain.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Limit the number of remarks to ten, taken in the order of the files.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Make each remark mandatory, so that developers have to answer it.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-repeated-remarks",
+      "prompt": "After each new commit, the pipeline review posts again remarks that were already made or corrected. What do you change?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Each run starts without memory, so it needs its earlier findings as input. A single review would miss the problems added by later commits.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Run the review only once, when the pull request has been created.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Delete all the earlier remarks before each new run of the review.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Hide the remarks that have the same first words as an earlier one.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Give it the earlier findings, and ask for new or open ones only.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-code-configuration-huge-claude-md",
+      "prompt": "A CLAUDE.md file has 900 lines: general standards, a release procedure used once a month, and Terraform conventions. How do you reorganise it?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "What is always useful stays loaded, and the rest loads on demand. Imports organise the text, but their content still enters the context.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Everything moves to imported files, so that the context gets smaller.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Everything stays, in a different order: the most important part first.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Standards stay, the procedure becomes a skill, Terraform a path rule.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Standards become a skill, and the procedure stays in CLAUDE.md alone.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

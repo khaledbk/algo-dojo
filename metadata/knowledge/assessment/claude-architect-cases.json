@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "claude-architect-cases",
+  "topic": "Claude Architect",
+  "moduleLabel": "Claude Architect: Scenario Cases",
+  "description": "Open questions on the kinds of scenarios used in the Claude Certified Architect exam: support, extraction, research, CI and developer productivity.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "claude-architect-cases-ci-review",
+      "prompt": "You add Claude Code to the pull request pipeline of a team of 15 developers. Describe how it runs, what it reports, and how you prevent it from annoying developers or spending without limit.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "It runs with the -p flag, so that it never waits for input, and returns JSON that follows a schema. A script then posts each finding as a comment on the right line. A review file in the repository states the categories to report, such as bugs and security, and those to skip, such as style. Each run receives the earlier findings and reports only new or unresolved ones. Turn and budget limits are set on the command. The review runs in a separate session from the one that wrote the code. I follow the acceptance rate per category, and switch off a category that developers mostly reject.",
+      "gradingRubric": [
+        "Runs without interaction and returns structured output (JSON, schema)",
+        "Explicit categories to report and to skip, such as security versus style",
+        "Avoids duplicate comments by providing earlier findings",
+        "Turn or budget limits, and follow-up of the acceptance rate"
+      ]
+    },
+    {
+      "id": "claude-architect-cases-support-agent",
+      "prompt": "A retailer wants a support agent that solves 80% of requests at first contact. It can look up customers and orders, issue refunds and transfer to a person. Refunds above 200 euros need a person. Describe the controls and the transfer rules.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Identity comes first: code blocks the order and refund tools until a verified customer exists. A hook refuses any refund above 200 euros and directs the case to an adviser, because a prompt alone would sometimes fail. Tools return structured errors that say if a retry makes sense. The agent transfers when the customer asks for a person, when the policy says nothing on the case, or when it makes no progress. Anger or the confidence of the model are not criteria. The transfer contains the customer, the cause, the amount, what was tried and a recommendation. I measure the resolution rate together with wrong refunds and repeated contacts.",
+      "gradingRubric": [
+        "Identity verified by code before orders and refunds are accessible",
+        "The refund limit is enforced by a hook or in the tool, not by the prompt",
+        "Explicit transfer criteria: request for a person, policy gap, no progress",
+        "Structured transfer summary with cause, amount and recommendation"
+      ]
+    },
+    {
+      "id": "claude-architect-cases-extraction-pipeline",
+      "prompt": "An accounting firm receives 20,000 supplier invoices per month, in many formats, partly scanned. It wants structured data in its system with little manual work. Describe the extraction, the validation and the human review.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "A strict schema gives the structure, with nullable fields for what an invoice may not contain, and an \"unclear\" value for ambiguous cases. Code then checks the meaning: the lines must add up to the stated total, and dates and tax numbers must be plausible. When a check fails, a second request contains the document, the failed output and the precise error. If the information is absent, there is no retry and a person decides. Invoices that are not urgent go through batches at half the price. Review thresholds are calibrated on labelled invoices, by supplier type and field, and random samples of accepted invoices are still checked.",
+      "gradingRubric": [
+        "Schema with nullable fields, so that missing values are not invented",
+        "Semantic checks in code, for example lines compared with the total",
+        "Retry with the precise error, and no retry when information is absent",
+        "Review threshold calibrated on labelled data, by document type and field"
+      ]
+    },
+    {
+      "id": "claude-architect-cases-research-system",
+      "prompt": "A consulting firm wants a system that writes sourced market studies. A coordinator uses search, analysis and writing subagents. The first version is slow, misses subjects, loses its sources and hides failures. Redesign it.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "The coordinator first analyses the question, defines the coverage expected, and divides it into distinct subjects without overlap. It calls only the subagents needed, and starts independent ones in parallel. Each receives complete instructions and earlier findings in its prompt, since it does not see the conversation. Results are structured: claim, source, publication date and excerpt, which the writer must preserve. A subagent retries temporary failures, then returns partial results and what it attempted. The coordinator evaluates the draft for gaps and delegates targeted searches until the coverage is sufficient or the budget is reached. The study shows contradictory figures with their sources, and lists the subjects that lack evidence. State is saved in files so that a run can resume.",
+      "gradingRubric": [
+        "Division into distinct subjects, with a check for gaps and new delegation",
+        "Independent subagents run in parallel, and only when needed",
+        "Structured claims with source and date, preserved up to the writer",
+        "Failures reported with partial results, and gaps visible in the study",
+        "A stopping rule, such as sufficient coverage or a maximum budget"
+      ]
+    },
+    {
+      "id": "claude-architect-cases-legacy-migration",
+      "prompt": "A bank must migrate a library used in 60 files of a 12-year-old application. Five developers use Claude Code. Explain how you organise configuration, exploration, execution and review for this migration.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Exploration comes first, in plan mode: a subagent maps where the library is used and returns a summary, so that the main context stays clean. Findings go to a file that all sessions can read. We compare two approaches on a small sample, then write the plan. Shared conventions are in the project CLAUDE.md, the migration steps in a skill, and rules specific to some files in path rules. Prohibitions, such as access to production, are deny rules in settings. Execution goes by small groups of files, with tests written before each change, and one pull request per group. A separate session reviews each group, then a final pass looks at interactions between files. Each group can be reverted alone, and the plan is adapted after the first ones.",
+      "gradingRubric": [
+        "Exploration in plan mode or with a subagent, before any change",
+        "Shared configuration: project conventions, skill for the procedure, path rules",
+        "Prohibitions enforced by settings or hooks, not only by instructions",
+        "Small groups of files with tests, each of which can be reverted",
+        "Independent review, with a pass on interactions between files"
+      ]
+    }
+  ]
+}

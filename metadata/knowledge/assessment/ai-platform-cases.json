@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "ai-platform-cases",
+  "topic": "AI Platform",
+  "moduleLabel": "AI Platform for a Large Organisation",
+  "description": "Open questions on building a shared, governed AI platform in a large organisation.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "ai-platform-cases-from-individual-use",
+      "prompt": "In a large organisation, developers use AI coding assistants individually, each with their own settings. Management wants a common and controlled platform. What are your first three months?",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "In the first month I make an inventory: who uses what, with which data, at what cost, and which problems teams want to solve. I set immediately a short list of rules on data that must never be sent. In the second month I choose two volunteer teams, and give them managed settings, an approved catalogue of plugins and practical training. In the third month I compare delivery time, defects and satisfaction with the situation before, correct the rules that block without reason, and propose a plan for the other teams. Security, legal and staff representatives take part from the start. The decision to extend is based on the results of the pilot.",
+      "gradingRubric": [
+        "Inventory of current use, data and costs",
+        "Immediate minimum rules on data, then managed settings",
+        "Pilot with volunteer teams and practical training",
+        "Comparison with the situation before, then a decision to extend"
+      ]
+    },
+    {
+      "id": "ai-platform-cases-repository-audit",
+      "prompt": "You must check the code of 60 teams for vulnerabilities, secrets, real data in tests and missing tests, with agents. Describe the workflow, the reliability of its results and how teams receive them.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Conventional scanners go first for secrets and known vulnerabilities, because they are exact and cheap. Agents take what needs judgement, with one specialised agent per subject and written criteria with examples. Each finding is judged twice separately, and disagreements go to a person. I measure precision on a labelled set of repositories before publication. Agents only have read access, and a secret that is found is never copied into the report: it is revoked. Teams receive few findings, ordered by severity, each with the file, the reason and a proposed correction. A named contact helps them, and a team can contest a finding, which improves the criteria. I follow the time to correction, not the number of findings.",
+      "gradingRubric": [
+        "Conventional scanners for exact checks, and agents for judgement",
+        "Double judging, with disagreements sent to a person, and measured precision",
+        "Read access only, and careful handling of secrets that are found",
+        "Findings ordered by severity, with a proposed correction and support"
+      ]
+    },
+    {
+      "id": "ai-platform-cases-resistant-teams",
+      "prompt": "Six months after the launch of the platform, a third of the developers do not use it. Some say that it slows them down, others are worried about their job. What do you do?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "I listen before I convince: interviews and usage data show if the obstacle is the tool, the rules, the type of work or trust. When a rule slows people down, I correct it quickly and say so. Training uses their own code, in small groups, with regular support, instead of a general presentation. Respected colleagues show real examples, including failures. On jobs, I do not promise what I cannot decide: I ask management to state its position clearly. Individual usage is not published and does not serve to evaluate people. Not everyone must use it: for some work the benefit is low, so the objective is on team results, not on 100% adoption.",
+      "gradingRubric": [
+        "Causes identified through interviews and usage data",
+        "Rules that block are corrected, and training uses real work",
+        "Clear position from management on jobs, without false promises",
+        "Objective on results, and not on individual usage or full adoption"
+      ]
+    },
+    {
+      "id": "ai-platform-cases-oral-exam-assistant",
+      "prompt": "A professional training centre wants an assistant that prepares the grading of oral examinations. Examiners keep the decision. Describe the architecture, the human validation and the risks for fairness.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "The assistant prepares and does not decide. It transcribes, finds the relevant extracts and links each one to a criterion of the official scale, but shows no score before the examiner has formed an opinion, to limit influence. There are two validations: the examiner confirms or corrects the analysis, then a second person checks the final decision, with priority for disagreements. Every version, correction and reason is recorded, so that a candidate can contest. Fairness is measured by accent, age group and type of examination, with a comparison between the assistant and several human examiners. Recordings stay in an approved region, with limited retention and access. Evaluation of people in education or access to employment can be high-risk under the European AI Act, so the legal analysis comes before development. The project stops if the gaps between groups are not explained.",
+      "gradingRubric": [
+        "The assistant prepares evidence, and the examiner keeps the decision",
+        "Two distinct validations, with measures against automatic acceptance",
+        "Fairness measured between groups, such as accent or age",
+        "Traceability and a way for candidates to contest",
+        "Legal analysis, data location and retention before development"
+      ]
+    },
+    {
+      "id": "ai-platform-cases-bedrock-or-foundry",
+      "prompt": "The organisation hesitates between AWS Bedrock and Microsoft Foundry for its future document assistant. Its identity management is at Microsoft, and its data is mostly on AWS. How do you lead the decision?",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I first fix the criteria with security, data and finance, and separate what is mandatory from what is preferred. Mandatory: processing region, no training on our data, retention, encryption keys, and availability of the necessary models in that region. I verify these in the current contracts and documentation, since they change often. Then I build the same small prototype on both, with real documents and the same evaluation set: quality, latency, cost per question, and respect of access rights. Moving the documents and the identity integration both have a cost: data on AWS favours Bedrock, but permissions that come from Microsoft must be respected at retrieval. The decision is recorded with its reasons and its conditions for review. To keep an exit, the application calls an internal gateway, and prompts, evaluations and the document pipeline remain ours.",
+      "gradingRubric": [
+        "Mandatory criteria first: region, data use, retention, models available",
+        "Verification in current contracts or documentation, not from memory",
+        "Comparable prototype on both, with the same evaluation set",
+        "Costs of data location and identity integration are compared",
+        "Recorded decision with an exit: gateway, prompts and evaluations owned"
+      ]
+    }
+  ]
+}

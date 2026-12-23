@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-prompts-structured-output",
+  "topic": "Claude Architect",
+  "moduleLabel": "Claude: Prompts and Structured Output",
+  "description": "Explicit criteria, examples, schemas, validation and retry, batches and multi-pass review. Covers domain 4 of the Claude Certified Architect exam guide.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-prompts-structured-output-vague-criteria",
+      "prompt": "A review prompt says \"report only important problems\". Results change from one run to the next. What do you do first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "\"Important\" means something different on each run. Concrete categories and examples give a stable definition, which a score does not.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Define what to report and to skip, with an example per severity.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Ask the model to be stricter, and to think longer on each problem.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Run the review five times, and keep all the problems that it finds.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Ask the model for a confidence score, and keep the highest ones.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-few-examples",
+      "prompt": "Detailed instructions still give delivery dates in several formats. What is the most effective addition?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Examples show what a description leaves open to interpretation. Choose ambiguous cases, not the easy ones that already work.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A longer paragraph that describes the format in detail.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A sentence that says that the format is very important.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A second request that asks if the format is the correct one.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Two to four examples of input with the expected output.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-batch-candidate",
+      "prompt": "Which work fits the Message Batches API best?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Batches cost half the price, but can take up to 24 hours without a guaranteed time. They suit work that nobody is waiting for.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The check that must pass before a developer can merge.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The answer to a customer who is waiting in the chat.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The weekly audit of 8,000 contracts, read on Monday.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The decision on a card payment while it takes place.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-schema-and-sums",
+      "prompt": "True or false: a strict JSON schema guarantees that the lines of an extracted invoice add up to its total.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. A schema controls the structure and the types, not the meaning. Check the sum in code, and flag a difference with the stated total.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-invented-tax-number",
+      "prompt": "An extraction invents a tax number when the invoice does not show one. The field is required in the schema. What is the best correction?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A required field pushes the model to fill it. An invented number can also match the pattern, so the check would not detect it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Allow null in the field, and say that a missing value stays null.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Keep it required, and ask the model in the prompt not to invent.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Remove the field, and let accountants enter the number by hand.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Check with a pattern that the number has the expected structure.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-useless-retry",
+      "prompt": "An end date is still missing after three retries. The contract refers to an annex that was not supplied. What do you do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A retry corrects a format or a structure, not missing information. Detect this case early, since each retry has a cost.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Retry with a more precise description of the end date field.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Retry with a more capable model, and a higher effort level.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Accept an estimated date, based on other similar contracts.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Stop, and send the case to a person who can obtain the annex.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-retry-content",
+      "prompt": "An extraction fails validation: one date has a wrong format. What do you send for the second attempt?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The precise error guides the correction, and the document allows it to be checked. A blind retry can repeat the same mistake.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The document only, so that the model is not influenced by errors.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The failed output only, as the document has already been analysed.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The document, the failed output and the exact validation error.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The same request, since the model gives another answer each time.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-batch-failures",
+      "prompt": "In a batch of 5,000 documents, 37 requests fail because the documents are too long. What do you do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The custom_id links each result to its request, and results can come in any order. Without a change, the same documents fail again.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Resend the full batch, to have one consistent set of results.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Resend those 37, found by custom_id, after dividing them.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Resend those 37 without change, as the limit is a temporary one.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Match the results by their position, then resend the last 37.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-unclear-option",
+      "prompt": "True or false: adding \"unclear\" and \"other\" with a detail field to a list of categories reduces wrong classifications.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Without them, the model must force an ambiguous case into a wrong category. The detail field also shows which categories are missing.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-batch-frequency",
+      "prompt": "Results are due within 36 hours of arrival. A batch can take 24 hours, and validation takes 2. How often do you submit a batch?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The longest wait plus 24 plus 2 must stay under 36, so at most 10 hours. Every 12 hours gives 38 in the worst case, which is too late.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Every 12 hours, which is exactly on the limit.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Every 24 hours, as long as a batch can last.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Every 10,000 documents, whatever the hour is.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Every 8 hours, which leaves 2 hours of margin.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-category-switched-off",
+      "prompt": "Developers accept 95% of security findings but only 20% of style findings. They now ignore the whole review. What do you do first?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "One noisy category destroys trust in the good one. Removing it restores the value now, and it can return once its precision is proven.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Turn off the review, until all the categories have a high score.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Keep both, and add a confidence score next to each of the findings.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Turn off the style category, and improve its prompt separately.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Keep both, and explain to developers why the style is important.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-prompts-structured-output-thirty-files",
+      "prompt": "One review pass on 30 files gives detailed remarks on the first ones, contradictions, and misses a bug between two files. How do you organise it?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Attention gets diluted over many files, whatever the window size. Local and cross-file problems need different passes. Keeping only repeated findings drops real bugs.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One pass, with a model that has a much larger context window.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "One pass for each file, then one on the data flow between files.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Three passes on everything, then keep what appears each time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One pass, after a request to developers to submit fewer files.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

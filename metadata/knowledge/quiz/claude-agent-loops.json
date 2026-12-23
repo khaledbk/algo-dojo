@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-agent-loops",
+  "topic": "Claude Architect",
+  "moduleLabel": "Claude: Agent Loops and Orchestration",
+  "description": "Agent loop control, coordinators and subagents, enforced steps, handoffs and sessions. Covers domain 1 of the Claude Certified Architect exam guide.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-agent-loops-tool-use-next",
+      "prompt": "Your loop receives a response whose stop_reason is \"tool_use\". What must your code do next?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The model has asked for a tool and is waiting for its result. The loop continues on \"tool_use\" and normally ends on \"end_turn\".",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Show the text of the response to the user, and close the conversation.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Send the same request again, until the stop_reason becomes \"end_turn\".",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Run the tool, add its result to the messages, and call the model again.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Ask a second model whether the requested tool call is really necessary.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-subagent-fresh-context",
+      "prompt": "A coordinator tells a new subagent to \"continue the analysis above\". The subagent replies that it has no analysis. Why?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A subagent does not inherit the history, so pass the findings in its prompt. The exception in the current Agent SDK is a fork, which copies the conversation.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It has lost the analysis, because its context window is too small.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "It starts with its own prompt, without the conversation so far.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "It is not allowed to read what was produced by another agent.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It needs a higher effort level to find the earlier analysis.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-parallel-subagents",
+      "prompt": "True or false: to run three independent research subagents in parallel, the coordinator should request all three in the same response.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. Requesting them one turn after another makes the total time the sum of the three, instead of the time of the slowest one.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-turn-cap-role",
+      "prompt": "What is the right role for a maximum number of turns in an agent loop?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Normal runs end when the model stops asking for tools. A cap that is reached means an incomplete task, and must be reported as such.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The main way to decide that the task has been completed correctly.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A quality setting: the higher the limit, the better the answer is.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A replacement for stop_reason, which is not always in the response.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A safety net against runaway cost, not the normal way to finish.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-identity-before-refund",
+      "prompt": "An agent must verify identity before any refund. The prompt says so clearly, yet 3% of test runs skip the check. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "When a step is mandatory, prompts only lower the failure rate. A gate in code brings it to zero, whatever the model decides.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Repeat the rule at the start and at the end of the system prompt.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Add five examples in which the agent verifies the identity first.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Block the refund tool in code until a verified customer ID exists.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Use a more capable model, and accept the failures that still remain.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-narrow-split",
+      "prompt": "A report on \"energy transport in Europe\" covers only electricity. Each subagent completed its own task well. Where is the fault?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Subagents only see their own assignment. The coordinator owns coverage: it checks the result for gaps and delegates again when needed.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In the search subagent, which should have guessed the wider scope.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In the coordinator, which divided the subject too narrowly.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "In the synthesis subagent, which should have refused to write it.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "In the web sources, which do not document gas or hydrogen enough.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-legacy-tests-plan",
+      "prompt": "A team wants tests on a ten-year-old codebase that nobody knows well. Which way of dividing the work fits best?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The work is open-ended: dependencies appear along the way. Fixed chains suit predictable jobs, such as the same review for every pull request.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Map the code, rank the risky areas, then adapt the plan as you learn.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Fix a list of forty steps today, and run them in order without change.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Create one subagent per file, and let each one decide what to test.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Write every test in one pass, so that the style remains consistent.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-stale-session",
+      "prompt": "A code investigation from Monday continues on Thursday. Half of the files it analysed have been rewritten. What is the most reliable start?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Old tool results in the history describe files that no longer exist. If only a few files had changed, resuming and naming them would be better.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The old session, since it already knows all the files in detail.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The old session, with a larger context window for the new files.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A new session, with no information on the investigation so far.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A new session, with a short summary of what is still valid.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-capital-letters",
+      "prompt": "True or false: a prompt rule written in capital letters gives the same guarantee as a hook that blocks the tool call.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. The prompt influences a probability, while the hook runs in code on every matching call. Use hooks when a rule must always hold.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-escalation-handoff",
+      "prompt": "Human advisers receive escalated cases but cannot see the conversation. Customers complain that they must explain everything again. What should the agent send?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A structured handoff lets the adviser act in seconds. A raw transcript moves the work to a person who is also under time pressure.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The full transcript, so that the adviser can find what is relevant.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Customer, cause, amount, steps already tried and proposed action.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A sentence that says the customer is unhappy and needs assistance.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A link to the logs of the agent, with the identifier of the session.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-lost-sources",
+      "prompt": "A multi-agent report contains correct facts, but the final version cannot say where they come from. Subagents return prose summaries. What do you change?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Attribution is lost at the summary step, so it must travel as structured data from the start. Searching afterwards can attach a wrong source.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Subagents return each claim with its source, date and excerpt.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The synthesis agent searches again for a source for each sentence.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The coordinator adds the list of all visited pages to the report.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The writer is told in its prompt that sources are very important.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-agent-loops-always-full-pipeline",
+      "prompt": "Every question goes through five subagents. Complex questions are answered well, but simple ones take 90 seconds and cost as much. What do you change first?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The cost comes from a fixed route, not from the specialists. Removing them or shrinking the model would damage the complex cases that work.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Replace the five subagents with one agent that has all the tools.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Use a smaller model everywhere, so that each question costs less.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Store all the answers, so that a question is never computed twice.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Let the coordinator choose the subagents that a question needs.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

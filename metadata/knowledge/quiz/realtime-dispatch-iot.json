@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "realtime-dispatch-iot",
+  "topic": "Real-Time and IoT",
+  "moduleLabel": "Dispatch, Location and IoT",
+  "description": "Driver dispatch, geospatial search, mobile networks, live audience peaks, MQTT and device updates.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "realtime-dispatch-iot-nearest-drivers",
+      "prompt": "You look for the five nearest drivers among 50,000 positions in PostGIS. What makes the query fast?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A spatial index, such as GiST, avoids measuring the distance to every driver. Check in the query plan that it is really used.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A text index on the city name of the drivers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A spatial index on the column of the positions.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A larger connection pool for the application.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A calculation of all the distances in the app.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-why-mqtt",
+      "prompt": "Why is MQTT often used for sensors?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A small protocol with publish and subscribe suits constrained devices. Storage and TLS encryption are separate choices that you must make.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "It is light, and it tolerates unstable networks.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "It stores the history of all the measurements.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "It encrypts messages without any configuration.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It replaces the database of the IoT platform.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-qos-one",
+      "prompt": "True or false: with MQTT quality of service level 1, the same message can arrive more than once.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. Level 1 means at least once. The consumer must therefore recognise a message that it has already processed.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-battery",
+      "prompt": "A driver application sends the position every second and empties the battery. What do you do first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A stopped driver does not need a position each second. GPS and radio use cost much more than the size of the message.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Compress each position, so that every message is much smaller.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ask the drivers to keep their phone connected to a charger.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Adapt the frequency to the speed and to the delivery status.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Send the position only once, at the beginning of the delivery.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-double-trip",
+      "prompt": "A phone loses the network after the user orders a trip, then sends the request again. Two trips are created. What do you add?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The same key returns the same trip, whatever the number of attempts. A time window would also block two orders that are both intended.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A button that remains disabled for ten seconds after a click.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A key created by the app for the order, unique on the server.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A search for trips of the same user in the last five minutes.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A message that asks the user if the second trip is intended.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-across-the-river",
+      "prompt": "Dispatch selects the nearest driver in a straight line. A driver across the river needs 20 minutes. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The distance is a cheap filter, and the travel time is the real criterion. Calculating routes for all drivers is slow and expensive.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Preselect by distance, then rank by estimated travel time.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Compute the travel time of all the connected drivers each time.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Reduce the search radius until only one of the drivers is left.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Let the drivers accept or refuse, and take the fastest answer.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-live-positions-load",
+      "prompt": "5,000 drivers write their position every 3 seconds to the main database, and orders become slow. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Only the latest position matters for dispatch, and losing one has no consequence. A queue delays the load but does not remove it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A larger server for the database, bought before the next peak.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A queue in front of the database, that keeps every position.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A longer interval of one minute, for all drivers all the time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Live positions in a memory store, and samples in the database.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-cloud-alerts",
+      "prompt": "True or false: a gateway can leave the evaluation of alerts to the cloud, even if the site must stay protected during an internet outage.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. If the alert must work without the internet, the rules have to run on site. The cloud then receives the events when the link returns.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-late-events",
+      "prompt": "Sensor events arrive late and out of order, which causes false alerts. What do you use?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The analysis must follow what happened on site. The tolerance is a trade-off: a longer wait gives fewer errors but later alerts.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The time of arrival, since the clock of the server is right.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The time of the event, with a defined tolerance for delay.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The order of arrival, with a number added by the server.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The average of the last ten values, whatever their time is.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-same-driver-twice",
+      "prompt": "Two dispatch servers assign the same driver to two orders at the same moment. What is the simplest reliable correction?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Between a check and an update, the other server can act. A conditional update lets the database decide, and the loser picks another driver.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One atomic update, that assigns the driver only if still free.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A check that the driver is free, just before the normal update.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A single dispatch server, so that two decisions never coincide.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A nightly job, that finds the drivers who have two orders.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-kick-off",
+      "prompt": "900,000 people open a live sports application in the five minutes before kick-off. Automatic scaling reacts too late. What do you plan?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The time of the peak is known, so prepare for it. The cache absorbs what is identical for all, and the video has priority over extras.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A lower threshold, so that automatic scaling starts a bit earlier.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A waiting page for everyone, which is displayed until half-time.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A larger database, which is able to serve all the requests alone.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Capacity added before, a cached home page, and extras turned off.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "realtime-dispatch-iot-gateway-update",
+      "prompt": "You update 20,000 gateways on customer sites. A failed update means a visit by a technician. How do you proceed?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The gateway must start again on the old version by itself. The signature prevents a false update, and waves limit the number of failures.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "All at once during the night, when the customers do not use them.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "By hand, with one technician who connects to each of the gateways.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Signed updates in small waves, with automatic return if it fails.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "In small waves, with the old version deleted to save disk space.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

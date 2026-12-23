@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "agent-sdk-cases",
+  "topic": "Claude Agent SDK",
+  "moduleLabel": "Agent SDK: Design Cases",
+  "description": "Open questions on designing and operating systems built with the Claude Agent SDK.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "agent-sdk-cases-choose-surface",
+      "prompt": "A client wants three things: classify incoming emails, let an assistant repair code on internal servers, and offer an agent without operating any infrastructure. Which Claude surface do you choose for each, and why?",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "Classification is a single request with a schema: the Messages API is enough, in batches if nobody is waiting. The repair of code on internal servers needs file access, commands, permissions and sessions: the Agent SDK supplies them, and we host the process. For an agent without infrastructure, Managed Agents fits, because Anthropic runs the loop and the sandbox, provided that data location and retention are acceptable. The principle is to take the simplest option that does the work, since each level adds cost, state and risk.",
+      "gradingRubric": [
+        "Classification with a simple API request, possibly in batches",
+        "Agent SDK for code repair, because of its built-in tools and hosting",
+        "Managed Agents when the client does not want to operate infrastructure",
+        "Principle of the simplest option, or a check on data location"
+      ]
+    },
+    {
+      "id": "agent-sdk-cases-approval-design",
+      "prompt": "An internal agent built with the Agent SDK reads tickets, changes configuration files and restarts services. Design the permissions: what is automatic, what needs approval, and what is impossible.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Reading tickets and files is approved automatically with allow rules. Changes to configuration are approved by a person through the callback, which shows the difference. Access to secrets and production deletion are deny rules, which hold in every mode. A PreToolUse hook checks each restart: allowed service, time window, and number of restarts. It is a hook because calls approved earlier never reach the callback. I do not use the mode that bypasses permissions. The agent runs under its own account with minimal rights, so that the limits hold even if a rule is wrong. Each decision is recorded with its reason, and we review the approvals that users accept every time.",
+      "gradingRubric": [
+        "Three levels: automatic reading, approval for changes, deny for the rest",
+        "Hook used for checks that must run on every call, unlike the callback",
+        "Dedicated account with minimal rights, independent of the agent rules",
+        "Decisions recorded, and approvals reviewed to avoid automatic clicks"
+      ]
+    },
+    {
+      "id": "agent-sdk-cases-session-persistence",
+      "prompt": "A support agent built with the Agent SDK runs in containers. Conversations last several days, with long pauses. After each deployment, users lose their conversation. Correct the design.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Each session is a subprocess with its transcript on the local disk, which disappears with the container. I add a session store on shared storage, and the application keeps the link between user and session ID. When the user returns, a new container resumes the session by its ID, with the same working directory. Files produced by the agent are kept separately in object storage, because the store contains only transcripts. During a deployment, containers stop accepting new work and finish the current turn. I raise an alert when a write to the store fails, since the conversation continues without being saved. If the last exchange is old, a new session with a summary is better than obsolete results.",
+      "gradingRubric": [
+        "Explains that the transcript is on the local disk of the container",
+        "Session store on shared storage, and resume with the session ID",
+        "Files produced by the agent are kept in a separate storage",
+        "Orderly stop during a deployment, or an alert when a write fails"
+      ]
+    },
+    {
+      "id": "agent-sdk-cases-multi-tenant-platform",
+      "prompt": "You offer an agent to 200 business customers. Each has its own documents, rules and external tools. Describe how you isolate customers, protect credentials and control costs.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "The strongest boundary is the environment: one container or virtual machine per customer session for sensitive customers, never one shared directory. In the SDK, project and user settings are not loaded, automatic memory is off, and each customer has its own configuration and working directories. The transcripts are stored under a separate prefix with separate access. The network is closed by default: a proxy outside the container allows only the domains of that customer, and adds the credentials, which the agent never sees. Each session has limits on turns, budget and subagents, and each customer has a monthly limit. Cost and errors are measured per customer. Tests try to read the data of another customer at each release, and a documented procedure deletes all the data when a contract ends.",
+      "gradingRubric": [
+        "Isolation by container or machine, with separate directories per customer",
+        "Loading of settings and automatic memory turned off or separated",
+        "Credentials added by a proxy outside, and network closed by default",
+        "Limits per session and per customer, with cost measured",
+        "Isolation tested regularly, or deletion of data at the end of contract"
+      ]
+    },
+    {
+      "id": "agent-sdk-cases-incident-review",
+      "prompt": "An agent deleted 400 customer files during a cleaning task. The prompt said \"never delete customer files\". Lead the analysis, and propose lasting corrections.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "First I stop the agent, preserve the transcripts, restore the files from backup and inform the people concerned. If personal data is lost, the data protection officer evaluates the notification duty. The analysis goes through the transcript: which instruction, which tool call, which permission approved it. The cause is not that the model disobeyed: a prompt is not a control, and the account had the right to delete. Corrections follow this order: remove the deletion right, move files to a bin with a delay instead of deleting, block the command with a deny rule and a hook, and require approval above a number of files. Then I add this case to the evaluation set, search for other agents with the same rights, and define an owner for each agent. The report describes the system failure, without blaming the person who wrote the prompt.",
+      "gradingRubric": [
+        "Immediate action: stop, preserve transcripts, restore, inform",
+        "Root cause: excessive rights, since a prompt is not a control",
+        "Technical prevention with rights, deny rule or hook",
+        "Reversible deletion, or approval above a certain volume",
+        "Lessons applied to other agents and to the evaluation set"
+      ]
+    }
+  ]
+}
