@@ -5,7 +5,7 @@
   "moduleLabel": "Database Internals (Book)",
   "description": "Database internals practice questions: B-trees vs LSM, WAL, MVCC, vacuum, fsync, two-phase locking, page cache.",
   "version": 2,
-  "passingScore": 60,
+  "passingScore": 41,
   "questions": [
     {
       "id": "database-internals-btree-default",
