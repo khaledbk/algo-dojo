@@ -153,7 +153,7 @@
       "level": "mid",
       "score": 7,
       "type": "multiple-choice",
-      "explanation": "Optimistic control costs nothing when conflicts are rare and makes loss visible. A ten-minute lock blocks others and survives closed laptops badly.",
+      "explanation": "Optimistic control costs little when conflicts are rare and makes loss visible. A ten-minute lock blocks others and survives closed laptops badly.",
       "answers": [
         {
           "id": "a",

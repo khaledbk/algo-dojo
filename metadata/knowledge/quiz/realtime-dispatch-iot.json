@@ -13,7 +13,7 @@
       "level": "easy",
       "score": 5,
       "type": "multiple-choice",
-      "explanation": "A spatial index, such as GiST, avoids measuring the distance to every driver. Check in the query plan that it is really used.",
+      "explanation": "A spatial index, such as GiST, avoids measuring the distance to every driver. PostGIS uses it when the query sorts by the <-> distance operator: check the query plan.",
       "answers": [
         {
           "id": "a",
