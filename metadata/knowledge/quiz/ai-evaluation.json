@@ -5,7 +5,7 @@
   "moduleLabel": "AI Evaluation",
   "description": "AI evaluation practice questions: golden sets, BLEU/ROUGE limits, LLM-as-judge, online vs offline eval, drift, A/B testing.",
   "version": 2,
-  "passingScore": 60,
+  "passingScore": 41,
   "questions": [
     {
       "id": "ai-evaluation-functional-correctness",

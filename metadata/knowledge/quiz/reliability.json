@@ -5,7 +5,7 @@
   "moduleLabel": "Reliability",
   "description": "Reliability practice questions: SLI/SLO/SLA, error budgets, MTBF/MTTR, idempotency, backpressure, bulkheads, graceful degradation.",
   "version": 2,
-  "passingScore": 60,
+  "passingScore": 41,
   "questions": [
     {
       "id": "reliability-fault-vs-failure",
