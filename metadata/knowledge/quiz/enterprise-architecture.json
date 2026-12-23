@@ -73,7 +73,7 @@
       "level": "easy",
       "score": 5,
       "type": "multiple-choice",
-      "explanation": "ArchiMate 3 calls them layers, and ArchiMate 4 calls them domains. Context, Container and Component are C4 levels, which describe one software system.",
+      "explanation": "ArchiMate 3 calls them layers. Context, Container and Component are C4 levels, which describe one software system.",
       "answers": [
         {
           "id": "a",
