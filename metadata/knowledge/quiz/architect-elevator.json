@@ -67,22 +67,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Standardizing every team on one stack immediately.",
+          "label": "Offering each team a catalogue of products from which it can choose.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Buying reversible decisions so the cost of changing direction stays low.",
+          "label": "Keeping decisions reversible, so that a change of direction stays cheap.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Avoiding all decisions until the project ships.",
+          "label": "Presenting three scenarios with their cost to the steering committee.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Creating architecture committees for every new feature.",
+          "label": "Negotiating contracts that allow more licences to be bought later on.",
           "isCorrect": false
         }
       ]
@@ -97,20 +97,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "To rank engineers by curiosity.",
+          "label": "To check that five stakeholders agree on a decision.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To drill past symptoms and reach the actual root cause of a problem.",
+          "label": "To go beyond the symptoms and find the root cause.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To compress decision documents.",
+          "label": "To justify each decision with five written reasons.",
           "isCorrect": false
         },
-        { "id": "d", "label": "To replace ADRs entirely.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "To estimate the impact of an incident in five steps.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -123,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Software complexity doubles every 18 months.",
+          "label": "Systems grow in complexity until a rewrite becomes necessary.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Systems tend to mirror the communication structure of the organization that builds them.",
+          "label": "Systems mirror the communication structure of their organization.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "All systems trend toward microservices.",
+          "label": "Adding people to a late project makes this project even later.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Architecture is independent of org structure.",
+          "label": "Organizations change their structure to follow their systems.",
           "isCorrect": false
         }
       ]
@@ -153,22 +157,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Because high utilization always means high productivity.",
+          "label": "Because high utilization costs more than the value delivered.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Because high utilization causes long queues (Little's Law) and slows end-to-end flow.",
+          "label": "Because high utilization creates queues and slows delivery.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Because flow metrics are easier to game.",
+          "label": "Because flow can be measured per person, and utilization cannot.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Because utilization can never be measured.",
+          "label": "Because flow keeps every specialist busy on their own subject.",
           "isCorrect": false
         }
       ]
@@ -183,22 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Force teams to adopt standards by decree.",
+          "label": "Define the standards at the start, and audit all the projects later.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Make the right path the easy path via a superior reference implementation teams adopt willingly.",
+          "label": "Offer a reference solution so good that teams adopt it willingly.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Create a steering committee to approve every PR.",
+          "label": "Invite an architect to each project from its first planning meeting.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Outsource decisions to vendors.",
+          "label": "Create a committee that validates the design before development.",
           "isCorrect": false
         }
       ]
@@ -213,22 +217,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Because rewriting from scratch is faster.",
+          "label": "Each step is final, so the old system can be removed on day one.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Because incremental replacement keeps the system shippable, lowers blast radius, and enables learning along the way.",
+          "label": "Each step is small, so the system keeps running and teams learn.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Because legacy code never has bugs.",
+          "label": "The new system is built apart, so the old one needs no changes.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Because Strangler Fig requires no tests.",
+          "label": "The old code is translated, so its behavior needs no new tests.",
           "isCorrect": false
         }
       ]

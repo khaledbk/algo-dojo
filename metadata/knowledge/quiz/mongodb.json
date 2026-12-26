@@ -15,10 +15,10 @@
       "type": "multiple-choice",
       "explanation": "MongoDB stores BSON documents (binary JSON superset) grouped into collections inside databases.",
       "answers": [
-        { "id": "a", "label": "Rows and tables.", "isCorrect": false },
-        { "id": "b", "label": "BSON documents grouped into collections.", "isCorrect": true },
-        { "id": "c", "label": "Key-value pairs only.", "isCorrect": false },
-        { "id": "d", "label": "Edges and vertices.", "isCorrect": false }
+        { "id": "a", "label": "JSON text files, grouped in directories.", "isCorrect": false },
+        { "id": "b", "label": "BSON documents, grouped in collections.", "isCorrect": true },
+        { "id": "c", "label": "Rows with a fixed schema, grouped in tables.", "isCorrect": false },
+        { "id": "d", "label": "Nodes and edges, grouped in named graphs.", "isCorrect": false }
       ]
     },
     {
@@ -57,10 +57,10 @@
       "type": "multiple-choice",
       "explanation": "All new writes land on the same chunk on the same shard, producing a hot shard. Hashed shard keys or compound keys distribute writes evenly.",
       "answers": [
-        { "id": "a", "label": "Reads become impossible.", "isCorrect": false },
-        { "id": "b", "label": "All new writes land on a single shard, creating a hotspot.", "isCorrect": true },
-        { "id": "c", "label": "Indexes cannot be built on timestamps.", "isCorrect": false },
-        { "id": "d", "label": "MongoDB refuses to start.", "isCorrect": false }
+        { "id": "a", "label": "All the queries must read every single shard.", "isCorrect": false },
+        { "id": "b", "label": "All the new writes go to the same shard.", "isCorrect": true },
+        { "id": "c", "label": "The key cannot be indexed on several shards.", "isCorrect": false },
+        { "id": "d", "label": "The chunks become too small to be balanced.", "isCorrect": false }
       ]
     },
     {
@@ -71,10 +71,10 @@
       "type": "multiple-choice",
       "explanation": "The write is acknowledged only after a majority of replica-set members have applied it — durable across a single failover.",
       "answers": [
-        { "id": "a", "label": "The write is durable across a single replica failover.", "isCorrect": true },
-        { "id": "b", "label": "All shards have flushed to disk.", "isCorrect": false },
-        { "id": "c", "label": "Reads from any node will be linearizable.", "isCorrect": false },
-        { "id": "d", "label": "The write skips the oplog.", "isCorrect": false }
+        { "id": "a", "label": "The write survives the failover of a single node.", "isCorrect": true },
+        { "id": "b", "label": "The write is visible at once on all the replicas.", "isCorrect": false },
+        { "id": "c", "label": "The write is confirmed by every shard of the cluster.", "isCorrect": false },
+        { "id": "d", "label": "The write is ordered before all the writes in progress.", "isCorrect": false }
       ]
     },
     {

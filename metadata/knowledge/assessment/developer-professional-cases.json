@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "developer-professional-cases",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Developer Professional: Cases",
+  "description": "Open cases on stop reasons, debugging, cost, long-running agents and security tests.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "developer-professional-cases-every-stop",
+      "prompt": "Your agent loop runs until the text contains \"DONE\". It sometimes stops too early or never stops. Explain how you rewrite the loop with the stop reasons.",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "I remove the search for a word and read the stop_reason of each reply. With end_turn, the work is finished. With tool_use, I run the tools, return one result per request, and continue. With max_tokens, the reply is cut: I never run an incomplete tool call, and I retry with a higher limit. With pause_turn, I send the assistant content back so that it continues. With refusal, I do not send the same request again; I use a fallback or a person. A maximum number of turns stays as a safety limit, not as the normal end, and I record the stop reason of each call.",
+      "gradingRubric": [
+        "Uses stop_reason, with end_turn as the normal end",
+        "With tool_use, runs the tools and returns the results",
+        "With max_tokens, does not run an incomplete tool call",
+        "Handles refusal or pause_turn, or keeps a maximum number of turns"
+      ]
+    },
+    {
+      "id": "developer-professional-cases-wrong-amount",
+      "prompt": "An assistant says that a contract costs 1 euro per month. The real price is 1,250 euros. The team wants to change the model. How do you investigate, and what do you correct?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "I do not change the model before I know where the value became wrong. With the request ID, I open the trace and compare the amount at each stage: database, tool result, text sent to the model, and answer. Here a parser probably cut \"1,250\" at the comma, so the model repeated a wrong value correctly. I correct the tool: it returns a number and a currency in separate typed fields, and a schema refuses unusual values. I add this case and other formats to the regression tests. I search the logs for other customers with the same error, and I inform them. An alert on impossible prices would have shown it earlier.",
+      "gradingRubric": [
+        "Compares the value at each stage of the trace before any change",
+        "Suspects the parser or the tool, not first the model",
+        "Corrects with typed fields or a schema that checks the values",
+        "Adds a regression test, or searches for other affected customers"
+      ]
+    },
+    {
+      "id": "developer-professional-cases-halve-the-bill",
+      "prompt": "An assistant costs 40,000 euros per month. A 30,000-token manual is in each request, a night report runs on the same model, and output is 60% of the bill. Propose measures in order, and say how you protect quality.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "First I measure the cost per type of request and per successful result, with the high percentiles. The manual is stable, so I put it first in the prompt with a cache: reads cost about a tenth of the normal input price. I choose the lifetime from the real pauses between requests. The night report can wait, so it goes to the Batch API at half price. For output, I lower the effort on simple questions and ask for shorter answers; I do not only cut max_tokens, which would truncate them. If a document has not changed, I do not generate its summary again. Then I test a smaller model on simple requests. Each measure is tested alone on the same evaluation set, with a minimum quality level and a possible return.",
+      "gradingRubric": [
+        "Caches the stable manual at the beginning of the prompt",
+        "Moves the night report to the Batch API, as nobody waits",
+        "Reduces output with effort or shorter answers, not only max_tokens",
+        "Tests each measure alone, with a minimum level of quality"
+      ]
+    },
+    {
+      "id": "developer-professional-cases-three-week-file",
+      "prompt": "An agent handles building permits. A file stays open for three weeks, waits for documents, and passes between three specialist agents. Describe the state, the resumption, the exchanges between agents and the failures.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "The state of the file lives in a database, not in the conversation: verified facts, documents received, decisions and next step. The process can stop, and an event such as a new document starts it again. On resumption, the agent reads the data that can change again, such as the plan of the area or the deadlines, before any decision. Between agents, I pass structured fields: checked facts with their source, the deadline, the open points and the expected output. Each specialist returns a status, so that a failure is never read as \"nothing to report\". Steps that write are idempotent, and they are ordered so that a failure leaves a state that can be corrected. A single component writes to the citizen. A person takes the final decision. Each step is recorded, and I test a stop at each stage.",
+      "gradingRubric": [
+        "State stored outside the conversation, in a database",
+        "Reads data that can change again before a decision",
+        "Structured handover between agents: facts, sources, deadline",
+        "Status for each result, so that a failure is visible",
+        "Safe writes: idempotent steps, or an order that can be corrected"
+      ]
+    },
+    {
+      "id": "developer-professional-cases-attack-gate",
+      "prompt": "An agent reads customer emails, searches the web and can update orders. Define the protections and the tests that must succeed before each release.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "Any text from an email or a page is data, never an instruction. An agent without tools reads it and returns fixed fields, and another agent, which never sees the raw text, updates the orders. The code of the tool checks the rights in the order system, limits the fields and the amounts, and asks a person for sensitive changes. Outbound traffic is closed except for a list of domains, and the agent never sees the keys. The descriptions of external tools are compared with the approved version. For the tests, I keep a set of attacks: direct, hidden in a page, spread over several messages. Each attack runs at least ten times, and I measure the success rate, not one result. The release is blocked if an order can be changed even once, or if the rate exceeds the level fixed for the less serious cases. Normal requests are tested too, so that the protection does not block customers. Unique markers in the test data show a leak. New attacks from production are added to the set.",
+      "gradingRubric": [
+        "Separates the agent that reads from the agent that writes",
+        "Rights and limits checked in the code of the tool",
+        "Outbound traffic limited, or keys invisible for the agent",
+        "Attacks repeated several times, with a success rate",
+        "Release blocked above a level, and normal requests tested too"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "multi-agent-coordination",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Multi-Agent Coordination",
+  "description": "Handoffs, outdated data, shared resources, partial failures, and when one agent is enough.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "multi-agent-coordination-claim-handoff",
+      "prompt": "An intake agent reads a 30-page claim, then writes only \"Handle this claim\" to a specialist agent, which misses the deadline. What do you change?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A subagent knows only what its prompt contains. The full transcript costs a lot and hides the deadline among details.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Hand over checked facts, the deadline and the open points.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Hand over the full transcript, so that nothing is missing.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Hand over the claim number, the category and the priority.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Hand over the claim to two specialists, and compare.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-fresh-start",
+      "prompt": "True or false: An ordinary subagent starts with the full conversation of the main agent.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. It starts with its own instructions and the prompt it receives. Only a fork copies the conversation.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-same-small-file",
+      "prompt": "Three subagents edit the same 80-line file one after the other. It is slow, and the result is inconsistent. What do you do?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Subagents suit independent work with a lot to read. Linked steps on a small file lose information at each handover.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Give each agent its own copy, and merge the copies at the end.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Give each agent one part of the file, and run them in parallel.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Give the whole edit to one agent, as the steps depend on it.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Give each agent a longer brief, with the result of the last one.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-never-chosen",
+      "prompt": "A subagent for accessibility reviews is configured, but the main agent never uses it. What do you check first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The main agent decides from the description. \"Helps with quality\" gives it no reason to delegate an accessibility review.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Its tools: what it can read and run during a review.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Its description: what it reviews, and when to call it.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Its prompt: the steps that it follows during a review.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Its model: the one that is set, and whether it is available.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-two-day-pause",
+      "prompt": "An agent waits two days for a document from a customer. When it resumes, it uses the stock level that it read before the pause. What do you correct?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The conversation keeps old values as if they were true. Facts that cannot change may be kept; stock, prices and balances must be read again.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Read data that can change again, before any new decision.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Save the stock level in the summary, with its date.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Keep the full conversation, so that no detail is lost.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Limit each pause to one day, then close the request.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-empty-list",
+      "prompt": "A subagent crashes and returns an empty list. The final report says \"no anomaly found\". How do you prevent this?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "\"Nothing found\" and \"not checked\" must be different values. Code can then retry, or say which part is missing.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Run a subagent again each time that its list is empty.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ask the main agent to mention each list that is empty.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Ask each subagent to explain in its text why a list is empty.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Return a status with each result, and let code check it.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-three-voices",
+      "prompt": "Three agents write to the same customer about one delivery, and their messages contradict each other. What do you put in place?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The agents do not see what the others send. A single owner of the customer channel can merge, order or stop messages.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One prompt for the three agents, with the same rules.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "One shared style guide, with a template for each message.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "One component that orders and checks all the messages.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "One channel for each agent: email, text and telephone.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-resume-subagent",
+      "prompt": "True or false: A subagent that stopped before the end can be resumed, and it keeps what it has already read.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. A new subagent would start from zero and pay again for the same reading.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-same-sources",
+      "prompt": "Four research subagents receive the brief \"Study the market\". They return the same sources, and two regions are missing. What do you fix?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Subagents do not know what the others do. Removing duplicates hides the waste, but the two regions are still missing.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The briefs: a separate scope and expected output for each.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The number: two more subagents for the missing regions.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The merge: a step that removes duplicates from the results.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The tools: a better search engine for the four subagents.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-recall-stock",
+      "prompt": "In a product recall, 900 agent sessions promise the same 40 replacement machines. Which design do you choose?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Between the check and the offer, another session can take the unit. Only one place that reserves can guarantee the number.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A stock check by each session just before it makes an offer.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A stock level in the prompt, updated each minute.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A message to all the sessions when the last unit is promised.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A service that reserves units by priority before any offer.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-move-booking",
+      "prompt": "To move a booking, a tool cancels the old slot, then creates the new one. If the second step fails, the customer has nothing. What do you change?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "If a failure happens now, the customer has two slots for a moment, which is easy to correct. Choose the order whose failure costs least.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Keep the order, and repeat the second step if it fails.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Keep the order, and alert a person if the second step fails.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Create the new slot first, then cancel the old one.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Run both steps at the same time, and check the result.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-one-point",
+      "prompt": "One agent solves 86% of cases. A multi-agent version solves 87%, uses four times the tokens, and varies by 2 points between runs. What do you decide?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A difference of 1 point with a variation of 2 points is not proof. Several agents need a clear, measured gain to justify the cost.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Keep one agent: several agents are always less reliable.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Keep one agent: the gain is smaller than the variation.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Take the new version: 87% is better than 86% on these cases.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Take the new version: a smaller model will reduce its cost.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

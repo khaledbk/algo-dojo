@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-at-work",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Claude at Work",
+  "description": "Daily use of Claude in a company: check results, choose the right place for information, and protect data.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-at-work-press-figure",
+      "prompt": "Claude gives you a figure with a source for a press release. What do you do before you publish it?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A real source can say something different or older. A second answer from the same model is not a check.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Look for the same figure on two or three other sites.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ask Claude for a second source with the same figure.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Open the source, and check that it says exactly this.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Check that the source is official and has a recent date.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-brand-guide",
+      "prompt": "Each week, you upload the same brand guide to a new chat. What is simpler?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Project knowledge is available in each chat of the project. Very long chats become less reliable.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A single long chat for all texts, with the guide at the top.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A project, with the guide in its knowledge for all chats.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "A saved prompt, with a summary of the guide to paste.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A writing style, based on five texts that you liked.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-incognito",
+      "prompt": "True or false: An incognito chat is not saved to your chat history or to the memory of Claude.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. The data can still be kept for a limited time, 30 days by default. It is not a way to avoid company rules.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-six-hundred",
+      "prompt": "A sales team wants to sort and filter 600 prospects. Which output do you request?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The format depends on what people do with the result. Nobody can sort paragraphs or slides.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A document, with a heading and a summary per prospect.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A dashboard, with charts of the prospects by region and size.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A presentation, with one slide for each group of prospects.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A spreadsheet, with one row per prospect and clear columns.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-order-lines",
+      "prompt": "You need totals for 22,000 order lines. Which request gives reliable figures?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Code calculates exactly, and the row count shows if lines were lost. The same estimate three times is still an estimate.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask for the totals in two separate chats, then compare them.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ask Claude to add up groups of 1,000 lines, then the groups.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Ask Claude to compute with code, then check the row count.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Ask Claude to show each step, then verify the last lines.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-old-policy",
+      "prompt": "A project still answers with the old travel policy, although you added the new file last week. What is the likely reason?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Both versions are available, and an instruction with an old figure can win. Remove the old one, then test with a known question.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The new file is long, so only its first pages are used.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The old file or an old instruction is still in the project.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The new file has another name than the one it replaces.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The project must be shared again after each new file.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-without-names",
+      "prompt": "True or false: If you remove the names from a file, the people in it can no longer be identified.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. A job title, a town and a date of birth can be enough to identify a person. Free text also contains details.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-calendar-today",
+      "prompt": "Your question concerns the state of a shared calendar this morning. Which source is right?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "For information that changes, read the source at the time of the question. Files in a project suit content that changes rarely.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The project knowledge, which holds an export of it.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The memory, which keeps the meetings you mentioned.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A web search, which finds the most recent pages.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A connector, which reads the calendar when you ask.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-fifteen-corrections",
+      "prompt": "After 15 corrections, a draft is worse than at the beginning. What do you do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The corrections contradict each other, and all of them stay in the chat. A complete brief is quicker than a new repair.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask for a list of the 15 corrections, and apply them again.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ask for three new versions, and combine the best parts.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Start a new chat with the facts, the reader and the tone.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Continue with small corrections, one paragraph at a time.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-client-refusal",
+      "prompt": "A client forbids AI tools on their documents. The deadline is tonight, and a colleague wants to remove the names first. What do you answer?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The rule concerns the documents, not only the names. The solution is to ask the client, or to do the work without the tool.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Yes: without names, the documents hold no personal data.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "No: the client must agree first, even if names are removed.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Yes: with a plan that does not use the content for training.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "No: unless your own manager gives a written approval tonight.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-two-rivals",
+      "prompt": "You work for two competing clients. Details about the first appear in a draft for the second. What do you set up?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Separate spaces prevent the mix, while a rule only asks for it. Also remove the details that are already in the memory.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One project per client, without the shared account memory.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "One project per client, with the account memory turned on.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "One project for both, with a folder and a rule for each client.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One new chat per task, with the client's name in the title.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-at-work-perfect-total",
+      "prompt": "Code computes an exact total from a column that people fill in by hand. What do you still have to check?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Exact is not the same as correct. Compare with a known total, and look at empty or unusual entries.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The code: read how it adds up the values of the column.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The rounding: compare the total with the one in the report.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The result: run the code again, and compare both totals.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The data: exact code on wrong entries gives a wrong total.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

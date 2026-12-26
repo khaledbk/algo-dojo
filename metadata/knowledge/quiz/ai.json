@@ -17,22 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It guarantees deterministic output in every environment.",
+          "label": "It guarantees the same output for the same input on any server.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It reduces randomness, but deterministic behavior is still not guaranteed.",
+          "label": "It reduces randomness, but identical output is not guaranteed.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It forces the model to answer only with factual statements.",
+          "label": "It makes the model choose facts over likely but false statements.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It disables hallucinations entirely.",
+          "label": "It removes hallucinations, at the price of less varied answers.",
           "isCorrect": false
         }
       ]
@@ -67,22 +67,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Because embeddings always distort the source text.",
+          "label": "Because the embedding step can change the meaning of the source text.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Because retrieved and tool-generated text can include prompt injection or misleading instructions.",
+          "label": "Because that text can contain injected or misleading instructions.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Because vector databases cannot store UTF-8 correctly.",
+          "label": "Because the vector store can return text in the wrong encoding.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Because all retrieved text should be rewritten manually by a human.",
+          "label": "Because the model gives less weight to text found in the context.",
           "isCorrect": false
         }
       ]
@@ -97,18 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Always exactly one English word.",
+          "label": "One word of the language, with punctuation counted separately.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A sub-word unit produced by the tokenizer; the unit pricing, context window, and latency are measured in.",
+          "label": "A piece of text from the tokenizer, used for limits and pricing.",
           "isCorrect": true
         },
-        { "id": "c", "label": "A single byte of input.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "One byte of the input after its conversion to UTF-8 encoding.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "A type of access credential the model uses internally.",
+          "label": "One sentence of the prompt, as separated by the final punctuation.",
           "isCorrect": false
         }
       ]
@@ -123,18 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A compressed JPEG of the input.",
+          "label": "A compressed copy of the input that can be decoded again later.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A dense numeric vector that places semantically similar inputs near each other in vector space.",
+          "label": "A numeric vector that places similar inputs near each other.",
           "isCorrect": true
         },
-        { "id": "c", "label": "A SQL stored procedure.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "A list of keywords with their frequency in the source document.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "The model's internal random seed.",
+          "label": "A summary written by the model and stored beside the document.",
           "isCorrect": false
         }
       ]
@@ -149,22 +157,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The amount of disk used by the model file.",
+          "label": "The number of past conversations the model can remember by itself.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The maximum number of tokens (input plus output) the model can process in a single call.",
+          "label": "The maximum number of tokens the model can handle in one call.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "The number of GPUs used at inference.",
+          "label": "The number of tokens the model saw during its training phase.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The supported list of natural languages.",
+          "label": "The time during which the provider keeps a conversation in cache.",
           "isCorrect": false
         }
       ]
@@ -179,22 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Fine-tune a base model on the documents nightly.",
+          "label": "Fine-tune a base model every night on the documents that changed.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Use retrieval-augmented generation (RAG) to fetch relevant chunks and ground the answer.",
+          "label": "Retrieve the relevant passages at query time and ground the answer.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Hard-code the documents in the system prompt.",
+          "label": "Place all the documents in the system prompt of every request.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Train a model from scratch.",
+          "label": "Train a small model from zero on the documents of the company.",
           "isCorrect": false
         }
       ]
@@ -209,20 +217,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "It removes the need for guardrails.",
+          "label": "It guarantees that the values chosen are correct.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It enforces a typed argument schema and reduces parsing/format errors.",
+          "label": "It gives typed arguments and fewer format errors.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It guarantees the model's answer is correct.",
+          "label": "It removes the need to validate the arguments.",
           "isCorrect": false
         },
-        { "id": "d", "label": "It removes all latency.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "It executes the function on the provider side.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -235,22 +247,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A network timeout to the model.",
+          "label": "An answer that is cut because it exceeded the token limit.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A confidently produced output that is not grounded in the input or reality.",
+          "label": "A confident output that is not supported by the input or by facts.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A request that exceeds the context window.",
+          "label": "A refusal to answer although the request is harmless and clear.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "An image generated by the model.",
+          "label": "An output that changes each time the same prompt is sent again.",
           "isCorrect": false
         }
       ]
@@ -277,22 +289,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They are functionally identical.",
+          "label": "The system prompt has the request; the user prompt sets the tone.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The system prompt encodes developer-owned instructions/persona; the user prompt carries the end-user request.",
+          "label": "The system prompt sets the rules; the user prompt has the request.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "The system prompt is encrypted; the user prompt is not.",
+          "label": "The system prompt is private by design; the user prompt is logged.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The user prompt is sent only after streaming finishes.",
+          "label": "The system prompt is read once; the user prompt at each new turn.",
           "isCorrect": false
         }
       ]

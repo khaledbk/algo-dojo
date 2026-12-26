@@ -35,22 +35,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They are alternative names for identical behaviors.",
+          "label": "never accepts any value but must be narrowed; unknown accepts none.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "`unknown` allows all inputs but blocks property access until narrowed; `never` represents an impossible type that accepts no values.",
+          "label": "unknown accepts any value but must be narrowed; never accepts none.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "`never` allows arbitrary method invocation without prior verification checks.",
+          "label": "unknown disables type checks like any; never is the same as void.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "`unknown` can only be deployed inside class constructors.",
+          "label": "unknown is for parameters only; never is for the return type only.",
           "isCorrect": false
         }
       ]
@@ -153,22 +153,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It marks an object property as optional.",
+          "label": "It removes a type from a union of several types.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It declares a type variable to be extracted dynamically from an evaluated condition.",
+          "label": "It captures a type inside a conditional type.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It enforces strict runtime checking rules for class declarations.",
+          "label": "It checks at run time that a value has a type.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It transforms a structure to match a primitive variable directly.",
+          "label": "It makes the properties of a type optional.",
           "isCorrect": false
         }
       ]

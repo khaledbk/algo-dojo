@@ -17,22 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The average latency over all requests.",
+          "label": "The average latency of the slowest 1% of the requests.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The slowest request in the sample.",
+          "label": "The latency of the slowest request in a sample of 99.",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "The latency value that 99 percent of requests beat.",
+          "label": "The value under which 99% of the requests are completed.",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "The latency after removing all outliers.",
+          "label": "The latency that remains after the outliers are removed.",
           "isCorrect": false
         }
       ]
@@ -95,20 +95,24 @@
       "type": "multiple-choice",
       "explanation": "Concurrency = dealing with many things at once (interleaved progress). Parallelism = doing many things at the same instant (simultaneous execution on multiple cores). A single-core CPU can be concurrent but not parallel.",
       "answers": [
-        { "id": "a", "label": "They are synonyms.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Concurrency runs tasks on several cores; parallelism uses only one core.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Concurrency is structuring work to make progress on many tasks; parallelism is actually executing them simultaneously.",
+          "label": "Concurrency manages many tasks at once; parallelism runs them at once.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Concurrency requires multiple cores; parallelism does not.",
+          "label": "Concurrency is for input and output; parallelism is for the network.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Parallelism is impossible on modern CPUs.",
+          "label": "Concurrency needs several processes; parallelism needs several threads.",
           "isCorrect": false
         }
       ]
@@ -123,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Mutual exclusion, hold-and-wait, no preemption, circular wait.",
+          "label": "Mutual exclusion, hold and wait, no preemption, circular wait.",
           "isCorrect": true
         },
         {
           "id": "b",
-          "label": "Atomicity, consistency, isolation, durability.",
+          "label": "Mutual exclusion, busy waiting, priority inversion, circular wait.",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Latency, throughput, jitter, packet loss.",
+          "label": "Shared memory, hold and wait, preemption, unbounded queues.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Read, write, modify, commit.",
+          "label": "Atomicity, hold and wait, isolation, circular references.",
           "isCorrect": false
         }
       ]
@@ -153,22 +157,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They are identical, just different names.",
+          "label": "A semaphore has one owner; a mutex admits up to N holders.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A mutex enforces exclusive ownership; a semaphore is a counter for signaling that allows up to N holders without ownership.",
+          "label": "A mutex has one owner; a semaphore admits up to N holders.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A mutex is faster than any semaphore.",
+          "label": "A mutex works between processes; a semaphore between threads.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "A semaphore can only count to one.",
+          "label": "A mutex blocks the thread; a semaphore never blocks it.",
           "isCorrect": false
         }
       ]
@@ -183,22 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "When two threads run on the same CPU.",
+          "label": "Two threads wait for each other, and neither of them can continue.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "When the result depends on the unpredictable interleaving of concurrent operations on shared state.",
+          "label": "The result depends on the order in which operations interleave.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "When the network is faster than the CPU.",
+          "label": "A thread with low priority never receives any processor time.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "When a thread runs faster than expected.",
+          "label": "Two threads run the same code, and the work is done only once.",
           "isCorrect": false
         }
       ]
@@ -213,22 +217,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Threads use more memory than processes.",
+          "label": "Processes share the memory of a thread; threads are isolated.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Threads share an address space within a process; processes are isolated and communicate via IPC.",
+          "label": "Threads share the memory of a process; processes are isolated.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Processes can never run in parallel.",
+          "label": "Threads are managed by the program; processes by the hardware.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Threads cannot be scheduled by the OS.",
+          "label": "Threads run on a single core; processes run on several cores.",
           "isCorrect": false
         }
       ]
@@ -243,22 +247,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Because resizing never happens.",
+          "label": "The copies are done in the background, outside of the push.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Because the rare O(n) resize cost amortizes to O(1) per operation across a sequence of pushes.",
+          "label": "The rare O(n) copies are spread over many cheap pushes.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Because the array is always pre-allocated.",
+          "label": "The array reserves its maximum size when it is created.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Because all operations are O(log n).",
+          "label": "The copies move only the new element, not the older ones.",
           "isCorrect": false
         }
       ]

@@ -79,16 +79,20 @@
       "answers": [
         {
           "id": "a",
-          "label": "Returns `undefined` (like `var`)",
+          "label": "Returns undefined, like var",
           "isCorrect": false
         },
-        { "id": "b", "label": "Returns `null`", "isCorrect": false },
+        {
+          "id": "b",
+          "label": "Returns null until the line",
+          "isCorrect": false
+        },
         {
           "id": "c",
-          "label": "Throws a ReferenceError (Temporal Dead Zone)",
+          "label": "Throws a ReferenceError",
           "isCorrect": true
         },
-        { "id": "d", "label": "Throws a TypeError", "isCorrect": false }
+        { "id": "d", "label": "Throws a TypeError instead", "isCorrect": false }
       ]
     },
     {
@@ -175,22 +179,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Inside the global execution context.",
+          "label": "In the closure where the object was first created.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Up the prototype chain via its internal prototype reference.",
+          "label": "Along the prototype chain, one object after another.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Within the neighboring block scope arrays.",
+          "label": "In the global object, then in the current module.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Inside the parent class constructor parameters.",
+          "label": "In the constructor function, then in its arguments.",
           "isCorrect": false
         }
       ]
@@ -295,22 +299,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "WeakMap elements sort keys automatically to accelerate loop speeds.",
+          "label": "Entries are sorted by key, which makes the search for one faster.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "WeakMap permits weak key references, allowing automated garbage collection of detached elements.",
+          "label": "Entries can be collected once the DOM element is no longer used.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "WeakMap serializes keys to ensure rapid deep comparisons.",
+          "label": "Entries are copied when read, so the element cannot be changed.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "WeakMap instances skip the main microtask loop completely.",
+          "label": "Entries expire after some time, so the memory use stays constant.",
           "isCorrect": false
         }
       ]
@@ -367,22 +371,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The chain breaks and throws an unhandled rejection error.",
+          "label": "The next block receives undefined, since no Promise was returned.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The value is wrapped into a resolved Promise, passing the string directly to the next block handler.",
+          "label": "The next block receives the string, wrapped in a resolved Promise.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Execution pauses until a separate trigger activates manually.",
+          "label": "The next block is skipped, and the chain stops without an error.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The value gets dumped into global memory space.",
+          "label": "The next block runs at once, before the current one has finished.",
           "isCorrect": false
         }
       ]
@@ -411,22 +415,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It flattens deeply nested structures recursively.",
+          "label": "It flattens all the levels, whatever the depth of the array.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It avoids allocating a temporary intermediate array structure by mapping and flattening in a single pass.",
+          "label": "It maps and flattens in one pass, without a temporary array.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It enables asynchronous mapping operations.",
+          "label": "It waits for the Promises that the callback function returns.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It processes elements from right to left.",
+          "label": "It changes the original array, so no new memory is allocated.",
           "isCorrect": false
         }
       ]
@@ -441,22 +445,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They are exactly identical.",
+          "label": "Rest parameters are read-only; arguments can be changed freely.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Rest parameters create a real Array instance; the legacy arguments object is an array-like structure without array methods.",
+          "label": "Rest parameters are a real array; arguments only looks like one.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Arguments can only track string types.",
+          "label": "Rest parameters include this; arguments contains only the values.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Rest parameters break execution context bindings.",
+          "label": "Rest parameters work in arrow functions; arguments does as well.",
           "isCorrect": false
         }
       ]

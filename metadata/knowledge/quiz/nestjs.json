@@ -17,22 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Service locator pattern at runtime.",
+          "label": "The controller creates them itself with the new keyword.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Constructor injection driven by the DI container.",
+          "label": "The container injects them through the constructor.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Manual `new` in each controller.",
+          "label": "The module exposes them on the global object.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Global singletons via `globalThis`.",
+          "label": "The decorator imports them from a fixed path.",
           "isCorrect": false
         }
       ]
@@ -45,18 +45,26 @@
       "type": "multiple-choice",
       "explanation": "Modules group related providers/controllers and declare what is exported to other modules. They are the DI boundary.",
       "answers": [
-        { "id": "a", "label": "A pure ES module file.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "It maps routes to the methods of the controllers.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "A DI boundary that groups providers and declares exports.",
+          "label": "It groups providers and declares what is exported.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A database migration unit.",
+          "label": "It validates the data received by the controllers.",
           "isCorrect": false
         },
-        { "id": "d", "label": "A test fixture.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "It loads the environment variables of the project.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -95,14 +103,26 @@
       "type": "multiple-choice",
       "explanation": "Providers are singletons by default (Scope.DEFAULT). REQUEST scope creates a new instance per request and breaks DI caching; TRANSIENT creates a new instance per injection site.",
       "answers": [
-        { "id": "a", "label": "Request-scoped.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Request: one new instance for each request.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Singleton across the application.",
+          "label": "Singleton: one instance for the application.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Transient per injection.", "isCorrect": false },
-        { "id": "d", "label": "Scoped per module.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "Transient: one new instance per consumer.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Durable: one instance for each tenant.",
+          "isCorrect": false
+        }
       ]
     },
     {

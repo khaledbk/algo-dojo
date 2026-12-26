@@ -67,22 +67,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Adding every plausible extension point up front.",
+          "label": "Add each possible extension point, so that no change is needed.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Keeping important decisions reversible and lowering the cost of changing direction later.",
+          "label": "Keep decisions reversible, so that a later change costs less.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Avoiding any decision until the project is already in production.",
+          "label": "Delay all decisions, so that the requirements are complete.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Standardizing every team on a single canonical model.",
+          "label": "Choose one standard for all, so that decisions are not repeated.",
           "isCorrect": false
         }
       ]
@@ -95,18 +95,26 @@
       "type": "multiple-choice",
       "explanation": "A modular monolith is the right default: lower operational tax, easier refactoring while boundaries are still being discovered. Microservices pay off later, when teams and load require independent deployment and scaling.",
       "answers": [
-        { "id": "a", "label": "Microservices on day one.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Microservices from the first day, to be merged if necessary.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "A modular monolith, splitting later when boundaries stabilize.",
+          "label": "A modular monolith, to be split when the boundaries are clear.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Serverless functions per endpoint.",
+          "label": "One serverless function per endpoint, with a shared database.",
           "isCorrect": false
         },
-        { "id": "d", "label": "A distributed monolith.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "Two services, one for the front end and one for the back end.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -119,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "You gain immediate consistency at the price of throughput.",
+          "label": "Immediate consistency, for lower throughput and larger messages.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "You gain temporal decoupling and scalability at the price of eventual consistency and harder debugging.",
+          "label": "Looser coupling, for eventual consistency and harder debugging.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "You eliminate the need for any error handling.",
+          "label": "Simpler debugging, for a central broker that orders everything.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "You guarantee exactly-once delivery for free.",
+          "label": "Exactly-once delivery, for a longer latency on each message.",
           "isCorrect": false
         }
       ]
@@ -149,22 +157,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Because event sourcing requires it.",
+          "label": "To store each change as an event that can be replayed later.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To let writes optimize for invariants and reads optimize for query shape, often with separate models or stores.",
+          "label": "To optimise writes for the rules and reads for the queries.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To remove the need for transactions.",
+          "label": "To send writes to the primary and reads to a backup server.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It is mandatory in any microservices architecture.",
+          "label": "To separate the public API from the API for administrators.",
           "isCorrect": false
         }
       ]
@@ -179,22 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The domain depends on the database.",
+          "label": "The domain depends on the adapters; the adapters depend on the ports.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Adapters depend on ports defined by the domain; the domain depends on nothing external.",
+          "label": "Adapters depend on the domain; the domain depends on nothing outside.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Each layer can freely depend on any other.",
+          "label": "Each layer depends on the layer below; the database is at the bottom.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The UI layer must own business rules.",
+          "label": "The ports depend on the framework; the domain depends on the ports.",
           "isCorrect": false
         }
       ]
@@ -251,22 +259,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Replacing the main application container.",
+          "label": "Running a second copy of the app that takes over after a failure.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Attaching cross-cutting infrastructure (proxy, observability, security) next to the app without modifying it.",
+          "label": "Adding a proxy or monitoring next to the app without changing it.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Holding the database for the app.",
+          "label": "Keeping the database of the app on the same machine as its code.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Running unit tests in production.",
+          "label": "Moving slow tasks of the app into a queue processed at night.",
           "isCorrect": false
         }
       ]
