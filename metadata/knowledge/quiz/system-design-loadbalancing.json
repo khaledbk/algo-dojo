@@ -17,22 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "L7 is faster because it does less work.",
+          "label": "L7 routes by address and port; L4 routes by the HTTP content.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "L4 routes by TCP/UDP; L7 routes by application-protocol content (HTTP headers, paths).",
+          "label": "L4 routes by address and port; L7 routes by the HTTP content.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "L4 supports TLS; L7 does not.",
+          "label": "L4 balances between regions; L7 balances inside one data center.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They are aliases in modern systems.",
+          "label": "L4 needs a certificate per service; L7 forwards encrypted data.",
           "isCorrect": false
         }
       ]
@@ -47,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It requires sticky sessions.",
+          "label": "It ignores new servers until the balancer is restarted.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It ignores backend load, so slow instances accumulate queues.",
+          "label": "It ignores the load, so slow servers build up queues.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It cannot work behind TLS.",
+          "label": "It sends a user to the same server for each request.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It only supports two backends.",
+          "label": "It needs the same number of requests from each client.",
           "isCorrect": false
         }
       ]
@@ -77,22 +77,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It is the fastest hash function.",
+          "label": "Each key is stored on all the servers, so the cache is never empty.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It minimizes key remapping when the backend pool changes, preserving cache hits.",
+          "label": "Few keys move when a server is added, so the cache stays useful.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It guarantees zero collisions.",
+          "label": "Each server gets exactly the same load, so no health check is needed.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It eliminates the need for health checks.",
+          "label": "New servers are filled first, so the cache warms up more quickly.",
           "isCorrect": false
         }
       ]
@@ -107,18 +107,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It encrypts traffic twice.",
+          "label": "Higher latency, and one more call for each request.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Uneven load, harder failover and scaling, lost state on backend failure.",
+          "label": "Uneven load, and lost sessions when a server fails.",
           "isCorrect": true
         },
-        { "id": "c", "label": "It breaks DNS.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "More cookies, and a new login for each new server.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "It only works for WebSockets.",
+          "label": "Weaker encryption, and shared keys between servers.",
           "isCorrect": false
         }
       ]
@@ -193,22 +197,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It removes the need for authorization checks.",
+          "label": "Permissions for each user, with no change in the identity provider.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Authenticated, encrypted service-to-service traffic without application changes (zero-trust).",
+          "label": "Encrypted and authenticated traffic, with no change in the code.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It replaces the database TLS configuration.",
+          "label": "Faster connections, because the services skip the TLS handshake.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It is a faster cipher suite.",
+          "label": "Encrypted data on disk, because the proxies hold the keys.",
           "isCorrect": false
         }
       ]
@@ -223,22 +227,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Control plane handles traffic; data plane handles configuration.",
+          "label": "The control plane carries the traffic; the data plane configures it.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Data plane proxies move traffic; control plane configures the proxies and issues identity.",
+          "label": "The data plane carries the traffic; the control plane configures it.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "They are two names for the same thing.",
+          "label": "The data plane stores the metrics; the control plane displays them.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The control plane runs in each pod, the data plane is centralized.",
+          "label": "The data plane is for users; the control plane is for services.",
           "isCorrect": false
         }
       ]

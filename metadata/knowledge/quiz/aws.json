@@ -15,20 +15,24 @@
       "type": "multiple-choice",
       "explanation": "A Region is a geographic area containing multiple isolated, low-latency Availability Zones. AZs are independent failure domains (separate power, networking, cooling).",
       "answers": [
-        { "id": "a", "label": "They are aliases.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "An AZ contains several Regions, each with its own legal framework.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "A Region contains multiple Availability Zones, each an independent failure domain.",
+          "label": "A Region contains several AZs, each an independent failure domain.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "An AZ is bigger than a Region.",
+          "label": "A Region is a data center; an AZ is a group of servers inside it.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Regions are virtual; AZs are physical.",
+          "label": "A Region is for storage services; an AZ is for compute services.",
           "isCorrect": false
         }
       ]
@@ -43,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Use root credentials by default.",
+          "label": "Grant read access to all, and write access to few.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Grant only the permissions needed for the task; default deny.",
+          "label": "Grant only the permissions that a task needs.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Use one role for the whole account.",
+          "label": "Grant broad access first, then remove what is unused.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Disable IAM in dev environments.",
+          "label": "Grant access to groups, and never to a single role.",
           "isCorrect": false
         }
       ]
@@ -99,18 +103,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The runtime is being patched.",
+          "label": "Lambda waits for the database connection to be opened again.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Lambda must provision a fresh execution environment before handling the request.",
+          "label": "Lambda prepares a new environment before it handles the request.",
           "isCorrect": true
         },
-        { "id": "c", "label": "The function timed out.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "Lambda reduces the memory of a function that is seldom called.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "The region is in maintenance.",
+          "label": "Lambda restarts a function that exceeded its time limit in the last call.",
           "isCorrect": false
         }
       ]
@@ -125,7 +133,7 @@
       "answers": [
         {
           "id": "a",
-          "label": "Internet Gateway attached directly to the private subnet.",
+          "label": "An Internet Gateway attached directly to the route table of the private subnet.",
           "isCorrect": false
         },
         {
@@ -179,14 +187,26 @@
       "type": "multiple-choice",
       "explanation": "Reserved Instances and Savings Plans offer significant discounts (up to 72%) compared to On-Demand pricing for committed long-term usage.",
       "answers": [
-        { "id": "a", "label": "On-Demand Instances", "isCorrect": false },
-        { "id": "b", "label": "Spot Instances", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "On-Demand Instances with a budget",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Dedicated Hosts with hourly billing",
+          "isCorrect": false
+        },
         {
           "id": "c",
-          "label": "Reserved Instances / Savings Plans",
+          "label": "Reserved Instances or Savings Plans",
           "isCorrect": true
         },
-        { "id": "d", "label": "Dedicated Hosts", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "Capacity Reservations without a term",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -199,7 +219,7 @@
       "answers": [
         {
           "id": "a",
-          "label": "The request is allowed because the Allow statement takes priority.",
+          "label": "The request is allowed because the Allow statement is more specific than the Deny.",
           "isCorrect": false
         },
         {
@@ -229,22 +249,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Multi-AZ is used for scaling read performance, while Read Replicas are for high availability.",
+          "label": "Multi-AZ scales reads; read replicas give automatic failover.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Multi-AZ provides synchronous replication for high availability/failover, while Read Replicas scale read queries asynchronously.",
+          "label": "Multi-AZ gives failover with a standby; read replicas scale reads.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Both features perform identical synchronous mirroring across regions.",
+          "label": "Multi-AZ copies data to another Region; read replicas stay in the same one.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Multi-AZ is a backup retention mechanism, whereas Read Replicas serve as the main data cache.",
+          "label": "Multi-AZ keeps older backups; read replicas keep the recent ones.",
           "isCorrect": false
         }
       ]
@@ -289,22 +309,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Encrypting the entire VPC network interface inside an isolated container.",
+          "label": "A KMS key encrypts the data directly, and is then rotated daily.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Encrypting data using a data key, and then encrypting the data key under a root key managed by KMS.",
+          "label": "A data key encrypts the data, and a KMS key encrypts the data key.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Wrapping an SSL certificate inside an IAM policy payload.",
+          "label": "A data key encrypts the data, and is stored beside it in clear.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "A protocol for safely sending structural hardware components between regions.",
+          "label": "Two KMS keys encrypt the same data, each in a different Region.",
           "isCorrect": false
         }
       ]

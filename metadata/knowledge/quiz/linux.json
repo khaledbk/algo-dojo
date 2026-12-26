@@ -15,14 +15,26 @@
       "type": "multiple-choice",
       "explanation": "7 = rwx (owner), 5 = r-x (group), 5 = r-x (others). Owner can read/write/execute; group and others can read/execute only.",
       "answers": [
-        { "id": "a", "label": "rwx for everyone.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Owner: rwx. Group: rw-. Others: r--.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "rwx for owner; r-x for group and others.",
+          "label": "Owner: rwx. Group and others: r-x.",
           "isCorrect": true
         },
-        { "id": "c", "label": "r-- for everyone.", "isCorrect": false },
-        { "id": "d", "label": "rwx for group only.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "Owner: rw-. Group and others: r-x.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Owner and group: rwx. Others: r-x.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -35,18 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "`SIGTERM` cannot be caught; `SIGKILL` can.",
+          "label": "SIGKILL can be handled by the process; SIGTERM cannot.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "`SIGTERM` is catchable for graceful shutdown; `SIGKILL` is forced by the kernel.",
+          "label": "SIGTERM can be handled by the process; SIGKILL cannot.",
           "isCorrect": true
         },
-        { "id": "c", "label": "They are identical.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "SIGTERM stops only the children; SIGKILL stops the parent.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "`SIGTERM` reboots the host.",
+          "label": "SIGTERM pauses the process; SIGKILL ends it for good.",
           "isCorrect": false
         }
       ]
@@ -61,16 +77,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "Sends only stderr to grep.",
+          "label": "Sends only stderr to grep, and hides stdout.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Redirects stderr into stdout and pipes the combined stream into grep.",
+          "label": "Sends both stdout and stderr to grep.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Discards stderr.", "isCorrect": false },
-        { "id": "d", "label": "Runs grep before command.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "Writes stderr to a file named 1, then runs grep.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Sends stdout to grep, and discards stderr.",
+          "isCorrect": false
+        }
       ]
     },
     {

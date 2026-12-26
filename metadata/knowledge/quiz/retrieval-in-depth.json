@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "retrieval-in-depth",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Retrieval in Depth",
+  "description": "Follow-up questions, passages and sections, reranking, thresholds, document versions and index changes.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "retrieval-in-depth-and-children",
+      "prompt": "A user asks about travel insurance, then writes \"And for children?\". The search returns toys. What do you add?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The search sees only the last message. Rewritten as \"travel insurance for children\", it finds the right passages.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A reranker that puts the best passages first in the list.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A larger overlap, so that passages share more sentences.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A step that rewrites the message as a complete question.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "A keyword search, added to the vector search each time.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-nearest-five",
+      "prompt": "For a question outside its scope, an assistant receives the five nearest passages and invents an answer. What do you change?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "There are always five nearest passages, even if none is relevant. A careful tone does not make an invented answer true.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Send ten passages, so that the right one has more chances.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Set a relevance threshold, and say \"not found\" below it.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Rerank the five passages, so that the best one is first.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Send the same five, and ask the model for a careful tone.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-input-type",
+      "prompt": "True or false: For search, some embedding models work better if you declare whether a text is a question or a document.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. The model prepares each type differently, so that short questions land near long answers. If you forget it, quality drops without an error.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-thirty-pages",
+      "prompt": "An assistant answers from one stable guide of 30 pages. A developer plans a vector database. What do you suggest?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The guide fits easily in the context, so nothing can be missed. A search becomes useful with a large or changing collection.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Use the database, with one passage for each page.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Use a keyword search, which is simpler than a database.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Use fine-tuning, so that the model knows the guide.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Put the whole guide in the prompt, with prompt caching.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-lost-exception",
+      "prompt": "The right passages are found, but the exception written two paragraphs below is missing in the answers. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Small passages give a precise search, and sections give a complete answer. Whole documents make the search less precise.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Search whole documents, then send the three best.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Search small passages, then rerank them by relevance.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Search small passages, then send the complete section.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Search smaller passages, then send the best five.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-rank-twelve",
+      "prompt": "The right passage is often found, but at rank 12, and only five are sent to the model. What do you try first?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The passage exists in the results, so the order is the problem. A higher threshold would remove it completely.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Raise the similarity threshold, to remove weak passages.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Take 40 candidates, rerank them, and send the best five.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Change the embedding model, and build the index again.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Make the passages longer, so that each one contains more.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-new-version",
+      "prompt": "True or false: When a document is replaced, adding the new version to the index is enough.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. The old version can still be found and quoted. Remove it, or mark it as replaced and exclude it from the search.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-three-hundred-euros",
+      "prompt": "A passage such as \"The limit is 300 euros\" is found, but it belongs to another contract. What is missing in the index?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A passage cut from its document loses its subject. A short context added before the encoding gives it back, and permits a filter.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "An overlap between passages, so that no sentence is cut.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A keyword index, so that exact amounts are found.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A larger number of results, so that both contracts appear.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The contract and section name, added to each passage.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-missing-articles",
+      "prompt": "The content team asks which articles are missing in the knowledge base. What do you give them?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Unanswered questions show the real need. Articles that are rarely opened show the opposite: content without demand.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The articles that were opened least in the last month.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The articles that received the lowest ratings from readers.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Groups of real questions with weak scores or no answer.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The articles that were not updated for more than a year.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-three-million",
+      "prompt": "You change the embedding model for 3 million passages, and the service cannot stop. How do you proceed?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Vectors from two models cannot be compared, so any mixture gives wrong results. The first index permits a return in seconds.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Encode all the passages again in the same index, at night.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Build a second index, test it, switch, and keep the first.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Encode the questions with the new model; keep the old vectors.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Encode new documents with the new model, and the rest later.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-five-minutes",
+      "prompt": "An application loads the price list into the prompt and refreshes it each hour. A new price must now apply within five minutes. What do you propose?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Separate what changes from what is stable. A full reload each minute also rewrites the cache each time and still leaves a delay.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Read prices with a tool per request; cache the stable text.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Reload the full list each minute, and cache the whole prompt.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Reload the list each hour, and send an alert on each change.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Search the prices in an index that is rebuilt every night.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-in-depth-seventy-thirty",
+      "prompt": "In 100 wrong answers, the right passage was in the context 70 times, and absent 30 times. Where do you work first?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "First classify the failures by stage. A better search can solve 30 cases at most, and more passages can make the 70 others worse.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "On the search: the right passage is absent in 30 cases.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "On the context: send more passages with each question.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "On the documents: rewrite those behind the 100 answers.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "On generation: in 70 cases the passage was not used well.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

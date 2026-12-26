@@ -17,16 +17,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "All rows from the right table.",
+          "label": "Right rows without a match, with NULL on the left.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Every left-side row, with NULLs where the right has no match.",
+          "label": "Left rows without a match, with NULL on the right.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Cartesian product.", "isCorrect": false },
-        { "id": "d", "label": "Distinct rows only.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "All the combinations of left rows and right rows.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Left rows with a match, but without duplicates.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -53,22 +61,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "An index over every column in the table.",
+          "label": "An index with all the columns that a table contains.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "An index that contains every column needed by the query, enabling an index-only scan.",
+          "label": "An index with all the columns that a query needs.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "An index on the primary key only.",
+          "label": "An index on the primary key with all foreign keys.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "A synonym for a unique index.",
+          "label": "An index on the rows that match a fixed condition.",
           "isCorrect": false
         }
       ]
@@ -121,22 +129,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "`jsonb` only accepts arrays.",
+          "label": "json is stored as binary and can be indexed; jsonb stays as text.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "`jsonb` is parsed/binary, indexable with GIN, faster to query; `json` is raw text.",
+          "label": "jsonb is stored as binary and can be indexed; json stays as text.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "`json` supports operators that `jsonb` does not.",
+          "label": "jsonb keeps the order of the keys; json sorts them when it writes.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They are stored identically.",
+          "label": "jsonb is limited to one level; json accepts nested structures.",
           "isCorrect": false
         }
       ]
@@ -151,8 +159,8 @@
       "answers": [
         { "id": "a", "label": "`FOR UPDATE NOWAIT`", "isCorrect": false },
         { "id": "b", "label": "`FOR UPDATE SKIP LOCKED`", "isCorrect": true },
-        { "id": "c", "label": "`FOR SHARE`", "isCorrect": false },
-        { "id": "d", "label": "`LOCK TABLE`", "isCorrect": false }
+        { "id": "c", "label": "`FOR NO KEY UPDATE`", "isCorrect": false },
+        { "id": "d", "label": "`LOCK TABLE ... NOWAIT`", "isCorrect": false }
       ]
     }
   ]

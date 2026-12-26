@@ -271,20 +271,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "It always runs in O(n log n).",
+          "label": "It has the same running time for every input order.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It preserves the relative order of equal-key elements.",
+          "label": "It keeps equal elements in their original order.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It uses O(1) extra memory.",
+          "label": "It gives the same result on every machine used.",
           "isCorrect": false
         },
-        { "id": "d", "label": "It cannot be parallelized.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "It never needs extra memory for its operations.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -297,22 +301,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Because recursion is always slower than iteration.",
+          "label": "Each call copies the whole input, and the heap has a limited size.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Because each call adds a stack frame and the call stack is bounded.",
+          "label": "Each call adds a frame, and the call stack has a limited size.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Because the heap cannot grow during recursion.",
+          "label": "Each call takes longer than the last, so the process times out.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Because the GC pauses during recursive calls.",
+          "label": "Each call opens a new thread, and the system limits their number.",
           "isCorrect": false
         }
       ]

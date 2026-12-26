@@ -9,6 +9,7 @@ import type {
   AiSessionStreamEvent,
   AiSessionTransport,
 } from "@/ai/session/types";
+import { MAX_REVIEW_OUTPUT_TOKENS } from "@/ai/transport/limits";
 
 type FetchLike = typeof fetch;
 
@@ -65,7 +66,7 @@ export class OllamaNativeReviewTransport implements AiReviewTransport {
           options: {
             temperature: 0,
             top_p: 0.1,
-            num_predict: 220,
+            num_predict: MAX_REVIEW_OUTPUT_TOKENS,
           },
         }),
         signal: AbortSignal.timeout(this.config.timeoutMs),

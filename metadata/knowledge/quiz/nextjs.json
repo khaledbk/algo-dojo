@@ -35,16 +35,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "SSG renders at build time; SSR renders per request.",
+          "label": "SSG renders at build time; SSR on each request.",
           "isCorrect": true
         },
         {
           "id": "b",
-          "label": "SSR is for static blogs only.",
+          "label": "SSG renders in the browser; SSR on the server.",
           "isCorrect": false
         },
-        { "id": "c", "label": "SSG runs in the browser.", "isCorrect": false },
-        { "id": "d", "label": "They are aliases.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "SSG renders on each request; SSR at build time.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "SSG renders the layout only; SSR the whole page.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -57,22 +65,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It encrypts SSR responses.",
+          "label": "It renders each page again for every visitor on the server.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It keeps cached static pages while revalidating them in the background.",
+          "label": "It serves cached pages and refreshes them in the background.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It disables server rendering.",
+          "label": "It sends only the parts of the page that changed since then.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It replaces edge functions.",
+          "label": "It builds all the pages again each time the data changes.",
           "isCorrect": false
         }
       ]
@@ -109,28 +117,32 @@
     },
     {
       "id": "next-middleware-runtime",
-      "prompt": "Where does Next.js Middleware execute?",
+      "prompt": "Where does Next.js Middleware (named Proxy since version 16) execute?",
       "level": "mid",
       "score": 6,
       "type": "multiple-choice",
-      "explanation": "Middleware runs at the Edge runtime before the request reaches a route, with a restricted API surface (no Node.js fs, no native modules).",
+      "explanation": "It runs on the server side before the request reaches a route. Older versions use the Edge runtime, with a restricted API. Since version 16 it is named Proxy and uses the Node.js runtime by default.",
       "answers": [
         {
           "id": "a",
-          "label": "In the browser before navigation.",
+          "label": "In the browser, before the navigation to the new page.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "At the Edge runtime before a request hits the route.",
+          "label": "On the server side, before the request reaches the route.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Inside each React component.",
+          "label": "In the build step, when the routes are generated.",
           "isCorrect": false
         },
-        { "id": "d", "label": "Only in the build step.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "In each component, before it is rendered on the server.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -153,20 +165,24 @@
       "type": "multiple-choice",
       "explanation": "Tag your `fetch` calls with `next: { tags: [...] }`, then call `revalidateTag('...')` inside the Server Action. `revalidatePath` is the path-based variant.",
       "answers": [
-        { "id": "a", "label": "Restart the dev server.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Call router.refresh in each component that shows the data.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Call `revalidateTag` (or `revalidatePath`) on the affected tags.",
+          "label": "Call revalidateTag or revalidatePath for the affected data.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Set `cache: 'no-store'` globally.",
+          "label": "Set the no-store option on all the fetches of the project.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Manually clear `localStorage`.",
+          "label": "Set a shorter revalidate time on the pages that changed.",
           "isCorrect": false
         }
       ]
@@ -181,22 +197,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Templates preserve state, layouts do not.",
+          "label": "A template keeps its state between routes; a layout starts again.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Layouts preserve state and DOM structure across route changes, whereas templates recreate instances and reset state.",
+          "label": "A layout keeps its state between routes; a template starts again.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Layouts compile exclusively on client machines.",
+          "label": "A layout runs in the browser; a template runs on the server only.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Templates handle database connections, layouts handle styling.",
+          "label": "A layout wraps a single page; a template wraps all of the pages.",
           "isCorrect": false
         }
       ]
@@ -211,22 +227,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "By changing the nested file extension to a client type.",
+          "label": "Import it directly in the file of the Client Component.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "By passing the Server Component as a children prop within a parent Server Component composition context.",
+          "label": "Pass it as children from a parent Server Component.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "By leveraging a standard dynamic import with structural overrides.",
+          "label": "Add the use server directive at the top of its file.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Nesting server components inside client elements is fully forbidden.",
+          "label": "Load it with a dynamic import and the ssr option off.",
           "isCorrect": false
         }
       ]
@@ -255,22 +271,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It formats global application metadata parameters.",
+          "label": "It checks the route parameters of each request at run time.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It specifies route path parameters at build time to pre-render dynamic segments statically.",
+          "label": "It lists the route parameters to pre-render at build time.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It feeds real-time updates directly into browser state caches.",
+          "label": "It creates the title and the metadata of each dynamic page.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It triggers isolated client execution routines.",
+          "label": "It redirects the parameters that do not match any page.",
           "isCorrect": false
         }
       ]
@@ -285,22 +301,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It terminates network traffic after a baseline threshold.",
+          "label": "With error.js, which shows a message until the data is ready.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It creates a React Suspense boundary automatically using a `loading.js` file to stream UI pieces.",
+          "label": "With loading.js, which wraps the page in a Suspense boundary.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It transforms server tasks into static client variables.",
+          "label": "With layout.js, which waits for the data before it renders.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It halts full element evaluation until database actions finalize.",
+          "label": "With route.js, which sends the data to the page in parts.",
           "isCorrect": false
         }
       ]

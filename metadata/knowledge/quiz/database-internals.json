@@ -67,22 +67,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "There is no meaningful difference; they are interchangeable terms.",
+          "label": "Latches protect rows for a transaction; locks protect pages in memory.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Latches guard in-memory structures briefly; locks guard transactional data correctness.",
+          "label": "Latches protect memory structures briefly; locks protect transactions.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Latches are only for network calls, while locks are only for storage.",
+          "label": "Latches are requested by the application; locks are set by the engine.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Locks are faster but less safe than latches.",
+          "label": "Latches are for reading operations; locks are for writing operations.",
           "isCorrect": false
         }
       ]
@@ -97,22 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It eliminates the need for indexes.",
+          "label": "Writers do not block each other, since the last write always wins.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It allows readers and writers to proceed without blocking each other by keeping multiple row versions.",
+          "label": "Readers and writers do not block each other, thanks to row versions.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It removes the need for backups.",
+          "label": "Queries need no index, since each version is stored in key order.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It guarantees serializability automatically.",
+          "label": "Transactions are always serializable, without any locks, conflicts or retries.",
           "isCorrect": false
         }
       ]
@@ -127,16 +127,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "It encrypts the table on disk.",
+          "label": "It moves the rows that are seldom read to a slower type of storage.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It reclaims space from dead row versions and maintains visibility metadata for MVCC.",
+          "label": "It frees the space of dead row versions left by updates and deletes.",
           "isCorrect": true
         },
-        { "id": "c", "label": "It restarts the database.", "isCorrect": false },
-        { "id": "d", "label": "It rewrites all WAL files.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "It removes the duplicate rows that concurrent transactions created.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It writes the pages in memory to the disk before a planned restart.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -147,16 +155,24 @@
       "type": "multiple-choice",
       "explanation": "WAL ensures durability and crash recovery: changes are written sequentially to the log and fsynced before the in-place update is considered durable. On crash, replay restores committed transactions.",
       "answers": [
-        { "id": "a", "label": "Speed up SELECT queries.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "To speed up queries, by keeping the most recent rows in memory.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Provide durability and crash recovery by recording changes sequentially before applying them.",
+          "label": "To recover after a crash, by recording changes before applying them.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Encrypt user data.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "To audit users, by recording each query with its author and the exact time.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "Replace the need for indexes.",
+          "label": "To save space, by grouping small changes before they are stored.",
           "isCorrect": false
         }
       ]
@@ -181,18 +197,26 @@
       "type": "multiple-choice",
       "explanation": "Phase 1 (growing): the transaction acquires locks but releases none. Phase 2 (shrinking): it releases locks and acquires no new ones. Strict 2PL holds all locks until commit/abort, providing serializability.",
       "answers": [
-        { "id": "a", "label": "Read phase, write phase.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "A phase that prepares the commit, then a phase that confirms it.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Growing phase (acquire locks) and shrinking phase (release locks).",
+          "label": "A phase that acquires locks, then a phase that releases them.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Prepare phase, commit phase.",
+          "label": "A phase that reads all the rows, then a phase that writes them.",
           "isCorrect": false
         },
-        { "id": "d", "label": "Plan phase, execute phase.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "A phase that plans the query, then a phase that executes it.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -205,22 +229,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They make deadlocks impossible by design.",
+          "label": "They prevent the cycle by locking whole tables in a fixed order.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "They detect cycles in the wait-for graph and abort one transaction; the application retries.",
+          "label": "They detect the cycle and abort one transaction, which can retry.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "They reboot the database server.",
+          "label": "They wait until one of the transactions gives up its own locks.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They escalate to OS-level mutex.",
+          "label": "They let both transactions commit, then repair the conflict.",
           "isCorrect": false
         }
       ]

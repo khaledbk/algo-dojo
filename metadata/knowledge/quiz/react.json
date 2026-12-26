@@ -17,18 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "For accessibility screen readers.",
+          "label": "To give each item a unique selector for its styles.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To give each element a stable identity for diffing across renders.",
+          "label": "To give each item a stable identity between renders.",
           "isCorrect": true
         },
-        { "id": "c", "label": "To allow CSS selectors.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "To let assistive tools announce the items in order.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "They are purely a TypeScript requirement.",
+          "label": "To let React sort the items before it renders them.",
           "isCorrect": false
         }
       ]
@@ -43,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It breaks TypeScript inference.",
+          "label": "The list is rendered twice each time the order changes.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It associates component state with the position instead of the item.",
+          "label": "The state stays with the position, not with the item.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It forces a full unmount on every render.",
+          "label": "The keys are numbers, and React accepts only strings.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Indexes are not unique enough for React.",
+          "label": "The items are unmounted each time the parent renders.",
           "isCorrect": false
         }
       ]
@@ -103,16 +107,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "To skip re-renders entirely.",
+          "label": "To prevent a component from rendering again.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To cache a computed value or stable reference between renders.",
+          "label": "To keep a computed value between two renders.",
           "isCorrect": true
         },
-        { "id": "c", "label": "To replace `useState`.", "isCorrect": false },
-        { "id": "d", "label": "To run side effects.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "To run a side effect after the first render.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "To keep a value that changes without a render.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -135,16 +147,24 @@
       "type": "multiple-choice",
       "explanation": "Double-invocation surfaces bugs caused by effects that are not idempotent or that fail to clean up — preparing the codebase for future reusable-state features.",
       "answers": [
-        { "id": "a", "label": "To stress-test the GPU.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "To measure the time that each effect takes to run.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "To surface effects that are not idempotent or that leak.",
+          "label": "To reveal effects that leak or cannot run twice.",
           "isCorrect": true
         },
-        { "id": "c", "label": "It is a bug in React 18.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "To prepare the page for rendering on the server.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "To enable concurrent rendering.",
+          "label": "To check the types of the props a second time.",
           "isCorrect": false
         }
       ]
@@ -159,20 +179,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "Driven by React state via `value` and `onChange`.",
+          "label": "Set by React state through value and onChange.",
           "isCorrect": true
         },
         {
           "id": "b",
-          "label": "Driven by the DOM and read via a ref.",
+          "label": "Set by the DOM and read through a ref on submit.",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Driven by a Redux store only.",
+          "label": "Set once with defaultValue, then left to the DOM.",
           "isCorrect": false
         },
-        { "id": "d", "label": "Read-only.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "Set by a form library that stores it in a context.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -185,22 +209,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Throttle network requests automatically.",
+          "label": "Show an error message when one of the children fails.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Declaratively render a fallback while a child is waiting on something async.",
+          "label": "Show a fallback while a child waits for something.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Force every child to re-render.",
+          "label": "Delay the effects of a child until the page is idle.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Disable concurrent rendering.",
+          "label": "Cancel the requests of a child that is unmounted.",
           "isCorrect": false
         }
       ]

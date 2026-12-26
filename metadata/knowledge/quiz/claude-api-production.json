@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-api-production",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Claude API: Running in Production",
+  "description": "Stop reasons, streaming errors, rate limits, cache lifetime, effort and structured results on the Messages API.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-api-production-cut-summary",
+      "prompt": "A summary shown to users sometimes ends in the middle of a sentence. The API returns HTTP 200. What do you check first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A cut reply is a successful response with the stop reason max_tokens. The status code says nothing about it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The usage, to see whether the input was read from the cache.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The stop_reason, to see whether the reply reached max_tokens.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The system prompt, to see whether it asks for short summaries.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The input size, to see whether the document fits in the context.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-batch-matching",
+      "prompt": "A nightly batch writes 8,000 product descriptions. How do you match each result to its product?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Batch results can come back in any order. Matching by position works in small tests, then assigns texts to the wrong products.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "By the custom_id sent with each request, whatever the order.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "By position, since results come back in the order submitted.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "By the message ID that the API returns with each result.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "By the product name, which the model repeats in each text.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-project-file-api",
+      "prompt": "True or false: A Messages API call from your own script automatically reads the CLAUDE.md file of the project.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Claude Code and the Agent SDK load project files. With the Messages API, the model sees only what the request contains.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-three-results",
+      "prompt": "Claude requests three tools in a single reply. How do you return the results?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Each tool request needs its own result in the message that follows, and text comes after the results. Separate messages also teach Claude to stop calling tools in parallel.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Three user messages in a row, with one result in each of them.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A text that introduces the results, then the three results.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Three results in the next user message, placed before any text.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "One result with the three outputs, under the first tool ID.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-retry-together",
+      "prompt": "200 workers receive a 429 at the same moment, all retry one second later, and fail together again. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Identical delays recreate the same peak. More keys do not help, because the limits apply to the organisation and not to the key.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Double the delay after each failure, up to a full minute.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Follow retry-after, add a random delay, and share one limiter.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Give each worker its own API key in the same organisation.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Retry three times at most, then record the request as failed.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-twelve-minutes",
+      "prompt": "Advisers write about every 12 minutes in sessions that begin with a 40,000-token policy. The cache is written each time and never read. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Each read renews the five minutes, but here the pause is longer. The one-hour write costs 2 times the input price instead of 1.25, and reads cost about a tenth.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The lifetime: use one hour, as the default five minutes expires.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The threshold: the policy is too short to be written to the cache.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The breakpoint: move it from the policy to the last message.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The order: put the date and the adviser's name before the policy.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-saved-draft",
+      "prompt": "A tool streams letters and saves them as they arrive. Some saved letters are incomplete, although the status was 200. Which rule do you apply?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "With streaming, the status is sent before the text. An error event, such as an overload, can still arrive in the middle.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Mark a letter as final if the request returned a status 200.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Mark a letter as final after content_block_stop, and save it.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Mark a letter as final if its length is above a set minimum.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Mark a letter as final after message_stop, and handle errors.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-pause-turn",
+      "prompt": "True or false: When the stop reason is pause_turn, you send the assistant content back so that Claude can continue its work.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. A loop of server tools, such as web search, reached its limit of iterations. The turn is not finished, so it needs no new question.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-output-bill",
+      "prompt": "In a live assistant, 80% of the cost is output, mostly thinking on simple questions. Which lever do you try first?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Effort acts on thinking and on answers. Batches do not suit users who wait, and a lower max_tokens cuts answers without making them concise.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Cache the system prompt and the tools, then measure the cost.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Lower the effort on simple questions, then measure quality.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Send the questions in batches, at half of the normal price.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Halve max_tokens, so that every answer has to be shorter.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-half-tool-call",
+      "prompt": "A reply stops with max_tokens in the middle of a tool call that moves stock between warehouses. What should your loop do?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A repaired call can be valid JSON with a wrong or missing quantity. An incomplete tool call must never be executed.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Drop the call, and send the request again with a higher limit.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Close the JSON, check it with the schema, and run the call.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Return a tool error, and let the model send the missing part.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Keep the fields received, and ask only for those that are missing.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-first-limit",
+      "prompt": "At peak: 300 requests per minute, each with 20,000 input tokens (18,000 read from cache) and 500 output tokens. Limits per minute: 1,000 requests, 1,000,000 uncached input tokens, 120,000 output tokens. What blocks first?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Tokens read from cache do not count, so input is 300 x 2,000 = 600,000. Output is 300 x 500 = 150,000, above the limit.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Input: 6,000,000 tokens are needed, for a limit of 1,000,000.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Requests: 300 per minute are close to the limit of 1,000.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Nothing: the three values stay below their limits at peak.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Output: 150,000 tokens are needed, for a limit of 120,000.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-api-production-citations-and-schema",
+      "prompt": "A legal tool must use native citations on its documents and return JSON that follows a schema. The API rejects the request. Which design works?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Citations insert blocks inside the text, which a strict schema does not permit. The two features cannot be used in the same request.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One call with both, if the schema has a field for citations.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "One call with both, if the documents are sent as plain text.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Two calls: one with citations, then one that builds the JSON.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "One call with both, if the answer is streamed to the client.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

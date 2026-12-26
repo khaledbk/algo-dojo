@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import { MAX_REVIEW_OUTPUT_TOKENS } from "@/ai/transport/limits";
 import type {
   AiReviewConfig,
   AiReviewRequest,
@@ -76,7 +77,7 @@ export class OpenAiCompatibleReviewTransport implements AiReviewTransport {
       model: this.config.model,
       temperature: 0,
       top_p: 0.1,
-      max_tokens: 220,
+      max_tokens: MAX_REVIEW_OUTPUT_TOKENS,
       messages: [
         {
           role: "system",
