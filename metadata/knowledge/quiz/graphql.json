@@ -17,18 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A flat list of column names.",
+          "label": "A flat list of columns with their filters.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A hierarchical tree of fields whose shape mirrors the response.",
+          "label": "A tree of fields that mirrors the response.",
           "isCorrect": true
         },
-        { "id": "c", "label": "A SQL statement.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "A path with parameters for each resource.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "A URL with path parameters.",
+          "label": "A graph of nodes with a depth for each edge.",
           "isCorrect": false
         }
       ]
@@ -41,14 +45,26 @@
       "type": "multiple-choice",
       "explanation": "By letting the client pick exactly the fields it needs, GraphQL reduces both over-fetching (extra fields) and under-fetching (multiple round trips).",
       "answers": [
-        { "id": "a", "label": "TLS overhead.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Responses that browsers refuse to cache.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Over- and under-fetching of fields.",
+          "label": "Responses with too many or too few fields.",
           "isCorrect": true
         },
-        { "id": "c", "label": "CORS handshakes.", "isCorrect": false },
-        { "id": "d", "label": "Database deadlocks.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "Requests blocked by cross-origin rules.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Requests repeated after a network error.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -59,14 +75,26 @@
       "type": "multiple-choice",
       "explanation": "DataLoader batches and dedupes per-request lookups, turning N child resolver calls into a single batched fetch.",
       "answers": [
-        { "id": "a", "label": "Disable caching.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Cache the complete response of the query in a CDN.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Batch and dedupe child fetches with a DataLoader-style loader.",
+          "label": "Batch the child fetches per request with a DataLoader.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Use REST instead.", "isCorrect": false },
-        { "id": "d", "label": "Always SELECT *.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "Limit the depth of the queries that clients can send.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Split the query into several smaller HTTP requests.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -89,18 +117,26 @@
       "type": "multiple-choice",
       "explanation": "GraphQL returns 200 OK with a body containing `errors[]` and a partial `data` object (the offending field set to `null`). Status-code error semantics are HTTP-level.",
       "answers": [
-        { "id": "a", "label": "HTTP 500 with no body.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "HTTP 500 with an empty body and an error header.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "HTTP 200 with `data` (partial) and an `errors` array.",
+          "label": "HTTP 200 with partial data and an errors array.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "HTTP 4xx with a stack trace.",
+          "label": "HTTP 400 with the name of the field that failed.",
           "isCorrect": false
         },
-        { "id": "d", "label": "A binary protobuf payload.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "HTTP 206 with the fields that were resolved first.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -113,22 +149,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Replace database transactions.",
+          "label": "Faster resolvers, and fewer calls to the database.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Smaller payloads plus an allow-list of executable query shapes.",
+          "label": "Smaller requests, and a list of permitted queries.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Force every query to be a subscription.",
+          "label": "Results saved on the server between two sessions.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Disable schema introspection.",
+          "label": "Queries that continue when the client disconnects.",
           "isCorrect": false
         }
       ]
@@ -143,20 +179,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "Long-polling over HTTP/1.0.",
+          "label": "Long polling with a request every second.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "WebSockets via the `graphql-ws` protocol.",
+          "label": "WebSockets with the graphql-ws protocol.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "gRPC bidirectional streams.",
+          "label": "HTTP/2 server push from the main endpoint.",
           "isCorrect": false
         },
-        { "id": "d", "label": "FTP.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "Webhooks that call a URL of the browser.",
+          "isCorrect": false
+        }
       ]
     }
   ]

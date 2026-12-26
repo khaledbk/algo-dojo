@@ -15,10 +15,10 @@
       "type": "multiple-choice",
       "explanation": "The pattern does not mandate a specific outcome. Common implementations silently drop the request, throw an exception, or route it to a catch-all default handler at the end of the chain. The pattern leaves this policy to the concrete chain setup.",
       "answers": [
-        { "id": "a", "label": "The request is automatically retried from the start of the chain", "isCorrect": false },
-        { "id": "b", "label": "The first handler always handles it as a fallback", "isCorrect": false },
-        { "id": "c", "label": "An exception is always thrown by the pattern itself", "isCorrect": false },
-        { "id": "d", "label": "It depends on the implementation—it may be silently dropped, thrown, or caught by a default handler", "isCorrect": true }
+        { "id": "a", "label": "The request returns to the first handler, which must then process it", "isCorrect": false },
+        { "id": "b", "label": "The request stays in the chain until a new handler is registered", "isCorrect": false },
+        { "id": "c", "label": "The pattern itself throws an exception that the client must catch", "isCorrect": false },
+        { "id": "d", "label": "It depends: the request may be dropped, rejected or sent to a default", "isCorrect": true }
       ]
     },
     {
@@ -43,10 +43,10 @@
       "type": "multiple-choice",
       "explanation": "In Strategy the client explicitly selects and swaps the algorithm—the context is passive. In State, the context or the state objects themselves trigger transitions; the client is usually unaware which concrete state is active. Strategy is about choosing between algorithms; State is about a machine that moves through states based on events.",
       "answers": [
-        { "id": "a", "label": "Strategy uses composition; State uses inheritance only", "isCorrect": false },
-        { "id": "b", "label": "Strategy cannot change behavior at runtime; State can", "isCorrect": false },
-        { "id": "c", "label": "In State, transitions are managed internally; in Strategy, the client explicitly selects the algorithm", "isCorrect": true },
-        { "id": "d", "label": "State is structural; Strategy is behavioral", "isCorrect": false }
+        { "id": "a", "label": "Strategy changes by itself; with State, the client chooses", "isCorrect": false },
+        { "id": "b", "label": "State uses inheritance; Strategy uses static functions only", "isCorrect": false },
+        { "id": "c", "label": "State changes by itself; with Strategy, the client chooses", "isCorrect": true },
+        { "id": "d", "label": "State is for one object; Strategy is shared by all objects", "isCorrect": false }
       ]
     },
     {
@@ -139,10 +139,10 @@
       "type": "multiple-choice",
       "explanation": "If a notified observer modifies the Subject (or triggers another notification), it can cause recursive or cascading notifications. This leads to stack overflows, infinite loops, or objects observed in an intermediate inconsistent state. Guards (e.g., a 'notifying' flag) are often needed.",
       "answers": [
-        { "id": "a", "label": "Observers cannot be added to a Subject at runtime", "isCorrect": false },
-        { "id": "b", "label": "Notification always arrives in a guaranteed, deterministic order", "isCorrect": false },
-        { "id": "c", "label": "A notified observer that modifies the Subject can trigger recursive or cascading update cycles", "isCorrect": true },
-        { "id": "d", "label": "Observers must always pull data; push-based notification is not supported", "isCorrect": false }
+        { "id": "a", "label": "An observer that is slow makes the subject drop all of the next updates", "isCorrect": false },
+        { "id": "b", "label": "An observer that is added late receives all the earlier updates", "isCorrect": false },
+        { "id": "c", "label": "An observer that changes the subject can start a chain of updates", "isCorrect": true },
+        { "id": "d", "label": "An observer that throws is removed from the list by the subject", "isCorrect": false }
       ]
     },
     {
@@ -153,10 +153,10 @@
       "type": "multiple-choice",
       "explanation": "Chain of Responsibility passes a request along a chain where each handler decides to handle it (and optionally stop propagation) or pass it to the next. Observer broadcasts to all listeners—it does not support early termination. Mediator centralizes coordination rather than pipelining.",
       "answers": [
-        { "id": "a", "label": "Observer", "isCorrect": false },
+        { "id": "a", "label": "Observer with priorities", "isCorrect": false },
         { "id": "b", "label": "Chain of Responsibility", "isCorrect": true },
-        { "id": "c", "label": "Mediator", "isCorrect": false },
-        { "id": "d", "label": "Command", "isCorrect": false }
+        { "id": "c", "label": "Mediator between handlers", "isCorrect": false },
+        { "id": "d", "label": "Command with an undo list", "isCorrect": false }
       ]
     },
     {
@@ -167,10 +167,10 @@
       "type": "multiple-choice",
       "explanation": "Template Method uses inheritance—the algorithm skeleton is fixed in the parent, and variation is through overriding. This couples the variant to the parent class hierarchy. Strategy uses composition—the variable algorithm is injected as an object, making it easier to swap and test independently. Strategy is more flexible; Template Method is simpler for tightly related variants.",
       "answers": [
-        { "id": "a", "label": "Template Method supports runtime algorithm swapping; Strategy requires compile-time selection", "isCorrect": false },
-        { "id": "b", "label": "Strategy is behavioral; Template Method is structural", "isCorrect": false },
-        { "id": "c", "label": "Template Method fixes the algorithm in a parent class via inheritance; Strategy injects the variable part via composition, making it easier to swap independently", "isCorrect": true },
-        { "id": "d", "label": "They are identical in implementation; the distinction is only conceptual", "isCorrect": false }
+        { "id": "a", "label": "Template Method varies at run time; Strategy varies at compile time", "isCorrect": false },
+        { "id": "b", "label": "Template Method varies the whole algorithm; Strategy varies one step", "isCorrect": false },
+        { "id": "c", "label": "Template Method varies by inheritance; Strategy varies by composition", "isCorrect": true },
+        { "id": "d", "label": "Template Method needs an interface; Strategy needs an abstract class", "isCorrect": false }
       ]
     }
   ]

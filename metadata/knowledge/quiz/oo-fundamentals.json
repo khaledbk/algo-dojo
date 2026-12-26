@@ -67,22 +67,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Overloading is resolved at runtime; overriding is resolved at compile time",
+          "label": "Overloading replaces a parent method; overriding changes the parameters",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Overloading changes the return type only; overriding changes the parameters",
+          "label": "Overloading is resolved at run time; overriding is resolved by the compiler",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Overloading is only possible with static methods",
+          "label": "Overloading changes the return type; overriding changes the visibility",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Overloading defines multiple methods with the same name but different signatures; overriding replaces a superclass method in a subclass",
+          "label": "Overloading changes the parameters; overriding replaces a parent method",
           "isCorrect": true
         }
       ]
@@ -97,22 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Performance degrades quadratically when more than four parent classes exist",
+          "label": "A class inherits so many levels that its behavior is difficult to follow",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A circular reference where two objects hold strong references to each other",
+          "label": "Two classes refer to each other, and neither of them can be created first",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Ambiguity that arises when a class inherits the same method through two paths from a common ancestor",
+          "label": "A class inherits the same method from two parents that share an ancestor",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Deep inheritance hierarchies that break polymorphism below the fifth level",
+          "label": "Two interfaces declare the same constant, and the compiler refuses both",
           "isCorrect": false
         }
       ]
@@ -127,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A class can implement multiple abstract classes but only one interface",
+          "label": "An interface can hold instance state; an abstract class cannot",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Interfaces are compiled; abstract classes are interpreted at runtime",
+          "label": "A class can extend several abstract classes, but only one interface",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "An abstract class can hold state and partial implementations; an interface defines a contract and cannot hold instance state",
+          "label": "An abstract class can hold instance state; an interface cannot",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "An interface cannot have any method bodies under any circumstances",
+          "label": "An abstract class can be instantiated; an interface cannot be",
           "isCorrect": false
         }
       ]
@@ -187,22 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Objects should expose their internal state so callers can make informed decisions",
+          "label": "Read the state of an object first, then decide what to do with it",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Methods should never return values; they should only mutate state",
+          "label": "Give each method a return value, so that callers know what happened",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Callers should command an object to perform work rather than query its state to make the decision externally",
+          "label": "Give an order to an object, instead of reading its state to decide",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Interfaces should declare a single method to keep interactions simple",
+          "label": "Ask an object for a copy of its data, instead of changing the original",
           "isCorrect": false
         }
       ]
@@ -217,22 +217,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Abstract base classes cannot be instantiated, causing NullPointerExceptions",
+          "label": "A change in a subclass can break the other subclasses of the base",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Changes to a base class can unintentionally break subclasses that depend on its internal behavior",
+          "label": "A change in the base class can break subclasses that depend on it",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Base classes with many fields consume too much memory when subclassed",
+          "label": "A base class without a constructor makes its subclasses fail",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The JVM cannot optimize class hierarchies deeper than five levels",
+          "label": "A base class with many subclasses cannot be tested on its own",
           "isCorrect": false
         }
       ]
@@ -267,12 +267,12 @@
       "answers": [
         {
           "id": "a",
-          "label": "Inheritance",
+          "label": "Inheritance between classes",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Dependency injection",
+          "label": "Implementation of an interface",
           "isCorrect": false
         },
         {
@@ -282,7 +282,7 @@
         },
         {
           "id": "d",
-          "label": "Runtime polymorphism",
+          "label": "Polymorphism at run time",
           "isCorrect": false
         }
       ]
@@ -297,22 +297,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Encapsulation\u2014the method exposes internal shape state",
+          "label": "Encapsulation: the caller should not read the fields of the shape",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Liskov Substitution Principle\u2014subtypes must be substitutable without caller awareness of their concrete type",
+          "label": "Liskov Substitution: the caller should not need the concrete type",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Single Responsibility\u2014the method handles too many shape types",
+          "label": "Interface Segregation: the shape has methods it does not need",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "DRY\u2014the same logic exists in multiple shapes",
+          "label": "Dependency Inversion: the shape depends on a low-level class",
           "isCorrect": false
         }
       ]

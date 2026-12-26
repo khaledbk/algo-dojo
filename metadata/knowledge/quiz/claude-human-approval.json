@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-human-approval",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Human Approval and Accountability",
+  "description": "Which steps need a person, who is responsible, what happens without an answer, and which data is kept.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-human-approval-which-step",
+      "prompt": "An agent updates drafts, prepares letters and sends formal termination notices. Which step needs human approval first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The criterion is whether you can undo the action, not how often it happens. Approval on every step creates delays and automatic clicks.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Preparing the letters, as an error there stays in the text.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Sending the notice, as this step cannot be taken back.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Updating the drafts, as this step happens most often.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Every step, as an error can begin at any point.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-no-answer",
+      "prompt": "True or false: If nobody answers an approval request for an irreversible action, the agent should continue after the time limit.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. No answer is not a yes. The action stays on hold, and the request goes to another person.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-who-owns",
+      "prompt": "Agents change production under a shared account. An auditor asks who is responsible for one change. What was missing?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "An agent cannot be accountable. A separate identity for the agent and a named owner make each change traceable.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A detailed log that records each command run by the agents.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A test environment where each change is checked beforehand.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A calendar that lists the date and the content of each change.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A named person who owns and approves each change by an agent.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-same-person",
+      "prompt": "An engineer asks an agent for a database change, and the tool lets the same engineer approve it. What do you correct?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Approval by the requester adds no control. A visible channel helps transparency, but nobody else has to take a decision there.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The approval must include a written reason from the engineer.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The approval must move to a channel that the team can read.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The approver must be a different person from the requester.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The approval must expire if the change does not run in an hour.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-many-clicks",
+      "prompt": "After a port closure, a planner must approve 400 almost identical date changes. They now click without reading. What do you propose?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The person decides once on the rule, the number and the dates, and code refuses anything outside. The control is kept and becomes real.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One approval for each change, divided between four planners.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "One approval for a defined group, with limits checked by code.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "One approval for a random tenth, and none for the others.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "One approval after all the changes, from a report of the results.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-plain-no",
+      "prompt": "Reviewers reject proposals from an agent with a simple No. The agent sends almost the same proposal again. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Without the reason, the agent can only guess. The limit on attempts protects the time of the reviewers.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Send the reason back to the agent, and escalate after two tries.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Send each refusal to a second reviewer, who confirms it.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Ask the agent for three proposals each time, to have a choice.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Limit the agent to three tries, then close the case without a decision.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-zdr-batch",
+      "prompt": "A client has zero data retention on the Messages API. A developer wants to use the Batch API for the same data. What do you answer?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Eligibility is decided feature by feature. Check the official table before you add any endpoint or tool to the design.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Yes: the agreement covers every endpoint of the organisation.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Yes: if the results are deleted right after the download.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "No: the Batch API refuses requests with personal data.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "No: batch results are stored for 29 days, outside this rule.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-zdr-files",
+      "prompt": "True or false: Files sent to the Files API are covered by zero data retention.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. They stay until you delete them or until they expire. With this constraint, send the content directly in the request.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-same-wording",
+      "prompt": "A client wants a contract clause: the same question always receives the same wording. What do you propose instead?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Neither a pinned model nor a temperature of zero guarantees identical text. A record proves what was said, which is usually the real need.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The clause as it is, with the temperature set to zero.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A stored record of each answer, with its sources and version.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The clause as it is, with the version of the model pinned.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The clause as it is, with each answer approved by a person.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-official-reasons",
+      "prompt": "By law, an official decides on each benefit request. An agent writes both the decision and its reasons, and the official signs. What is the main risk?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "If the official only confirms, the decision can be challenged. The agent can prepare the file and the facts; the reasoning belongs to the official.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The reasons may no longer be those of the person who decides.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The reasons may contain an error that the official corrects.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The reasons may use a style that citizens find difficult.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The reasons may be longer than what the law requires.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-two-percent",
+      "prompt": "A classifier misses 2% of urgent medical messages. The team writes \"risk solved\" in the decision record. What should the record say?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A decision record must show the remaining risk. Without a figure and a trigger, nobody notices when 2% becomes 5%.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The test results, with the size and origin of the test set.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The options compared, with the reason for choosing this model.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The owner of the classifier, and the date of the next review.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The 2%, how it is followed, and the level that triggers action.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-human-approval-approval-outage",
+      "prompt": "The approval service is down for an hour. 60 refunds and 500 read-only searches wait in the same queue. What is the best behaviour?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Only actions with an effect need the approval. A block on everything turns a small incident into a complete outage.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Hold the refunds and the searches until the service is back.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Run the searches, and approve the refunds below a set amount.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Hold the refunds, alert a deputy, and let the searches run.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Run both, and collect the approvals when the service is back.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

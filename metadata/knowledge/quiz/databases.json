@@ -17,22 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "To guarantee that every query is eventually cached.",
+          "label": "To make queries faster by keeping recent results in memory.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To preserve reliable transactions under failure and concurrency.",
+          "label": "To keep transactions reliable under failures and concurrency.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To maximize analytics compression ratios.",
+          "label": "To keep several copies of the data in different locations.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "To replace backups and replication.",
+          "label": "To let the schema change without stopping the application.",
           "isCorrect": false
         }
       ]
@@ -47,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "When a query can be answered without returning to the base table heap.",
+          "label": "When the index alone can answer the query, without the table.",
           "isCorrect": true
         },
         {
           "id": "b",
-          "label": "When a database must elect a leader during failover.",
+          "label": "When the query returns most of the rows of a very large table.",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "When compaction should be disabled during writes.",
+          "label": "When the indexed column has only two or three distinct values.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "When foreign keys are not allowed.",
+          "label": "When the table receives many writes and is almost never read.",
           "isCorrect": false
         }
       ]
@@ -97,22 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "All transactions execute physically one at a time.",
+          "label": "The transactions are really executed one at a time on the server.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The observable outcome is equivalent to some serial order of the concurrent transactions.",
+          "label": "The result is the same as if transactions ran in some serial order.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Reads are always faster than writes.",
+          "label": "The transactions see the changes of others as soon as they are made.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Each transaction runs on a dedicated CPU core.",
+          "label": "The transactions read a snapshot, even if this permits write skew.",
           "isCorrect": false
         }
       ]
@@ -139,20 +139,24 @@
       "type": "multiple-choice",
       "explanation": "3NF: every non-key attribute depends on the key, the whole key, and nothing but the key. 1NF requires atomic columns; 2NF removes partial dependencies on a composite key; 3NF removes transitive dependencies.",
       "answers": [
-        { "id": "a", "label": "Every column is atomic.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Every column contains a single value, without lists or groups.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Every non-key attribute depends on the key, the whole key, and nothing but the key (no transitive dependency).",
+          "label": "Non-key columns depend on the key only, not on other columns.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Every table has at most three columns.",
+          "label": "Every table has one key, made of a single generated column.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Foreign keys are forbidden.",
+          "label": "Every foreign key refers to a table that is itself in 3NF.",
           "isCorrect": false
         }
       ]
@@ -167,22 +171,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "You want to enforce stricter referential integrity.",
+          "label": "Joins make the queries hard to read for the developers of the team.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Measured read latency from joins dominates and you can keep duplicated data consistent.",
+          "label": "Joins are the measured bottleneck, and copies can be kept in sync.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "You want to save disk space.",
+          "label": "Writes are more frequent than reads, and must be stored quickly.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "You want to remove the need for backups.",
+          "label": "Storage is expensive, and each value should be stored only once.",
           "isCorrect": false
         }
       ]
@@ -197,22 +201,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A query that returns N+1 rows when N were expected.",
+          "label": "One query with N joins, plus one more join for each new table.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Loading N parent rows in one query, then issuing one additional query per parent to load related rows.",
+          "label": "One query for N parents, then one more query for each parent.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A schema with N+1 indexes per table.",
+          "label": "N identical queries, because the cache of the ORM has expired.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "A deadlock between N+1 transactions.",
+          "label": "N transactions waiting for one more transaction to release a lock.",
           "isCorrect": false
         }
       ]
@@ -225,18 +229,26 @@
       "type": "multiple-choice",
       "explanation": "A covering index includes (in the key or as INCLUDE columns) every column the query reads, so the query is served from the index without touching the heap/clustered table.",
       "answers": [
-        { "id": "a", "label": "It is the primary key.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "It contains all the columns of the table, in order.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "All columns the query reads are present in the index, so the table heap is not touched.",
+          "label": "It contains all the columns that the query reads.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It is built with CONCURRENTLY.",
+          "label": "It contains the primary key and all the foreign keys.",
           "isCorrect": false
         },
-        { "id": "d", "label": "It is rebuilt nightly.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "It contains a pointer to every page of the table.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -261,22 +273,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Synchronous is faster on writes; async is more durable.",
+          "label": "Sync makes writes faster but uses more disk; async does the opposite.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Synchronous lowers RPO but raises write latency; async lowers latency but risks losing recent writes on failover.",
+          "label": "Sync loses less data but slows writes; async does the opposite.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "They are the same with different marketing names.",
+          "label": "Sync works inside one data center only; async works between regions.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Async replication guarantees zero data loss.",
+          "label": "Sync copies the schema and the data; async copies only the data.",
           "isCorrect": false
         }
       ]
@@ -289,20 +301,24 @@
       "type": "multiple-choice",
       "explanation": "Read-after-write anomalies: a user writes to the primary, then reads from a lagging replica and sees stale data. Mitigations: 'read your writes' routing or sticky sessions for a short window.",
       "answers": [
-        { "id": "a", "label": "Phantom reads only.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "A user may see a write that the primary has already rolled back.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Read-your-writes staleness when the replica has not yet caught up.",
+          "label": "A user may not see their own write until the replica catches up.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Deadlocks between replicas.",
+          "label": "A user may lock a row on the replica and block the primary.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Loss of foreign-key enforcement.",
+          "label": "A user may read rows whose foreign keys were never checked.",
           "isCorrect": false
         }
       ]
@@ -317,20 +333,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "It is the current timestamp.",
+          "label": "It increases with time, so that new rows are stored together.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "High cardinality, uniform load distribution, and alignment with the dominant access pattern.",
+          "label": "It has many values, spreads the load, and fits the main queries.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It is always the boolean column with the lowest cardinality.",
+          "label": "It has few values, so that each shard has a clear meaning.",
           "isCorrect": false
         },
-        { "id": "d", "label": "It changes on every write.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "It is the primary key, so that each row is easy to locate.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -369,22 +389,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It guarantees no conflicts ever occur.",
+          "label": "It prevents conflicts, so no retry has to be written.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It avoids lock overhead and blocking when conflicts are rare, paying only on the rare retry.",
+          "label": "It avoids locks, and pays only for the rare conflicts.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It is the only option compatible with READ COMMITTED.",
+          "label": "It locks rows earlier, so transactions are shorter.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It removes the need for transactions.",
+          "label": "It lets the last write win, so no check is needed.",
           "isCorrect": false
         }
       ]

@@ -97,22 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Entities are stored in databases; value objects are not.",
+          "label": "An entity is stored in a table; a value object exists in memory.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "An entity has a stable identity across changes; a value object is defined by its attributes and is typically immutable.",
+          "label": "An entity has an identity; a value object is defined by its values.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Value objects are always primitive types.",
+          "label": "An entity contains behavior; a value object contains only data.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "There is no real difference.",
+          "label": "An entity cannot be changed; a value object can be updated.",
           "isCorrect": false
         }
       ]
@@ -157,22 +157,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A grab-bag for SQL helpers across all tables.",
+          "label": "It contains the SQL helpers that all the tables have in common.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A collection-like abstraction that loads and persists whole aggregates, hiding storage details from the domain.",
+          "label": "It loads and saves whole aggregates, and hides the storage.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A subclass of Active Record.",
+          "label": "It maps each table to a class that can save its own rows.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "A read-only cache for queries.",
+          "label": "It keeps the results of queries that are executed very often.",
           "isCorrect": false
         }
       ]
@@ -207,10 +207,26 @@
       "type": "multiple-choice",
       "explanation": "An Anticorruption Layer (ACL) translates the foreign model into your bounded context's ubiquitous language so the legacy/third-party model does not pollute your domain.",
       "answers": [
-        { "id": "a", "label": "Conformist", "isCorrect": false },
-        { "id": "b", "label": "Anticorruption Layer", "isCorrect": true },
-        { "id": "c", "label": "Shared Kernel", "isCorrect": false },
-        { "id": "d", "label": "Big Ball of Mud", "isCorrect": false }
+        {
+          "id": "a",
+          "label": "Conformist: adopt their model as it is in your own code",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Anticorruption Layer: translate their model into yours",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Shared Kernel: share one common model with their team",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Separate Ways: rebuild the features without any integration",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -221,14 +237,26 @@
       "type": "multiple-choice",
       "explanation": "Open-Host Service + Published Language: the upstream offers a deliberate public protocol/schema so downstreams can integrate without bespoke per-consumer translation.",
       "answers": [
-        { "id": "a", "label": "Conformist", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Customer-Supplier with a negotiated backlog",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Open-Host Service with Published Language",
+          "label": "Open-Host Service with a Published Language",
           "isCorrect": true
         },
-        { "id": "c", "label": "Shared Kernel", "isCorrect": false },
-        { "id": "d", "label": "Separate Ways", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "Shared Kernel with a common code library",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Conformist with a copy of the upstream model",
+          "isCorrect": false
+        }
       ]
     },
     {

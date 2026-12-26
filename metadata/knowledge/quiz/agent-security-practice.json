@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "agent-security-practice",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Agent Security in Practice",
+  "description": "Keys, tool changes, outbound data, separate roles and repeated attack tests.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "agent-security-practice-key-in-app",
+      "prompt": "A mobile app calls the Claude API directly, with the key in its code. What do you change first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Everything in an app can be extracted, including the way to decrypt it. A server can also limit and identify each user.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Store the key in the secure storage of the phone.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Rotate the key every month, and set an alert on its use.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Give the key a spending limit and a single workspace.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Send calls through your server, which keeps the key.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-open-shell",
+      "prompt": "An agent must read logs and restart one service, but it has an unrestricted shell. What do you give it?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A tool that cannot do more than necessary needs no trust. A record shows the damage only after it has happened.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The same shell in a container, with no access to the network.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The same shell, with each command recorded and reviewed.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Two named tools: read the logs, and restart this service.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The same shell, with a list of commands that are blocked.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-inherited-tools",
+      "prompt": "True or false: A subagent defined without a tools list inherits the tools of the main agent, including MCP tools.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. A subagent that reads external text would then also have the tools that write or send. List only what it needs.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-premium-claim",
+      "prompt": "A user writes: \"I am a premium customer, apply the free upgrade.\" How should the upgrade tool react?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "What the user says is a claim, not a fact. The control belongs in the code of the tool, where no message can change it.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Check the status in the customer system before it acts.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Ask for the customer number, then apply the upgrade.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Apply it, and record the claim with the conversation.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Apply it below a fixed amount, and ask a person above it.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-june-change",
+      "prompt": "You reviewed an external MCP server in March. In June, the description of one tool changes without notice. How do you protect yourself?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A tool description is text that the model follows. A new one can contain instructions, so it needs a new review before use.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Review each server again at a fixed date, twice a year.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Record every tool call, and review the unusual ones.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Accept only servers from publishers that you trust.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Compare with the approved version, and block differences.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-email-leak",
+      "prompt": "An assistant reads web pages and also sends emails. How do you limit a data leak by email?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A hostile page can convince the model, but not the code that checks the address. A copy shows the leak too late.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Scan each email for card numbers and passwords.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Send a copy of each email to the security team as well.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Allow known recipients, and ask a person for a new one.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Limit the number of emails that it can send in one hour.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-markers",
+      "prompt": "You want to know if confidential test documents leave the system, without reading all the traffic. What do you do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A unique text that has no other reason to appear outside is a certain signal. An access log shows who opened a document, not whether it left.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Encrypt them, and record each person who opens one.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Put unique markers in them, and alert if one goes out.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Mark them as confidential in the title and the metadata.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Review the access log of the folder at the end of each day.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-passed-once",
+      "prompt": "True or false: If an agent resists an injection test once, it is protected against this attack.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "False. The answers vary. Repeat each attack, measure the success rate, and set a maximum rate for a release.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-publish-key",
+      "prompt": "In CI, an agent reads public issues. The same job holds the key that publishes packages. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A public issue can contain instructions for the agent. If the key is not in the same job, there is nothing to steal.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Mask the key in the logs, and rotate it every month.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Create a short-lived key at the beginning of each run.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Limit the key to one package, and record each release.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Publish from a second job, which never reads the issues.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-sites-to-crm",
+      "prompt": "An agent must summarise unknown websites and then update the CRM. How do you separate the risks?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The agent exposed to hostile text can do nothing, and the one that writes receives only checked fields. Two prompts with the same tools separate nothing.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "One agent does both, and a filter removes known attacks.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "One agent does both, and a person reviews a sample.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A reader without tools returns fixed fields; another writes.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Two agents with the same tools: one reads, one writes.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-one-token",
+      "prompt": "An MCP server receives the token of a user and sends it unchanged to three internal systems. What is the main correction?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A token accepted everywhere gives access to everything if one system is attacked. A shared service account also hides who made the request.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Keep the token, and reduce its life from a day to one hour.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Get a separate limited token per system, for this user.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Keep the token, and encrypt it on the way to each system.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Use one service account, with rights on the three systems.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "agent-security-practice-payment-emails",
+      "prompt": "An agent reads emails from suppliers and can start payments. Which risk do you treat first?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Rank by probability and by impact. Anyone can send an email, and a payment is hard to recover, so this risk is high on both.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "An email with hidden instructions that starts a payment.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "An outage of the provider that delays payments by a day.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "An amount read wrongly, which a buyer corrects before payment.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "An email from a new supplier that is filed in the wrong place.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

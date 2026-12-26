@@ -15,20 +15,24 @@
       "type": "multiple-choice",
       "explanation": "An image is the immutable, layered template. A container is a running (or stopped) instance with a writable top layer.",
       "answers": [
-        { "id": "a", "label": "They are the same thing.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "An image is a saved copy of a container, including its memory.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "An image is a template; a container is a running instance with a writable layer.",
+          "label": "A container is a running instance of an image, which is the template.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A container is an image compiled to a binary.",
+          "label": "A container is a compressed image, prepared for the registry.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "An image runs inside a container.",
+          "label": "An image is a group of containers that are started together.",
           "isCorrect": false
         }
       ]
@@ -41,18 +45,26 @@
       "type": "multiple-choice",
       "explanation": "Each Dockerfile instruction is a cacheable layer. Installing dependencies first means changes to source files do not invalidate the dependency layer.",
       "answers": [
-        { "id": "a", "label": "It enables HTTPS.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "To make the final image smaller by removing the source code.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "To cache the dependency install layer across source-only changes.",
+          "label": "To reuse the dependency layer when only the source changes.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It is required for multi-arch builds.",
+          "label": "To let the container install its dependencies when it starts.",
           "isCorrect": false
         },
-        { "id": "d", "label": "To trigger BuildKit.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "To check that the lock file matches the code of the project.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -65,18 +77,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It speeds up `docker pull` automatically.",
+          "label": "A faster build, because the stages share memory.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Smaller, leaner final image — build tools stay in the build stage.",
+          "label": "A smaller final image, without the build tools.",
           "isCorrect": true
         },
-        { "id": "c", "label": "It enables GPU support.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "A safer image, because each stage is encrypted.",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "It is required for Docker Compose.",
+          "label": "A single image that runs on every architecture.",
           "isCorrect": false
         }
       ]
@@ -91,22 +107,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Bind mounts are encrypted.",
+          "label": "Docker copies a named volume into the image; a bind mount stays outside.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Named volumes are Docker-managed; bind mounts pin a host path into the container.",
+          "label": "Docker manages a named volume; a bind mount uses a path of the host.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Volumes are read-only by default.",
+          "label": "A named volume is read-only by default; a bind mount can be written.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They are the same in modern Docker.",
+          "label": "A named volume is deleted with its container; a bind mount remains.",
           "isCorrect": false
         }
       ]
@@ -131,18 +147,26 @@
       "type": "multiple-choice",
       "explanation": "`ENTRYPOINT` defines the executable; `CMD` provides its default arguments. Arguments passed to `docker run image ...` override `CMD` but are appended to `ENTRYPOINT`.",
       "answers": [
-        { "id": "a", "label": "They are identical.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "CMD sets the program; ENTRYPOINT gives arguments you can replace.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "`ENTRYPOINT` is the executable; `CMD` provides default args that `docker run` can override.",
+          "label": "ENTRYPOINT sets the program; CMD gives arguments you can replace.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "`CMD` is required; `ENTRYPOINT` is optional and ignored.",
+          "label": "ENTRYPOINT runs during the build; CMD runs when it starts.",
           "isCorrect": false
         },
-        { "id": "d", "label": "Only `CMD` runs as PID 1.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "ENTRYPOINT runs as root; CMD runs as the user of the image.",
+          "isCorrect": false
+        }
       ]
     }
   ]

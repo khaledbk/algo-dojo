@@ -141,20 +141,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "Synchronize wall clocks via NTP.",
+          "label": "To keep the physical clocks of all the nodes within a few milliseconds.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Capture causal relationships and detect concurrent updates between nodes.",
+          "label": "To see which updates are causally related and which are concurrent.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Replace heartbeats in leader election.",
+          "label": "To give each update one global position in a single total order.",
           "isCorrect": false
         },
-        { "id": "d", "label": "Compress message payloads.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "To measure how long each update takes to reach the other nodes.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -167,20 +171,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "2PC is faster but unsupported by databases.",
+          "label": "2PC loses data if a participant fails; a saga keeps a global lock.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "2PC blocks participants on the coordinator and degrades availability; sagas keep local transactions independent.",
+          "label": "2PC blocks if the coordinator fails; a saga uses local transactions.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Sagas are required by the SQL standard.",
+          "label": "2PC needs compensating actions; a saga rolls back automatically.",
           "isCorrect": false
         },
-        { "id": "d", "label": "They are equivalent.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "2PC works with one service only; a saga isolates each transaction.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -193,22 +201,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Tell clients never to retry.",
+          "label": "A timestamp per request, with the most recent one kept by the server.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Require an idempotency key per logical request and deduplicate server-side.",
+          "label": "An idempotency key per request, with deduplication on the server.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Order requests by client wall-clock time.",
+          "label": "A longer timeout for clients, so that they retry much less often.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Use HTTP GET for all writes.",
+          "label": "A lock on the customer account until the client confirms receipt.",
           "isCorrect": false
         }
       ]
@@ -223,22 +231,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "To compress the write payload.",
+          "label": "So that storage can order the writes by physical time.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "So storage can reject writes from a stale leader and prevent split-brain corruption.",
+          "label": "So that storage can reject the writes of an old leader.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To authenticate end users.",
+          "label": "So that followers can check the identity of the clients.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "To synchronize NTP across the cluster.",
+          "label": "So that followers can elect a new leader more quickly.",
           "isCorrect": false
         }
       ]

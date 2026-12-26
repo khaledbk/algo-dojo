@@ -93,7 +93,7 @@
       "level": "easy",
       "score": 5,
       "type": "multiple-choice",
-      "explanation": "With the Agent SDK, you host the process, the state and the isolation. Compare this effort with your data location constraints before choosing.",
+      "explanation": "With the Agent SDK, you host the process, the state and the isolation. Check your data rules before choosing: the hosted service keeps session history until you delete it, and is not eligible for zero data retention.",
       "answers": [
         {
           "id": "a",

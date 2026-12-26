@@ -67,22 +67,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Longer regex chains",
+          "label": "Longer regular expressions with a retry on failure",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Constrained decoding or schema-based structured output",
+          "label": "Constrained decoding against a declared schema",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Higher temperature sampling",
+          "label": "A lower temperature with a strict format reminder",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Removing all punctuation before parsing",
+          "label": "A second prompt that asks the model to repair the text",
           "isCorrect": false
         }
       ]
@@ -97,22 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A list of trusted users who can override the model.",
+          "label": "A list of trusted users whose ratings override the automatic scores",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A curated, versioned set of inputs with expected outputs used as a regression baseline.",
+          "label": "A versioned set of inputs and expected outputs for regression checks",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A premium tier of API access.",
+          "label": "The best answers of the month, used as examples inside the prompt",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The training data the model was pretrained on.",
+          "label": "The part of the training data that the provider has verified by hand",
           "isCorrect": false
         }
       ]
@@ -127,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They are too expensive to run.",
+          "label": "They need several human references for each sentence to be computed",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "They reward surface n-gram overlap, ignoring paraphrase, factuality, and instruction-following.",
+          "label": "They reward word overlap, and miss paraphrase and factual errors",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "They only work for image models.",
+          "label": "They measure the fluency of the text, but only for long documents",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They guarantee perfect quality if the score is high.",
+          "label": "They give a score per corpus, so one answer cannot be measured",
           "isCorrect": false
         }
       ]
@@ -157,22 +157,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They are perfectly objective.",
+          "label": "It gives lower scores to answers that contain lists or numbers",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Position bias, verbosity bias, and self-enhancement bias toward outputs from the same model category.",
+          "label": "It can prefer the first answer, the longest one, or its own style",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "They cannot output numeric scores.",
+          "label": "It repeats the average human score, whatever the answer really contains",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They always agree with human raters.",
+          "label": "It scores each answer the same way when the order is changed",
           "isCorrect": false
         }
       ]
@@ -187,18 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Offline is for free models; online is for paid models.",
+          "label": "Offline uses real users in a small test group; online uses curated data",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Offline runs against curated datasets pre-deploy; online measures real user behavior in production (A/B, feedback, KPIs).",
+          "label": "Offline uses curated data before release; online measures real users",
           "isCorrect": true
         },
-        { "id": "c", "label": "They are interchangeable.", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "Offline measures cost and latency; online measures answer quality",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "Online eval requires no monitoring.",
+          "label": "Offline runs on local models; online runs on models behind an API",
           "isCorrect": false
         }
       ]
@@ -213,22 +217,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Watching CPU usage of the model server.",
+          "label": "Following the processor and memory use of the servers over time",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Tracking input/output distribution and eval-score changes over time to detect quality regression.",
+          "label": "Following inputs, outputs and scores over time to detect regressions",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Monitoring the cost per token only.",
+          "label": "Comparing the price per token between two versions of the model",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Counting the number of API calls per minute.",
+          "label": "Checking that the deployed prompt is identical to the one in Git",
           "isCorrect": false
         }
       ]

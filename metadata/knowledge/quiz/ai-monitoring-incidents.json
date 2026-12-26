@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "ai-monitoring-incidents",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Monitoring and Incidents",
+  "description": "Signals that show silent failures, methods to find the cause, and the right order in an incident.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "ai-monitoring-incidents-green-dashboard",
+      "prompt": "A dashboard shows 99.9% of calls with status 200, yet many answers are cut. Which metric do you add?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A cut answer is a technical success. Only the stop reason, recorded for each call, makes it visible.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The 95th percentile of latency, with an alert on increases.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The output tokens per day, with an alert on the total.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The share of 429 and 529 errors, with an alert per endpoint.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The share of each stop reason, with an alert on max_tokens.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-night-and-peak",
+      "prompt": "True or false: An alert on the absolute number of errors works equally well at night and at peak.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. Fifty errors are normal at peak and serious at night. Use a rate, compared with the usual level for that hour.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-what-to-record",
+      "prompt": "An answer given last week was wrong. What should each call have recorded, so that you can investigate?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "You need to rebuild what the model received and how the reply ended. The final text alone shows the error, but not its origin.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Question, final text, rating of the user and time of the reply.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Request ID, model, prompt version, sources and stop reason.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Latency, input tokens, output tokens, cost and status code.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "User ID, session length, channel, language and subject.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-slow-decline",
+      "prompt": "Quality falls slowly over three weeks, and nothing was deployed. What do you suspect first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "A new version creates a step on one date. A slow decline suggests something that changes a little each day, such as data or usage.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Data read at run time, such as documents now out of date.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "A new version of the model, behind the alias that you call.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A change in the prompt that was made without a review.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "A rate limit that refuses some requests at peak hours.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-two-or-twenty",
+      "prompt": "An agent announces a delivery in 2 days, but the real delay is 20 days. How do you find the cause?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The first stage where the value is wrong is the one to repair. Often a tool or a parser had already changed the number.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Run the same case ten times, and count the wrong answers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ask the model to quote the delay exactly as the tool gives it.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Check the delay in the source system, and correct it there.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Compare the value at each stage: source, tool, prompt, answer.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-sixty-days",
+      "prompt": "An assistant predicts which invoices will be disputed. The truth is known after 60 days. What do you monitor now?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "Corrections by users or a weekly expert sample give a first view. Their link with real disputes must then be confirmed.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The accuracy on the test set, measured again each week.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The average confidence, as a measure of the accuracy.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Early signals, which you check later against real disputes.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The latency and cost per prediction, with an alert on each.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-two-hundred",
+      "prompt": "Experts can read 200 of 50,000 conversations per week. Only 1% are in Dutch. How do you choose them?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A random draw gives about two conversations in Dutch, which proves nothing. Remember the quotas when you compute global rates.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A random draw of 200, so that the sample has no bias.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A quota per language and per risk, with more of the errors.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The 200 with the lowest ratings, as users saw a problem there.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The 200 most recent, so that the team reacts to new problems.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-intent-signal",
+      "prompt": "True or false: A sudden rise in one customer intent, such as \"card refused\", can reveal an incident before the technical alerts.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. Customers notice effects that servers do not report. Follow the share of each intent against its usual level.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-median-stable",
+      "prompt": "The median cost per conversation is stable, but the bill rises faster than the traffic. What do you look at?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A few very long sessions change the bill but not the median. The 95th and 99th percentiles show them.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The median by country, to find a region that costs more.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The price per token, to see whether the provider raised it.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The number of users, to see whether the traffic is higher.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The highest percentiles, to find a few extreme sessions.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-no-model-call",
+      "prompt": "An answer quotes an old price. Its trace shows neither a search nor a model call. What do you conclude and fix?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "No search and no model call means that a stored answer was sent. It must expire when its source document changes.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "An old index: add the new price, and run the search again.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A model error: ask for a search before each answer on prices.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "A cached answer: link the cache to the document version.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "An old prompt: remove the price written in the instructions.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-dosage",
+      "prompt": "An assistant has given wrong dosage advice since this morning. What is the right order?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Each hour of analysis with the service open can hurt someone. The evidence must be saved before any change, and people affected informed.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Keep the evidence, find the cause, stop the harm, add a test.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Stop the harm, keep the evidence, find the cause, add a test.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Find the cause, correct it, add a test, inform the users.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Stop the harm, correct it, add a test, keep the evidence.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "ai-monitoring-incidents-monday-tuesday",
+      "prompt": "You changed the prompt on Monday. The model alias moved on Tuesday, and errors began on Tuesday afternoon. How do you prove the cause?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Undoing both stops the errors without an explanation. The dates suggest the alias, but the two changes together may be the cause.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Replay the same cases with only one of the changes each time.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Undo the two changes together, and see if the errors stop.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Undo the model change, since the errors began on that day.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Read the wrong answers, and find which change explains them.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

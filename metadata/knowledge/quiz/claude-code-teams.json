@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "claude-code-teams",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Claude Code for Teams",
+  "description": "Shared and personal configuration, skills, plugins, sessions, unattended runs and control at scale.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "claude-code-teams-own-command",
+      "prompt": "You wrote a slash command for your own habits only. Where do you put it?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The user folder is for personal tools. The project folder is versioned, so your command would appear for the whole team.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "In .claude of the project, so that the team reviews it.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "In ~/.claude, so that it follows you and nobody else.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "In CLAUDE.md of the project, so that it always loads.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "In the managed settings, so that nobody can change it.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-yesterday",
+      "prompt": "You want to continue the investigation of yesterday, but you have opened three other sessions since. What do you use?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "--continue reopens the most recent session of the folder, which is another one here. Named sessions are easier to find.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "claude --resume, and choose that session in the list.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "claude --continue, which reopens the session of this folder.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "claude -p, with a summary of what you found yesterday.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "/rewind, which goes back to an earlier point of the work.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-disallowed-field",
+      "prompt": "True or false: While a skill is active, its disallowed-tools field makes Claude Code refuse the tools in the list.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "True. Do not confuse it with allowed-tools, which only approves tools in advance and blocks nothing.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-deploy-skill",
+      "prompt": "A skill deploys to production. It must start only when a person asks for it. What do you set?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Without this field, Claude can load the skill when a request resembles its description. user-invocable: false does the opposite.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "user-invocable: false, so that it is hidden in the menu.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "allowed-tools, so that only the deploy command can run.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "disable-model-invocation: true, so that only people start it.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "context: fork, so that it runs outside the conversation.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-long-session",
+      "prompt": "A long session is close to its context limit, and you want to finish the same task. What do you do?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "A summary with your instructions keeps what matters. /clear starts an empty conversation, and /rewind goes back to an earlier state.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Run /clear, then paste the last answer as a new start.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Run /compact, and say which decisions must be kept.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Run /rewind, and continue from the beginning of the task.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Use --fork-session, which copies the session into a new one.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-noisy-skill",
+      "prompt": "A skill scans 400 files, and its output fills the conversation. Which setting helps?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "The skill runs in a subagent, and only its result returns. The other fields change when or how it starts, not where the output goes.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "context: fork, so that it works in a separate context.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "paths, so that it starts only for some of the files.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "allowed-tools, so that it scans with fewer of the tools.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "argument-hint, so that the user picks a smaller folder.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-ignored-fields",
+      "prompt": "A plugin contains a subagent with its own hooks and permissionMode, but they have no effect. Why?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "It is a security measure: a plugin must not change its own permissions. Copy the agent file into your project if you need these fields.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Claude Code reads these fields in managed settings only.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The user settings replace the values of these two fields.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "These fields work only if the subagent is called by name.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Claude Code ignores these fields in subagents from plugins.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-deny-first",
+      "prompt": "True or false: A deny rule wins even when a more specific allow rule matches the same command.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. The order is deny, then ask, then allow. The precision of a rule does not change this order.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-nightly-tests",
+      "prompt": "A nightly job must run the tests and nothing else, and nobody is there to answer. Which permission mode do you use?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "With dontAsk, everything that is not approved in advance is refused. bypassPermissions would also avoid questions, but it permits everything.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "acceptEdits, with an allow rule for the test command.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "dontAsk, with an allow rule for the test command.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "bypassPermissions, in a container without a network.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "plan, with an instruction to run only the tests.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-policy-server",
+      "prompt": "A hook checks each command with a policy server. The server is down, the hook fails, and the commands still run. What do you change?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "A hook that crashes or times out does not stop the action by default. For a security control, set onFailure to block and test this case.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Set the hook to block on failure, as it lets through by default.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "Give the hook a longer timeout, as the server answers slowly.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Send an alert on each failure, so that the team can react.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Add a second hook, which records the commands that ran.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-update-flood",
+      "prompt": "Agents open 120 dependency updates per week, and reviewers cannot follow. Which policy do you propose?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The attention of reviewers is limited, so it goes where an error costs most. A review in two minutes is only an appearance of control.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Review them all, with a limit of two minutes for each.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Merge them all after tests; review one in ten the next day.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Group them all in one pull request, reviewed every Friday.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Merge low-risk ones after tests; review major or sensitive ones.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "claude-code-teams-forty-teams",
+      "prompt": "40 teams want freedom, and security wants guarantees. How do you divide the Claude Code configuration?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Managed settings cannot be changed by a project. CLAUDE.md is an instruction to the model, which is not a guarantee.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Safety rules in each project; conventions in managed settings.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Safety rules in a shared CLAUDE.md; conventions in each project.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Safety rules in managed settings; conventions in each project.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Safety rules and conventions together in managed settings.",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

@@ -67,22 +67,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "No timeout, but detailed logs in case something hangs.",
+          "label": "Long timeout, immediate retries, detailed logs, a larger thread pool.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Timeouts, retries with backoff and jitter, schema validation, and circuit breaking.",
+          "label": "Timeout, limited retries with jitter, validation, circuit breaker.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Synchronous retries in a while(true) loop until success.",
+          "label": "No timeout, unlimited retries, an alert when the average is slow.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "An average latency dashboard only.",
+          "label": "Short timeout, no retry, no validation, a restart after each error.",
           "isCorrect": false
         }
       ]
@@ -95,20 +95,24 @@
       "type": "multiple-choice",
       "explanation": "SLI = the measured indicator (e.g., success rate, latency). SLO = the internal target on the SLI (e.g., 99.9% over 30 days). SLA = an external contractual promise with consequences if violated.",
       "answers": [
-        { "id": "a", "label": "They mean the same thing.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "SLI is the contract, SLO the measure, SLA the internal target.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "SLI = measured indicator; SLO = internal target on the SLI; SLA = external contractual promise with consequences.",
+          "label": "SLI is the measure, SLO the internal target, SLA the contract.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "SLA is technical, SLO is legal.",
+          "label": "SLI is the target, SLO the contract, SLA the measured value.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "SLI is a brand of monitoring tool.",
+          "label": "SLI is for latency, SLO for errors, SLA for availability only.",
           "isCorrect": false
         }
       ]
@@ -123,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "To reward engineers for shipping outages.",
+          "label": "To decide how much money an outage can cost per quarter.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To make the trade-off between change velocity and reliability explicit, and govern release pace.",
+          "label": "To decide when to release and when to work on stability.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To replace the need for monitoring.",
+          "label": "To decide how many bugs each team can leave in a release.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "To track the QA team's bug count.",
+          "label": "To decide which team must pay for the last incident.",
           "isCorrect": false
         }
       ]
@@ -153,16 +157,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "Maximize MTBF only and ignore MTTR.",
+          "label": "Prevent all failures, since recovery is always too expensive.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Optimize MTTR (fast detection and rollback) alongside MTBF; cheap recovery beats heroic prevention.",
+          "label": "Detect and roll back quickly, as well as preventing failures.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Replace SLOs with hope.", "isCorrect": false },
-        { "id": "d", "label": "Make all releases manual.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "Release less often, so that each version is tested for longer.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Add more servers, so that a faulty release has less effect.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -175,16 +187,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "Use unbounded queues to absorb everything.",
+          "label": "Unbounded queues, so that no message is ever refused.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Apply backpressure: bounded queues, rate limiting, slowdown signals to upstream.",
+          "label": "Bounded queues, with a signal that slows the producer.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Increase RAM and hope.", "isCorrect": false },
-        { "id": "d", "label": "Disable retries.", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "More memory for the consumer, with the same queue.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Parallel producers, so that the consumer is never idle.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -197,22 +217,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A single shared thread pool for all downstreams.",
+          "label": "Shared resources for all, so that idle capacity is never lost.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Isolated resource pools per downstream so one failure cannot exhaust all the resources.",
+          "label": "Separate resources per dependency, so one cannot use them all.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "A retry policy with infinite attempts.",
+          "label": "A copy of each dependency, so that one can replace another.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "A type of caching strategy.",
+          "label": "A queue before each dependency, so that calls are never lost.",
           "isCorrect": false
         }
       ]

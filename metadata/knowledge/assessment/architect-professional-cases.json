@@ -1,0 +1,79 @@
+{
+  "kind": "assessment",
+  "moduleKey": "architect-professional-cases",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Architect Professional: Cases",
+  "description": "Open cases on choices under limits, approvals, data retention, capacity and changes of model version.",
+  "version": 1,
+  "maxAttempts": 3,
+  "passingScore": 29,
+  "questions": [
+    {
+      "id": "architect-professional-cases-language-floor",
+      "prompt": "Three models are possible for a support assistant. A costs 0.2 cents per request: 92% correct overall, but 79% in Portuguese. B costs 0.9 cents: 94% overall, 91% in Portuguese. C costs 3 cents: 96% overall, 95% in Portuguese. The client wants at least 90% in each language and at most 1.5 cents. Which one do you choose, and how do you explain it?",
+      "level": "easy",
+      "score": 6,
+      "referenceAnswer": "I choose model B. First I apply the hard limits, then I compare what remains. Model A fails, because 79% in Portuguese is below the minimum of 90%, and the overall average hides this. Model C fails on cost: 3 cents is double the maximum. Model B respects both limits. I do not pay for accuracy above the minimum if nobody needs it. I also test again with real traffic in each language, and I follow the results per language in production.",
+      "gradingRubric": [
+        "Chooses model B, the only one that respects both limits",
+        "Rejects model A because of Portuguese, not the overall average",
+        "Rejects model C because its cost is above the maximum",
+        "Applies the hard limits first, or follows results per language"
+      ]
+    },
+    {
+      "id": "architect-professional-cases-hr-approvals",
+      "prompt": "An HR agent will answer questions on leave, prepare contracts, change salaries and send dismissal letters. Say which steps run alone and which need a person. Explain who approves, and what happens if nobody answers.",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "I sort the steps by effect and by whether we can undo them. Answers on leave run alone, with sources and a sample check. Contracts are prepared as drafts, and a person signs them. Salary changes need the approval of a named manager who did not make the request, and code checks the limits. For a dismissal letter, a person takes the decision and writes the reasons; the agent only prepares the file. If nobody answers, the action stays on hold and goes to a deputy; it never continues by default. The other work goes on. Each approval is recorded with the name, the date and the content approved.",
+      "gradingRubric": [
+        "Sorts the steps by effect and by whether they can be undone",
+        "Named approver, different from the person who made the request",
+        "Without an answer, the action stays on hold and is escalated",
+        "The dismissal decision and its reasons remain with a person"
+      ]
+    },
+    {
+      "id": "architect-professional-cases-hospital-retention",
+      "prompt": "A hospital accepts Claude only with zero data retention. The team plans to use the Messages API, the Batch API, the Files API and Managed Agents. What do you check, and what do you propose?",
+      "level": "mid",
+      "score": 8,
+      "referenceAnswer": "Retention is decided feature by feature, so I check the official table for each one. The Messages API can be covered by the agreement. The Batch API stores its results for 29 days, and the Files API keeps files until they are deleted or expire, so neither fits. Managed Agents keep the session transcripts until they are deleted, so they do not fit in their hosted form. I propose the Messages API with our own agent loop on infrastructure that is accepted for health data, and documents sent directly in the request. Our own logs matter too: who accessed which record, kept for the legal period, without copying medical content. A control in the gateway blocks the other endpoints.",
+      "gradingRubric": [
+        "Checks the retention of each feature, not one global agreement",
+        "Excludes the Batch API and the Files API, which store data",
+        "Excludes hosted Managed Agents, or runs its own agent loop",
+        "Keeps its own access logs, or blocks other endpoints by a control"
+      ]
+    },
+    {
+      "id": "architect-professional-cases-morning-peak",
+      "prompt": "Between 8:00 and 9:00, an assistant handles 6,000 conversations. Each has 4 requests, with 12,000 input tokens (10,500 read from cache) and 600 output tokens. Limits per minute: 1,000 requests, 800,000 uncached input tokens, 200,000 output tokens. Is it enough? Show the calculation, and propose measures.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "There are 24,000 requests in the hour, so 400 per minute on average, below the limit of 1,000. Tokens read from cache do not count: 1,500 uncached input tokens x 400 = 600,000, below 800,000. Output is 600 x 400 = 240,000 per minute, above the limit of 200,000. So output blocks first. The average also hides the peak: with twice the average for a few minutes, input would exceed its limit too. Measures: ask for shorter answers, with a target of 400 tokens, and lower the effort on simple questions; answer the most frequent questions without the model; ask for a higher limit before the launch. A shared limiter follows retry-after with a random delay, and urgent requests go first. I test with a load that reproduces the real peak.",
+      "gradingRubric": [
+        "Calculates about 400 requests per minute, below the limit",
+        "Tokens read from cache do not count: about 600,000 for input",
+        "Output needs about 240,000 per minute and blocks first",
+        "Mentions that the peak is higher than the hourly average",
+        "Measures: shorter answers, higher limit, or shared limiter with retry-after"
+      ]
+    },
+    {
+      "id": "architect-professional-cases-retired-version",
+      "prompt": "The model version behind a claims assistant will be retired in four months. The client also wants a contract that promises \"identical answers and no errors\". Describe your migration plan, and what you answer on the contract.",
+      "level": "hard",
+      "score": 10,
+      "referenceAnswer": "I start now, because the date is fixed. I list each prompt, tool and feature that depends on the version. I run the full evaluation on the replacement, with several runs per case and results by claim type, then adapt the prompts step by step. The judge keeps its own pinned version, so that the comparison is fair. The new version then receives a small share of the traffic, with a return to the old one while it still exists. A decision record states the measured accuracy, the remaining errors and the level that triggers action. On the contract, I refuse both promises: a model can change its wording and can be wrong. I propose what we can guarantee: a record of each answer with its sources and version, automatic checks on amounts and dates, a human review of refusals, a measured quality level, and a delay for corrections. The client approves the change before the retirement date.",
+      "gradingRubric": [
+        "Full evaluation on the replacement, with repeated runs or results by type",
+        "Gradual traffic with a possible return to the old version",
+        "Refuses the promise of identical answers without errors",
+        "Proposes guarantees: record of answers, automatic checks, human review",
+        "Decision record with the remaining errors, or a plan before the retirement date"
+      ]
+    }
+  ]
+}

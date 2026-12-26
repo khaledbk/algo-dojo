@@ -43,22 +43,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Abstract Factory only works with abstract classes; Factory Method works with interfaces",
+          "label": "Factory Method creates related products; Abstract Factory creates only one",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Factory Method creates one product via inheritance; Abstract Factory creates a category of related products via composition",
+          "label": "Factory Method creates one product; Abstract Factory creates related ones",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Factory Method is a newer pattern that supersedes Abstract Factory",
+          "label": "Factory Method works with interfaces; Abstract Factory needs base classes",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They are interchangeable; the difference is only naming convention",
+          "label": "Factory Method returns new objects; Abstract Factory returns shared ones",
           "isCorrect": false
         }
       ]
@@ -73,22 +73,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The object that decides which Builder implementation to use at runtime",
+          "label": "Mandatory: a builder cannot return its product without a director object",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Mandatory—a Builder cannot produce an object without a Director",
+          "label": "Internal: it is the part of the builder that stores the unfinished product",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Optional—it encapsulates a specific step sequence but clients may invoke builder steps directly",
+          "label": "Optional: it holds a sequence of steps that clients can also call directly",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "The same class as the ConcreteBuilder, just renamed",
+          "label": "Automatic: it chooses the right builder class from the requested product",
           "isCorrect": false
         }
       ]
@@ -129,20 +129,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "It is the safest pattern for global configuration objects",
+          "label": "It creates too many objects and slows the program",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It guarantees thread safety without synchronization",
+          "label": "It needs a public constructor that anyone can call",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "It introduces hidden global state, makes dependencies opaque, and hampers unit testing",
+          "label": "It hides global state and makes unit tests harder",
           "isCorrect": true
         },
-        { "id": "d", "label": "It cannot be serialized", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "It prevents the class from implementing interfaces",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -185,22 +189,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The builder is automatically reset to its initial state",
+          "label": "It returns to its initial state after each call to build()",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The builder is disposed and must never be called again",
+          "label": "It is locked, and a second call to build() throws an error",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "The builder retains its accumulated state; the caller decides whether to reset or reuse it",
+          "label": "It keeps its state; the caller decides to reset or reuse it",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "build() can only be invoked once per builder instance by contract",
+          "label": "It shares its state with the product, so changes affect both",
           "isCorrect": false
         }
       ]
@@ -214,9 +218,9 @@
       "explanation": "Abstract Factory provides an interface that produces a category of related objects (WindowsButton + WindowsCheckbox, or MacButton + MacCheckbox). Swapping the factory object switches the entire widget category atomically, ensuring visual consistency.",
       "answers": [
         { "id": "a", "label": "Abstract Factory", "isCorrect": true },
-        { "id": "b", "label": "Builder", "isCorrect": false },
-        { "id": "c", "label": "Prototype", "isCorrect": false },
-        { "id": "d", "label": "Singleton", "isCorrect": false }
+        { "id": "b", "label": "Factory Method", "isCorrect": false },
+        { "id": "c", "label": "Prototype registry", "isCorrect": false },
+        { "id": "d", "label": "Fluent Builder", "isCorrect": false }
       ]
     },
     {
@@ -229,22 +233,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It avoids the need for a private constructor",
+          "label": "Class loading creates the instance as soon as the program starts",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The JVM's class-loading mechanism guarantees lazy, thread-safe initialization without explicit synchronization",
+          "label": "Class loading makes it lazy and thread-safe without explicit locks",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It allows multiple instances to coexist in separate class loaders on purpose",
+          "label": "A synchronized method protects the instance against double creation",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It makes the Singleton serializable by default",
+          "label": "A volatile field lets the threads see the instance without delay",
           "isCorrect": false
         }
       ]

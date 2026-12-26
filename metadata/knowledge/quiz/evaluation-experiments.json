@@ -1,0 +1,351 @@
+{
+  "kind": "qcm",
+  "moduleKey": "evaluation-experiments",
+  "topic": "Claude Certifications",
+  "moduleLabel": "Evaluation and Experiments",
+  "description": "Real cases, repeated runs, judges that can be trusted, and tests that show which change helped.",
+  "version": 1,
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "evaluation-experiments-two-developers",
+      "prompt": "An evaluation set was written by two developers. Scores are high, but users complain. What do you do first?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The set measures what the developers imagined. More cases of the same type give a more precise answer to the wrong question.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Add many more cases, written by the same two developers.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Ask a model to write variants of the cases you have.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Build cases from real traffic, in the real proportions.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "Ask the users who complain to rate the next answers.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-single-run",
+      "prompt": "True or false: One run per case is enough to compare two prompts, because the input is the same.",
+      "level": "easy",
+      "score": 5,
+      "type": "true-false",
+      "explanation": "False. The same input can give different answers. Repeat the cases, and compare the gap with the variation between runs.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": false
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-three-hours",
+      "prompt": "The full evaluation takes three hours, so developers skip it. What do you propose?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "Fast feedback finds most regressions early. The full set stays the condition for a release, as the short one has gaps.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "A short set on each change, and the full set for a release.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The full set each night, and no test before a merge.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The short set on each change, and for each release as well.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The full set for a release, and a manual test on each change.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-copied-case",
+      "prompt": "A case fails. A developer copies this exact case into the prompt as an example, and the test passes. What is the problem?",
+      "level": "easy",
+      "score": 5,
+      "type": "multiple-choice",
+      "explanation": "The model has seen the answer. Add a general rule or different examples, and keep the failed case as an independent test.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The example makes each request longer and more expensive.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The example can contradict the instructions in the prompt.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The test must pass several times before it counts.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The test no longer shows how similar cases are handled.",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-long-wins",
+      "prompt": "An LLM judge gives better scores to long answers. Your experts disagree with it. What do you change?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "\"Complete and clear\" rewards length. \"Mentions the deadline and the amount\" does not. Then measure the agreement with people again.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The judge: use a larger model, then compare with experts.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The scale: use ten levels instead of five, then compare again.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The criteria: check precise facts, then compare with experts.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The answers: cut them all to one length before the judge.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-within-one",
+      "prompt": "A judge scores replies from 1 to 5. It is exactly right in 55% of cases, but almost always within one point. Which measure is fair?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "On a scale, an error of one point is less serious than an error of four. People also disagree, which sets a realistic ceiling.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The exact agreement, measured on a larger set of replies.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "A weighted agreement, next to the agreement between humans.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "The average of the judge, next to the average of the humans.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The share of replies with a score of 4 or more, per week.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-overnight-drop",
+      "prompt": "Scores fall by 6 points overnight, and the application did not change. The judge uses a model alias. What do you suspect?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "An alias can point to a new model without notice. The judge is a dependency, with its own version and its own tests.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The judge changed: pin it, and check it on human labels.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "The application is worse: return to the previous version.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "The sample is too small: run the evaluation on more cases.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The questions changed: collect new cases from this week.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-unseen-labels",
+      "prompt": "True or false: The agreement of a judge with people must be measured on cases that were not used to write its criteria.",
+      "level": "mid",
+      "score": 7,
+      "type": "true-false",
+      "explanation": "True. On the cases used for the criteria, the agreement is too good. Keep a separate set of labels for the check.",
+      "answers": [
+        {
+          "id": "true",
+          "label": "True",
+          "isCorrect": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-bill-after",
+      "prompt": "A new prompt passes all the quality tests. The week after, the bill rises by 70%. What was missing in the evaluation?",
+      "level": "mid",
+      "score": 7,
+      "type": "multiple-choice",
+      "explanation": "What is not measured is not protected. Give cost and latency a limit in the same report as quality.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The score of each case, compared with the old version.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "The latency at peak hours, compared with the old version.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Tokens and cost per case, compared with the old version.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "label": "The traffic of the week, compared with the week before.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-two-changes",
+      "prompt": "You change the prompt and the search together, and quality rises by 5 points. The client asks which change helped. What do you test?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "Only the four combinations show the effect of each change, and whether they help each other. Different weeks also have different traffic.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Two versions on the same cases: the old system and the new one.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Four versions on the same cases: none, each alone, and both.",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "label": "Four versions in four successive weeks: none, each alone, both.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "The new version on more cases, to confirm the gain of 5 points.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-shared-tips",
+      "prompt": "You test an assistant in call centres, where advisers of the same team share their tips. How do you form the two groups?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "If a colleague has the assistant, their tips improve the control group too. By day, advisers also keep what they learned the day before.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "By team, so that people with and without it do not mix.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "label": "By adviser, so that you have more units to compare.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "By call, so that each adviser works with and without it.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "By day, so that each adviser is compared with themselves.",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "evaluation-experiments-other-supplier",
+      "prompt": "A model seems 8 points weaker for one region. The labels of this region came from another supplier. What do you do first?",
+      "level": "hard",
+      "score": 10,
+      "type": "multiple-choice",
+      "explanation": "The gap may come from the labels and not from the model. A change to the prompt would then train it towards the errors of the supplier.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Add examples from this region to the prompt, then test.",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "label": "Add more cases from this region, then measure the gap again.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "label": "Report the gap as a bias of the model, and plan a correction.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "Label a sample again with one method, then measure again.",
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

@@ -137,22 +137,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Have all implementors provide a no-op or throw for unneeded methods",
+          "label": "Give each unused method an empty implementation",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Replace interfaces with abstract classes that provide default implementations",
+          "label": "Replace it with an abstract class with defaults",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Split the fat interface into smaller, role-specific interfaces that clients depend on selectively",
+          "label": "Split it into small interfaces, one for each role",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Create one master implementation class that fulfills all interface methods",
+          "label": "Keep it, and document which methods are optional",
           "isCorrect": false
         }
       ]
@@ -187,22 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "SRP\u2014Rectangle and Square have different responsibilities",
+          "label": "SRP: a Rectangle has two reasons to change, width and height",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "LSP\u2014Square is not a behavioral subtype of Rectangle; it breaks the setters' independence invariant",
+          "label": "LSP: a Square does not behave as callers of Rectangle expect",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "OCP\u2014Rectangle was not designed to be extended",
+          "label": "OCP: a Rectangle must be modified to accept the new subclass",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "DIP\u2014Rectangle depends on Square's concrete implementation",
+          "label": "ISP: a Square receives two setters, but it needs only one",
           "isCorrect": false
         }
       ]
@@ -247,22 +247,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "SRP\u2014IWorker is doing two things",
+          "label": "SRP: the robot has two reasons to change, work and food",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "OCP\u2014IWorker was not designed for extension",
+          "label": "OCP: the robot cannot be added without a change to IWorker",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "DIP\u2014RobotWorker depends on a concrete class",
+          "label": "DIP: the robot depends on a concrete class, not on IWorker",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "ISP\u2014IWorker forces RobotWorker to depend on a method it cannot implement",
+          "label": "ISP: the robot must depend on a method that it cannot use",
           "isCorrect": true
         }
       ]
@@ -277,22 +277,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "High-level classes reference abstract types; concrete implementations are injected from outside",
+          "label": "High-level classes use abstractions, and receive the implementations",
           "isCorrect": true
         },
         {
           "id": "b",
-          "label": "Classes are instantiated fewer times due to shared caching",
+          "label": "High-level classes create the implementations they need when required",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "All dependencies are resolved and wired at compile time",
+          "label": "Low-level classes call the high-level ones through static functions",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Private fields replace all public method parameters",
+          "label": "Low-level classes are private, and only one module can create them",
           "isCorrect": false
         }
       ]

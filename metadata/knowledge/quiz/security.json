@@ -97,22 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Stored XSS only affects the attacker; reflected XSS affects every user.",
+          "label": "Reflected XSS is saved on the server; stored XSS comes from the request.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Stored XSS persists the payload server-side and is delivered to many viewers; reflected XSS echoes it back in one response.",
+          "label": "Stored XSS is saved on the server; reflected XSS comes from the request.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Reflected XSS requires a database; stored XSS does not.",
+          "label": "Stored XSS attacks the database; reflected XSS attacks the web server.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They are the same vulnerability under different names.",
+          "label": "Stored XSS needs a stolen session; reflected XSS works without one.",
           "isCorrect": false
         }
       ]
@@ -127,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Server-side input validation.",
+          "label": "A strict CORS policy together with HttpOnly cookies.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A per-session anti-CSRF token combined with SameSite cookies.",
+          "label": "An anti-CSRF token together with SameSite cookies.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Hashing all request bodies.",
+          "label": "A validation of all inputs together with HTTPS only.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Disabling JavaScript on the client.",
+          "label": "A short session together with a hash of the body.",
           "isCorrect": false
         }
       ]
@@ -187,22 +187,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Hashing is reversible with a key; encryption is one-way.",
+          "label": "Encryption is one-way; hashing can be reversed with a key.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Hashing is a one-way function for integrity/passwords; encryption is reversible with a key for confidentiality.",
+          "label": "Hashing is one-way; encryption can be reversed with a key.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "They are interchangeable terms.",
+          "label": "Hashing protects data in transit; encryption protects data at rest.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Both produce variable-length outputs.",
+          "label": "Hashing needs a public key; encryption needs a private key.",
           "isCorrect": false
         }
       ]
@@ -217,20 +217,24 @@
       "answers": [
         {
           "id": "a",
-          "label": "Encrypt them with AES so they can be shown in support tools.",
+          "label": "A fast hash such as SHA-256, with a shared salt.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Hash them with a slow, salted, memory-hard function such as bcrypt, scrypt, or Argon2.",
+          "label": "A slow, salted hash such as Argon2 or bcrypt.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Hash them with SHA-256 once, no salt.",
+          "label": "AES encryption, with the key kept in a vault.",
           "isCorrect": false
         },
-        { "id": "d", "label": "Store them base64-encoded.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "A signed token that contains the password.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -243,22 +247,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "To compress data before encryption.",
+          "label": "To compress the data and agree on a packet size.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To authenticate the peers, agree on a cipher suite, and derive symmetric session keys.",
+          "label": "To authenticate the server and agree on session keys.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To synchronize clocks between client and server.",
+          "label": "To authenticate the user and open an application session.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "To open a second TCP connection for binary data.",
+          "label": "To encrypt all the data with the public key of the server.",
           "isCorrect": false
         }
       ]
@@ -311,22 +315,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "To authenticate the user with a username and password.",
+          "label": "To check the password of a user for several applications.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To delegate scoped access to a user's resources to a third-party application.",
+          "label": "To give an application limited access on behalf of a user.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To encrypt all HTTP traffic between client and server.",
+          "label": "To encrypt the data exchanged between two applications.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "To replace TLS for browser apps.",
+          "label": "To store the sessions of a user in one central place.",
           "isCorrect": false
         }
       ]
@@ -359,22 +363,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It blocks attackers from sending requests to the server.",
+          "label": "Which other origins can send a request to the server at all.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It lets the server opt in to letting cross-origin browser JavaScript read its responses.",
+          "label": "Which other origins can read a response with browser scripts.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It encrypts cross-origin traffic automatically.",
+          "label": "Which scripts can be loaded and executed by the page itself.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It is the same as a firewall.",
+          "label": "Which cookies the browser sends to the pages of another site.",
           "isCorrect": false
         }
       ]
@@ -399,20 +403,24 @@
       "type": "multiple-choice",
       "explanation": "Authentication answers 'who are you?' (identity proof). Authorization answers 'what are you allowed to do?' (permission check). They are separate steps and must both be enforced.",
       "answers": [
-        { "id": "a", "label": "They are synonyms.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "Authorization checks who you are; authentication, what you can do.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Authentication proves identity; authorization decides what that identity is permitted to do.",
+          "label": "Authentication checks who you are; authorization, what you can do.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Authentication is for users; authorization is only for services.",
+          "label": "Authentication is for people; authorization is for services only.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Both are handled automatically by HTTPS.",
+          "label": "Authentication happens once; authorization happens at each login.",
           "isCorrect": false
         }
       ]
@@ -427,22 +435,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Because perimeter controls are always disabled in cloud environments.",
+          "label": "One control is slow, so other layers must share the traffic.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Because any single control can fail or be bypassed; multiple independent layers reduce blast radius.",
+          "label": "One control can fail, so other layers must limit the damage.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Because compliance auditors require at least three firewalls.",
+          "label": "One control is visible, so other layers must hide its rules.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Because layered controls are cheaper than a single strong one.",
+          "label": "One control is costly, so other layers must replace it later.",
           "isCorrect": false
         }
       ]

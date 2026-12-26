@@ -43,22 +43,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "To horizontally scale HTTP request handling across cores.",
+          "label": "For more HTTP requests across several cores.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "To run CPU-bound work off the main thread, optionally with shared memory.",
+          "label": "For CPU-heavy work outside the main thread.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "To deploy across multiple hosts.",
+          "label": "For services that run on several machines.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "To replace child_process.exec.",
+          "label": "For shell commands that return a lot of text.",
           "isCorrect": false
         }
       ]
@@ -71,14 +71,26 @@
       "type": "multiple-choice",
       "explanation": "`pipe` propagates backpressure: when the writable's buffer is full it pauses the readable. A naive `on('data')` keeps reading and balloons memory.",
       "answers": [
-        { "id": "a", "label": "Encryption", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "It retries the chunks that could not be written.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Automatic backpressure between the readable and writable.",
+          "label": "It slows the reader when the writer is full.",
           "isCorrect": true
         },
-        { "id": "c", "label": "Compression", "isCorrect": false },
-        { "id": "d", "label": "Retries on failure", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "It compresses the chunks before they are written.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "It loads the complete file before the first write.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -91,22 +103,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "ESM is synchronous; CJS is asynchronous.",
+          "label": "CJS imports are analysed statically; ESM loads at run time.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "ESM is asynchronous and statically analyzed; CJS is synchronous and dynamic.",
+          "label": "ESM imports are analysed statically; CJS loads at run time.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "There is no difference in Node 20+.",
+          "label": "ESM modules are copied for each import; CJS modules are shared.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "CJS supports top-level await.",
+          "label": "ESM works only in browsers; CJS works only on the server.",
           "isCorrect": false
         }
       ]
@@ -121,22 +133,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Swallow the error and keep serving traffic.",
+          "label": "Log it, and keep serving traffic with the same process.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Log it and let the process exit so the supervisor restarts it.",
+          "label": "Log it, exit, and let the supervisor restart the process.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Restart the event loop manually.",
+          "label": "Ignore it, since the event loop recovers after an error.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Reset all globals to `null`.",
+          "label": "Catch it, and call the function that failed one more time.",
           "isCorrect": false
         }
       ]

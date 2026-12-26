@@ -17,22 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Decorator\u2014add behavior on top of LegacyGateway",
+          "label": "Facade: offer a simpler interface over the whole of the SDK",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Facade\u2014expose a simpler API over the SDK",
+          "label": "Decorator: add behavior to the SDK without changing its interface",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Adapter\u2014translate the PaymentProcessor interface to the SDK's interface",
+          "label": "Adapter: translate your interface into the calls of the SDK",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Proxy\u2014intercept SDK calls for logging",
+          "label": "Proxy: control the access to the SDK behind the same interface",
           "isCorrect": false
         }
       ]
@@ -47,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Strategy",
+          "label": "Strategy: the client chooses the complete algorithm",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Builder",
+          "label": "Builder: the parts are assembled step by step",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Decorator",
+          "label": "Decorator: each format wraps the previous one",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Template Method",
+          "label": "Template Method: subclasses fill in the variable step",
           "isCorrect": true
         }
       ]
@@ -167,22 +167,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Iterator + Observer",
+          "label": "Iterator for the tree, Observer for the operations",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Composite (for the tree structure) + Visitor (for operations over it)",
+          "label": "Composite for the tree, Visitor for the operations",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Strategy + Singleton",
+          "label": "Composite for the tree, Singleton for the operations",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Template Method + Factory Method",
+          "label": "Decorator for the tree, Factory Method for the formats",
           "isCorrect": false
         }
       ]
@@ -197,22 +197,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The outermost decorator exposes a richer, extended interface",
+          "label": "The outermost object offers the methods of all the inner decorators",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Only the innermost object's interface is visible to callers",
+          "label": "The outermost object hides the interface, and callers use the inner one",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Stacking decorators requires all of them to extend the same abstract class",
+          "label": "The outermost object must extend the same class as the inner objects",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The interface contract is preserved at every layer\u2014the outermost still satisfies the base Component interface",
+          "label": "The outermost object still satisfies the base Component interface",
           "isCorrect": true
         }
       ]
@@ -227,22 +227,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "A single application-wide configuration object shared across all classes",
+          "label": "A web server that reuses one handler instance for each endpoint",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "A database connection pool that recycles connections",
+          "label": "A connection pool that recycles a fixed number of connections",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "A word processor that models every character as an object and needs to avoid millions of duplicate font/style allocations",
+          "label": "A text editor with millions of characters that share few styles",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "An HTTP server that reuses one handler instance per endpoint",
+          "label": "A configuration object that all the classes of the program share",
           "isCorrect": false
         }
       ]
@@ -287,22 +287,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Facade is behavioral; Mediator is structural",
+          "label": "Facade coordinates peers; Mediator simplifies access to a subsystem",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Facade and Mediator are equivalent patterns with different names",
+          "label": "Facade is a behavioral pattern; Mediator is a structural pattern",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Facade simplifies one-way client access to a subsystem; Mediator coordinates bidirectional communication among peer objects that are aware of it",
+          "label": "Facade simplifies access to a subsystem; Mediator coordinates peers",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Facade prevents direct access to subsystem classes; Mediator does not",
+          "label": "Facade forbids direct access to the classes; Mediator allows it",
           "isCorrect": false
         }
       ]

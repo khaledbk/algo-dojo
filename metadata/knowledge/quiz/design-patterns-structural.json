@@ -47,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "It prevents a class from being instantiated more than once",
+          "label": "It avoids a new object for each call to an expensive service",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "It eliminates the combinatorial explosion of subclasses when two independent dimensions of variation exist",
+          "label": "It avoids a subclass for each combination of two dimensions",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It adds new methods to a class without modifying its source code",
+          "label": "It adds a method to each class without changing its source",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "It hides the entire subsystem behind a simplified API",
+          "label": "It hides several classes of a subsystem behind a single one",
           "isCorrect": false
         }
       ]
@@ -77,22 +77,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Prevent unauthorized access to an object",
+          "label": "Delay the creation of a large object until its first real use by a client",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Defer object creation until first use",
+          "label": "Copy an existing object, when creating a new one would be too slow",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Share fine-grained objects to dramatically reduce memory when large numbers of similar objects are needed",
+          "label": "Share small objects, to save memory when there are very many of them",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Wrap an object to add logging or caching behavior",
+          "label": "Wrap an object, to add behavior without creating a new subclass",
           "isCorrect": false
         }
       ]
@@ -167,22 +167,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Both must implement the same Component interface so they can be treated uniformly by clients",
+          "label": "Both implement the same Component interface for the client",
           "isCorrect": true
         },
         {
           "id": "b",
-          "label": "Both must support add() and remove() child methods",
+          "label": "Both implement methods to add and to remove child nodes",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Both must return a list of their child nodes",
+          "label": "Both keep a reference to their parent and to their children",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Both must be immutable after construction",
+          "label": "Both are immutable, so that the tree can be safely shared",
           "isCorrect": false
         }
       ]
@@ -307,22 +307,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The client from the factory that creates the object",
+          "label": "A client from the factory that creates the objects it needs",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The interface from the concrete class by wrapping it with a proxy",
+          "label": "A subject from its observers, so that both can be reused",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "The abstraction hierarchy from the implementation hierarchy so both can vary independently",
+          "label": "An abstraction from its implementation, so that both can vary",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "The observer from the subject so neither needs to reference the other",
+          "label": "An interface from its proxy, so that access can be controlled",
           "isCorrect": false
         }
       ]

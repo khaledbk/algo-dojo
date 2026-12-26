@@ -29,18 +29,26 @@
       "type": "multiple-choice",
       "explanation": "`db push` syncs schema to the database without creating a migration history. It is fine for prototypes and scratch databases but unsafe for production.",
       "answers": [
-        { "id": "a", "label": "Production releases.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "For a release that must be traced in production.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "Rapid prototyping where migration history is not needed.",
+          "label": "For a prototype that needs no migration history.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Rolling back to a previous migration.",
+          "label": "For a return to the previous version of the schema.",
           "isCorrect": false
         },
-        { "id": "d", "label": "Seeding test data.", "isCorrect": false }
+        {
+          "id": "d",
+          "label": "For a database that several teams change at once.",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -53,7 +61,7 @@
       "answers": [
         {
           "id": "a",
-          "label": "`prisma.$transaction([...])`",
+          "label": "`prisma.$transaction([query1, query2])`",
           "isCorrect": false
         },
         {
@@ -61,8 +69,16 @@
           "label": "`prisma.$transaction(async (tx) => { ... })`",
           "isCorrect": true
         },
-        { "id": "c", "label": "`prisma.$executeRaw`", "isCorrect": false },
-        { "id": "d", "label": "`prisma.$connect`", "isCorrect": false }
+        {
+          "id": "c",
+          "label": "`prisma.$executeRaw` with BEGIN and COMMIT",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "label": "`prisma.$extends({ transaction: true })`",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -73,16 +89,24 @@
       "type": "multiple-choice",
       "explanation": "Tagged-template forms (`$queryRaw` and `$executeRaw`) parameterize interpolations. The `Unsafe` variants concatenate strings and are SQL-injection vectors.",
       "answers": [
-        { "id": "a", "label": "`$queryRawUnsafe(...)`", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "`$queryRawUnsafe` with a joined string",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "`$queryRaw` with a tagged template literal",
+          "label": "`$queryRaw` with a tagged template",
           "isCorrect": true
         },
-        { "id": "c", "label": "`$executeRawUnsafe(...)`", "isCorrect": false },
+        {
+          "id": "c",
+          "label": "`$executeRawUnsafe` with quoted values",
+          "isCorrect": false
+        },
         {
           "id": "d",
-          "label": "`prisma.user.findManyRaw(...)`",
+          "label": "`$queryRawUnsafe` with an escaped string",
           "isCorrect": false
         }
       ]
@@ -97,22 +121,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Prisma leaks file handles.",
+          "label": "Each query opens a connection that is never closed again.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Each function instance opens its own pool, multiplying connections.",
+          "label": "Each function instance opens its own pool of connections.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Serverless functions cannot use TCP.",
+          "label": "Each function instance keeps a transaction open while idle.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Prisma forces SSL renegotiation per query.",
+          "label": "Each deployment doubles the size of the shared pool.",
           "isCorrect": false
         }
       ]
@@ -137,20 +161,24 @@
       "type": "multiple-choice",
       "explanation": "`select` replaces the default field set with only the fields you list. `include` keeps all scalar fields and adds related records. You cannot use both at the same level.",
       "answers": [
-        { "id": "a", "label": "They are aliases.", "isCorrect": false },
+        {
+          "id": "a",
+          "label": "include chooses fields; select adds relations to all the fields.",
+          "isCorrect": false
+        },
         {
           "id": "b",
-          "label": "`select` picks specific fields; `include` keeps scalars and pulls in relations.",
+          "label": "select chooses fields; include adds relations to all the fields.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "`include` is only for raw queries.",
+          "label": "select reads from the replica; include reads from the primary.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "`select` is only for write operations.",
+          "label": "select filters the rows; include filters the related records.",
           "isCorrect": false
         }
       ]

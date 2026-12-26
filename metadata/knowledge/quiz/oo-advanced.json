@@ -17,22 +17,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Constructor injection\u2014it makes dependencies explicit, required at instantiation, and allows the object to be immutable",
+          "label": "Constructor: the object cannot exist without what it needs",
           "isCorrect": true
         },
         {
           "id": "b",
-          "label": "Setter injection\u2014it allows changing dependencies after construction",
+          "label": "Setter: the dependency can be replaced during the life of the object",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Field injection\u2014it requires the least boilerplate code",
+          "label": "Field: the class stays short, since the framework fills the values",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Method injection\u2014it passes dependencies only when the method that needs them is called",
+          "label": "Method: each call receives the dependency that suits its context",
           "isCorrect": false
         }
       ]
@@ -47,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Always use the `interface` keyword and never write abstract classes",
+          "label": "Use the interface keyword for each class, even with one implementation",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Declare variable and parameter types as abstractions; reference concrete types only at the wiring point",
+          "label": "Use abstract types in the code, and concrete types where you wire it",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Remove all private methods so callers can see the full implementation",
+          "label": "Use concrete types in the code, and interfaces in the unit tests only",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Replace all class hierarchies with interfaces to avoid inheritance",
+          "label": "Use public methods everywhere, so that callers see the implementation",
           "isCorrect": false
         }
       ]
@@ -97,22 +97,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Any public method of any class in the same package",
+          "label": "Any object that it can reach through a chain of public getters",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Only methods defined in the interfaces it implements",
+          "label": "Any class of the same package, whatever the way it is obtained",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Itself, objects it created, objects passed as arguments, and its direct fields\u2014not objects reached via chains of calls",
+          "label": "Itself, its fields, its parameters and the objects it creates",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Only its own superclass methods to preserve the inheritance hierarchy",
+          "label": "Its superclass and the interfaces that it implements directly",
           "isCorrect": false
         }
       ]
@@ -127,22 +127,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Singleton abuse\u2014global state accessed through chained calls",
+          "label": "Anemic domain model: the three classes contain no business behavior",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "God Object\u2014too much logic in one place",
+          "label": "Primitive obsession: the city is returned as a simple string value",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Train wreck / Law of Demeter violation\u2014navigating deep object graphs from a single call site",
+          "label": "Law of Demeter violation: the caller walks through the object graph",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Anemic domain model\u2014the objects expose only data, not behavior",
+          "label": "Feature envy: the order uses the data of the customer too much",
           "isCorrect": false
         }
       ]
@@ -157,22 +157,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Performance overhead from calling too many trivial accessor methods",
+          "label": "Accessor methods are called so often that performance is reduced",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The compiler refuses to compile classes that have no behavior",
+          "label": "Classes become so large that they are difficult to test alone",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Business rules scatter across service layers, invariants are unprotected, and the model is hard to reason about",
+          "label": "Business rules are scattered, and nothing protects the invariants",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Anemic objects cannot be serialized or persisted to a database",
+          "label": "Objects depend on the database, and cannot be created in tests",
           "isCorrect": false
         }
       ]
@@ -207,22 +207,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "They serialize faster than entity objects",
+          "label": "They are quick to store, and they need only one database column",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "They eliminate identity comparisons, can be freely shared due to immutability, and express domain concepts precisely",
+          "label": "They are safe to share, and they express a concept of the domain",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "They prevent subclassing and hierarchy complexity",
+          "label": "They are easy to change, and each change is visible everywhere",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "They automatically map themselves to database columns",
+          "label": "They are easy to track, and each one has a unique identifier",
           "isCorrect": false
         }
       ]
@@ -267,22 +267,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Serve as a factory that creates all domain objects in the system",
+          "label": "Create the objects: every constructor is called by it",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Map the aggregate's fields to database tables for persistence",
+          "label": "Store the objects: every table is mapped to its fields",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Provide a simplified facade over all domain services",
+          "label": "Simplify the access: every service is reached through it",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Enforce the consistency boundary\u2014all changes to the aggregate pass through the root to maintain invariants",
+          "label": "Protect the invariants: every change passes through it",
           "isCorrect": true
         }
       ]
@@ -302,17 +302,17 @@
         },
         {
           "id": "b",
-          "label": "Compile-time polymorphism",
+          "label": "Polymorphism at compile time",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "High cohesion within the method and class",
+          "label": "High cohesion in the method",
           "isCorrect": true
         },
         {
           "id": "d",
-          "label": "Reduced memory allocation",
+          "label": "Encapsulation of the fields",
           "isCorrect": false
         }
       ]
@@ -327,22 +327,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "God Object\u2014this method centralizes too much domain logic",
+          "label": "Long Parameter List: replace the parameters with a map of strings",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Long Parameter List\u2014group all parameters into a Map<String, String>",
+          "label": "Anemic Domain Model: move the method to a user domain service",
           "isCorrect": false
         },
         {
           "id": "c",
-          "label": "Anemic Model\u2014the method should be moved to a domain service",
+          "label": "Data Clumps: replace the five parameters with a list of strings",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Primitive Obsession\u2014replace Strings with Value Objects that encapsulate validation and domain meaning",
+          "label": "Primitive Obsession: replace strings with validated value objects",
           "isCorrect": true
         }
       ]

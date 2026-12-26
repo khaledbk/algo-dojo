@@ -47,22 +47,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Assign the Owner role at the Subscription level to all team members.",
+          "label": "Grant the Contributor role at subscription level to each team.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Grant only the minimum permissions necessary at the lowest applicable scope; default to no access.",
+          "label": "Grant the minimum permissions at the narrowest useful scope.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Use a single shared administrator account across all development teams.",
+          "label": "Grant permissions to individual users, to keep a precise history.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Disable Azure RBAC configurations inside non-production subscriptions.",
+          "label": "Grant the Owner role in test, and the Reader role in production.",
           "isCorrect": false
         }
       ]
@@ -107,22 +107,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The storage account behind the function is undergoing a backup routine.",
+          "label": "The storage account of the function is being copied for a backup.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The hosting infrastructure must spin up a fresh runtime container after being idle with no active instances.",
+          "label": "No instance is active, so a new one must be started for the request.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "The function code encountered an unhandled execution timeout exception.",
+          "label": "The function exceeded its time limit during the previous request.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The Azure region has entered a scheduled data cooling maintenance window.",
+          "label": "The function app was moved to another region by the load balancer.",
           "isCorrect": false
         }
       ]
@@ -167,22 +167,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Key Vault alters security parameters directly in the OS of your VMs without external checks.",
+          "label": "It renews certificates inside each VM, without contacting a CA.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Key Vault coordinates directly with integrated CAs to reissue and validate certificates automatically based on specified lifecycle policies.",
+          "label": "It works with an integrated CA to renew certificates by policy.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Certificates must be hand-compiled using administrative CLI tools every 60 days.",
+          "label": "It sends an alert, and an administrator must renew by hand.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "Key Vault depends on Entra ID enterprise applications to execute manual code compilation.",
+          "label": "It extends the expiry date of the certificate already in use.",
           "isCorrect": false
         }
       ]
@@ -253,22 +253,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "Geo-Replication handles compute processing power scaling, whereas Auto-Failover Groups act as cold tape backups.",
+          "label": "Groups copy the data synchronously, so no transaction can be lost.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "Auto-Failover Groups manage a collection of databases with a single listener endpoint and automated disaster failover execution, whereas standalone Geo-Replication requires manual orchestration per database.",
+          "label": "Groups fail over several databases together behind one endpoint.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "Geo-Replication is strictly synchronous, whereas Auto-Failover Groups use cross-continent fiber lines for cache mirroring.",
+          "label": "Groups split the write load between the primary and the secondary.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "There is no difference; they are different UI names for the exact same underlying PaaS script.",
+          "label": "Groups keep a backup of each database that is restored on demand.",
           "isCorrect": false
         }
       ]
@@ -301,22 +301,22 @@
       "answers": [
         {
           "id": "a",
-          "label": "The KEK establishes a continuous hardware firewall perimeter around physical data arrays.",
+          "label": "The KEK encrypts the disk directly, and Key Vault stores a copy of it.",
           "isCorrect": false
         },
         {
           "id": "b",
-          "label": "The disk is encrypted using a Data Encryption Key (DEK), which is subsequently wrapped and safeguarded by the Key Encryption Key (KEK) housed inside Azure Key Vault.",
+          "label": "A data key encrypts the disk, and the KEK in Key Vault wraps that key.",
           "isCorrect": true
         },
         {
           "id": "c",
-          "label": "It checks authentication tokens before assigning structural computing IP tags.",
+          "label": "The KEK signs each block of the disk, so that changes can be detected.",
           "isCorrect": false
         },
         {
           "id": "d",
-          "label": "The KEK converts local premium storage structures into readable blobs directly inside standard containers.",
+          "label": "A data key encrypts the disk, and the KEK encrypts the network traffic.",
           "isCorrect": false
         }
       ]
