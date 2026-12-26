@@ -114,19 +114,9 @@ const matchRubricItemsHeuristically = (
   });
 };
 
-const mergeMatchedRubricItems = (
-  aiMatchedRubricItems: string[],
-  heuristicMatchedRubricItems: string[],
-): string[] => {
-  return Array.from(
-    new Set([...aiMatchedRubricItems, ...heuristicMatchedRubricItems]),
-  );
-};
-
 const validateGrade = (
   value: unknown,
   question: AssessmentQuestion,
-  answer: string,
 ): AssessmentAnswerGrade => {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     throw new Error("Invalid review grade payload.");
@@ -139,10 +129,7 @@ const validateGrade = (
     throw new Error("Invalid review feedback.");
   }
 
-  if (
-    !Array.isArray(record.matchedRubricItems) &&
-    !Array.isArray(record.missingRubricItems)
-  ) {
+  if (!Array.isArray(record.matchedRubricItems)) {
     throw new Error("Invalid rubric match list.");
   }
 
@@ -150,14 +137,10 @@ const validateGrade = (
     record.matchedRubricItems,
     question.gradingRubric,
   );
-  const heuristicMatchedRubricItems = matchRubricItemsHeuristically(
-    question,
-    answer,
-  );
 
   return createAssessmentGrade(
     question,
-    mergeMatchedRubricItems(matchedRubricItems, heuristicMatchedRubricItems),
+    matchedRubricItems,
     record.feedback,
     confidence,
     false,
@@ -216,7 +199,7 @@ export const createAssessmentAnswerGrader = (gateway: AiReviewGateway) => {
 
     try {
       return await gateway.reviewStructured(prompt, (value) => {
-        return validateGrade(value, question, answer);
+        return validateGrade(value, question);
       });
     } catch (error) {
       return buildFallbackGrade(
