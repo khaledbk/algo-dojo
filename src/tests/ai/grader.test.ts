@@ -153,3 +153,54 @@ test("Assessment answer grader surfaces subscription-required failures clearly",
   assert.match(grade.fallbackReason ?? "", /subscription required/i);
   assert.match(grade.fallbackReason ?? "", /gemini-3-flash-preview/i);
 });
+
+const createFixedReplyGateway = (reply: string) => {
+  return createAiReviewGateway(
+    {
+      provider: "openai-compatible",
+      baseURL: "http://127.0.0.1:11434/v1",
+      model: "fake-reviewer",
+      timeoutMs: 30000,
+      apiKey: "ollama",
+      enabled: true,
+    },
+    { review: async () => reply },
+  );
+};
+
+const keywordOnlyAnswer =
+  "Bounded context, different subdomains, shared canonical model coupling.";
+
+test("Assessment answer grader keeps the AI verdict when keywords would match more", async () => {
+  const grade = await createAssessmentAnswerGrader(
+    createFixedReplyGateway(
+      JSON.stringify({
+        matchedRubricItems: [assessmentQuestion.gradingRubric[0]],
+        missingRubricItems: assessmentQuestion.gradingRubric.slice(1),
+        feedback: "Only names the terms.",
+        confidence: "high",
+      }),
+    ),
+  )(assessmentQuestion, keywordOnlyAnswer);
+
+  assert.equal(grade.usedFallback, false);
+  assert.equal(grade.passed, false);
+  assert.deepEqual(grade.matchedRubricItems, [
+    assessmentQuestion.gradingRubric[0],
+  ]);
+});
+
+test("Assessment answer grader falls back when the AI omits matched rubric items", async () => {
+  const grade = await createAssessmentAnswerGrader(
+    createFixedReplyGateway(
+      JSON.stringify({
+        missingRubricItems: [],
+        feedback: "Clear answer.",
+        confidence: "high",
+      }),
+    ),
+  )(assessmentQuestion, keywordOnlyAnswer);
+
+  assert.equal(grade.usedFallback, true);
+  assert.match(grade.fallbackReason ?? "", /invalid rubric match list/i);
+});
