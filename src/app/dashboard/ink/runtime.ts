@@ -38,9 +38,7 @@ export const createInkDashboard = (options: {
   clearDashboardInstance: () => void;
 }): AppDashboard => {
   if (!supportsRawTerminal()) {
-    throw new Error(
-      "Interactive Algo Dojo requires an interactive terminal.",
-    );
+    throw new Error("Interactive Algo Dojo requires an interactive terminal.");
   }
 
   const store = new DashboardStore({

@@ -37,7 +37,10 @@ test("activity spinner keeps a single row when the log is already at capacity", 
 test("activity spinner index shifts left when another log line trims the buffer", () => {
   const started = replaceActivitySpinnerLine(
     {
-      lines: Array.from({ length: HISTORY_LIMIT }, (_, index) => `line ${index}`),
+      lines: Array.from(
+        { length: HISTORY_LIMIT },
+        (_, index) => `line ${index}`,
+      ),
       spinnerIndex: -1,
     },
     "spinner",
