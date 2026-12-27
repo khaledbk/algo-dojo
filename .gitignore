@@ -20,7 +20,10 @@ build/
 .vscode
 /.vscode
 
-.github
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/algo-dojo-ci.yml
 
 .env
 

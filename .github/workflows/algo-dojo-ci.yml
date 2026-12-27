@@ -1,0 +1,52 @@
+name: Algo Dojo CI
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "metadata/**"
+      - "scripts/**"
+      - "playground/**"
+      - "docs/contributing/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "tsconfig.build.json"
+      - ".nvmrc"
+      - "eslint.config.mjs"
+      - ".github/workflows/algo-dojo-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "metadata/**"
+      - "scripts/**"
+      - "playground/**"
+      - "docs/contributing/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "tsconfig.build.json"
+      - ".nvmrc"
+      - "eslint.config.mjs"
+      - ".github/workflows/algo-dojo-ci.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25.5.0
+
+      - run: npm install --legacy-peer-deps
+      - run: npm run check
+      - run: npm test --silent
+      - run: npm run build
+      - run: ALGO_DOJO_NO_SPLASH=1 npm run smoke
+      - run: ALGO_DOJO_NO_SPLASH=1 npm run smoke:build
+      - run: npm run build:sea
+      - run: ALGO_DOJO_NO_SPLASH=1 npm run smoke:sea
