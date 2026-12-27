@@ -1,9 +1,6 @@
 #modules
 /node_modules
 
-#lock
-/package-lock.json
-
 #system
 .DS_Store
 

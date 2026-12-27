@@ -42,7 +42,7 @@ jobs:
         with:
           node-version: 25.5.0
 
-      - run: npm install --legacy-peer-deps
+      - run: npm ci --legacy-peer-deps
       - run: npm run check
       - run: npm test --silent
       - run: npm run build
