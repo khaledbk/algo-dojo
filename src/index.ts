@@ -17,7 +17,7 @@ const writeDebugCrash = (label: string, error: unknown): void => {
       : JSON.stringify(error);
 
   appendFileSync(
-    "/tmp/algorythmics-crash.log",
+    "/tmp/algo-dojo-crash.log",
     `[${new Date().toISOString()}] ${label}\n${message}\n\n`,
   );
 };

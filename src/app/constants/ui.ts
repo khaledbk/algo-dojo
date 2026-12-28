@@ -7,11 +7,11 @@ export const UI_TIMINGS = {
 } as const;
 
 export const WELCOME_SCREEN_COPY = {
-  title: "Algorythmics",
+  title: "Algo Dojo",
   subtitle:
     "Run the algorithm, inspect the timings, and study the graph in the terminal.",
-  loadingText: "Loading Algorythmics...",
-  readyText: "Algorythmics ready.",
+  loadingText: "Loading Algo Dojo...",
+  readyText: "Algo Dojo ready.",
   guidance:
     "Choose a category, run a demo, and compare the measured curve against the expected Big O shape.",
 } as const;

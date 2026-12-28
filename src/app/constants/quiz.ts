@@ -54,7 +54,8 @@ export const formatMissedEvent = (
 };
 
 export const formatMissedAnswerMessage = (label: string): string => {
-  return `Not quite. The correct answer was: ${label}.`;
+  const ending = /[.!?]$/.test(label) ? "" : ".";
+  return `Not quite. The correct answer was: ${label}${ending}`;
 };
 
 export const formatPassingScoreText = (score: number): string => {

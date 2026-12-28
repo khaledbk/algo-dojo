@@ -79,9 +79,9 @@ export const DASHBOARD_PROGRESS_BAR_WIDTH = 20;
 export const DASHBOARD_BREADCRUMB_ROOT = "Playground";
 
 export const DASHBOARD_COPY = {
-  appTitle: "Algorythmics",
-  interactiveTerminalError: "Algorythmics requires an interactive terminal.",
-  headerTitleMarkup: "{bold}Algorythmics{/bold}",
+  appTitle: "Algo Dojo",
+  interactiveTerminalError: "Algo Dojo requires an interactive terminal.",
+  headerTitleMarkup: "{bold}Algo Dojo{/bold}",
   backDescription: "Return to the previous menu.",
   exitDescription: "Leave the playground.",
 } as const;

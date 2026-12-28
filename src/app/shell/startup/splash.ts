@@ -154,7 +154,7 @@ function renderFrame(
   }
   lines.push("");
   lines.push(
-    center(`${ANSI_BOLD}${ANSI_CYAN}Algorythmics${ANSI_RESET}`, ctx.width),
+    center(`${ANSI_BOLD}${ANSI_CYAN}Algo Dojo${ANSI_RESET}`, ctx.width),
   );
   lines.push(center(`${ANSI_DIM}v${ctx.version}`, ctx.width));
   lines.push("");

@@ -37,7 +37,7 @@ export const formatFatalRuntimeReport = (
 ): string => {
   return [
     "",
-    `Algorythmics crashed during ${label}.`,
+    `Algo Dojo crashed during ${label}.`,
     "",
     stringifyFatalError(error),
     "",
