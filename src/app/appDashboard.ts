@@ -20,7 +20,7 @@ export const initAppDashboard = (): AppDashboard => {
   }
 
   if (!supportsRawTerminal()) {
-    throw new Error("Algorythmics requires an interactive terminal.");
+    throw new Error("Algo Dojo requires an interactive terminal.");
   }
 
   dashboardInstance = createInkDashboard({

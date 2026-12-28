@@ -3,7 +3,7 @@ import type { TranscriptSpeed } from "@/app/types/demo";
 export const DEFAULT_TRANSCRIPT_SPEED: TranscriptSpeed = "slow";
 
 export const SHELL_COPY = {
-  appTitle: "Algorythmics",
+  appTitle: "Algo Dojo",
   categoryMenuTitle: "Choose what to run",
   categoryMenuExitLabel: "Exit playground",
   categoryMenuHeaderNotes: [
@@ -20,7 +20,7 @@ export const SHELL_COPY = {
   postDemoBackLabel: "Back to demo list",
   postDemoBackDetails: "Return to the demos in this category.",
   postDemoExitLabel: "Exit playground",
-  postDemoExitDetails: "Close Algorythmics.",
+  postDemoExitDetails: "Close Algo Dojo.",
   postDemoRerunDetails: "Repeat the same demo and choose fresh inputs.",
   benchmarkNextHint:
     "Transcript stays pinned. Press r to rerun, b to return to the demo list, or q to quit.",

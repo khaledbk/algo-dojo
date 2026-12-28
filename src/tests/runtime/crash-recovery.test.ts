@@ -22,7 +22,7 @@ test("fatal runtime report stays readable for errors and objects", () => {
     reason: "gateway timeout",
   });
 
-  assert.match(errorReport, /Algorythmics crashed during uncaughtException/);
+  assert.match(errorReport, /Algo Dojo crashed during uncaughtException/);
   assert.match(errorReport, /boom/);
   assert.match(objectReport, /gateway timeout/);
 });
